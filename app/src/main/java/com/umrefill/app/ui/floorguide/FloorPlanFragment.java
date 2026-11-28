@@ -28,6 +28,7 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.umrefill.app.BuildConfig;
 import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
+import com.umrefill.app.data.entity.EntryKind;
 import com.umrefill.app.data.entity.EntryPoint;
 import com.umrefill.app.data.entity.Floor;
 import com.umrefill.app.data.entity.PointStatus;
@@ -42,6 +43,7 @@ import com.umrefill.app.util.pathfinding.Pathfinder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Interactive 2D Floor Plan Fragment supporting Pinch-to-Zoom, Strict Corridor Snapping,
@@ -126,7 +128,7 @@ public class FloorPlanFragment extends Fragment {
         imgFloorPlan.setOnCustomEntryMoveListener((xPct, yPct) -> {
             if (!isAdded()) return;
             EntryPoint rawTap = new EntryPoint(
-                    -999L, floorId, getString(R.string.custom_map_position), xPct, yPct);
+                    -999L, floorId, getString(R.string.custom_map_position), EntryKind.CORRIDOR, xPct, yPct);
             activeEntryPoint = Pathfinder.snapEntryToCorridor(rawTap, floorGraph);
             dropdownEntryPoint.setText(getString(R.string.custom_map_position), false);
             recalculateAndRenderPath();
@@ -189,14 +191,13 @@ public class FloorPlanFragment extends Fragment {
             Floor foundFallbackFloor = null;
             RefillPoint foundFallbackPoint = null;
             if (!hasWorkingOnCurrent && floor != null) {
-                String currentBuilding = extractBuildingPrefix(floor.label);
                 int bestScore = Integer.MAX_VALUE;
                 for (Floor candidateFloor : facultyFloors) {
                     if (candidateFloor.floorId == requestedFloorId) continue;
                     List<RefillPoint> otherPoints = repo.getPoints(candidateFloor.floorId);
                     for (RefillPoint op : otherPoints) {
                         if (PointStatus.WORKING.equals(op.status)) {
-                            boolean sameBuilding = currentBuilding.equals(extractBuildingPrefix(candidateFloor.label));
+                            boolean sameBuilding = Objects.equals(floor.building, candidateFloor.building);
                             int buildingPenalty = sameBuilding ? 0 : 100;
                             int score = buildingPenalty + Math.abs(candidateFloor.level - floor.level);
                             if (score < bestScore) {
@@ -258,19 +259,6 @@ public class FloorPlanFragment extends Fragment {
                 recalculateAndRenderPath();
             });
         });
-    }
-
-    @NonNull
-    private static String extractBuildingPrefix(@NonNull String label) {
-        int dotIdx = label.indexOf('·');
-        if (dotIdx > 0) {
-            return label.substring(0, dotIdx).trim();
-        }
-        int dashIdx = label.indexOf('-');
-        if (dashIdx > 0) {
-            return label.substring(0, dashIdx).trim();
-        }
-        return "";
     }
 
     private int resolveDrawableId(@NonNull Context context, @NonNull String planImage) {
