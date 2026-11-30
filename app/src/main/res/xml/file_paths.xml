@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Internal storage directory used for community report photos (FR4.1). -->
+    <files-path
+        name="report_photos"
+        path="report_photos/" />
+</paths>
