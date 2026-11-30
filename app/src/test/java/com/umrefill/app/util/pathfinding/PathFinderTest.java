@@ -132,4 +132,33 @@ public class PathFinderTest {
         assertFalse(EntryKind.leadsToAnotherFloor(EntryKind.CORRIDOR));
         assertFalse(EntryKind.leadsToAnotherFloor(null));
     }
+
+    @Test
+    public void countSignificantTurns_ignoresOneCellBitmapMicroJogs() {
+        // Mirrors Bakawali Floor 1: down from East Stairs, then left along a straight corridor with 1-cell grid jogs.
+        List<GraphNode> bitmapStylePath = Arrays.asList(
+                new GraphNode("p0", 0.890f, 0.385f, null),
+                new GraphNode("p1", 0.890f, 0.470f, null),
+                new GraphNode("p2", 0.640f, 0.470f, null),
+                new GraphNode("p3", 0.630f, 0.460f, null),
+                new GraphNode("p4", 0.490f, 0.460f, null),
+                new GraphNode("p5", 0.480f, 0.470f, null),
+                new GraphNode("p6", 0.138f, 0.462f, null)
+        );
+
+        assertEquals(1, Pathfinder.countSignificantTurns(bitmapStylePath));
+    }
+
+    @Test
+    public void countSignificantTurns_preservesMultipleRealCorridorTurns() {
+        // U-shaped corridor with two genuine 90-degree turns.
+        List<GraphNode> uShapedPath = Arrays.asList(
+                new GraphNode("u0", 0.20f, 0.20f, null),
+                new GraphNode("u1", 0.20f, 0.80f, null),
+                new GraphNode("u2", 0.80f, 0.80f, null),
+                new GraphNode("u3", 0.80f, 0.20f, null)
+        );
+
+        assertEquals(2, Pathfinder.countSignificantTurns(uShapedPath));
+    }
 }
