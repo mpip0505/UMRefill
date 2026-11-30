@@ -80,4 +80,27 @@
     <string name="status_out_of_service">Out of Service</string>
     <string name="status_unknown">Unknown</string>
 
+    <!-- Module 4 & 6: Community Reporting (FR4.1, FR4.2, FR6.2) -->
+    <string name="report_point_fallback">Water refill point</string>
+    <string name="report_current_status_format">Current status: %1$s</string>
+    <string name="report_section_status">Select new status</string>
+    <string name="report_status_working_btn">✓ Working</string>
+    <string name="report_status_broken_btn">✗ Broken</string>
+    <string name="report_status_empty_btn">— Empty</string>
+    <string name="report_status_dirty_btn">⚠ Dirty</string>
+    <string name="report_hint_note">Optional note (e.g. leak, no water, dirty)</string>
+    <string name="report_ai_suggestion_format">✦ Suggested status from note: %1$s (tap any status to change)</string>
+    <string name="report_section_photo">Optional photo</string>
+    <string name="report_btn_camera">Take photo</string>
+    <string name="report_btn_gallery">Choose from gallery</string>
+    <string name="report_btn_remove_photo">Remove photo</string>
+    <string name="report_photo_preview_desc">Attached refill point report photo preview</string>
+    <string name="report_btn_submit">Submit report</string>
+    <string name="report_login_required">Please log in with a UM email to submit a report.</string>
+    <string name="report_error_status_required">Please select a status before submitting.</string>
+    <string name="report_error_point_not_found">Refill point could not be loaded.</string>
+    <string name="report_error_camera_permission">Camera permission is needed to take a photo.</string>
+    <string name="report_error_photo_save">Could not save the selected photo.</string>
+    <string name="report_submitted">Report submitted. Point status updated.</string>
+
 </resources>

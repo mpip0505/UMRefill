@@ -75,5 +75,28 @@
     <string name="status_dirty">Kotor</string>
     <string name="status_out_of_service">Tidak Beroperasi</string>
     <string name="status_unknown">Tidak diketahui</string>
-    
+
+    <!-- Module 4 & 6: Community Reporting (BM) -->
+    <string name="report_point_fallback">Stesen isian semula air</string>
+    <string name="report_current_status_format">Status semasa: %1$s</string>
+    <string name="report_section_status">Pilih status baharu</string>
+    <string name="report_status_working_btn">✓ Berfungsi</string>
+    <string name="report_status_broken_btn">✗ Rosak</string>
+    <string name="report_status_empty_btn">— Kosong</string>
+    <string name="report_status_dirty_btn">⚠ Kotor</string>
+    <string name="report_hint_note">Nota pilihan (cth. bocor, tiada air, kotor)</string>
+    <string name="report_ai_suggestion_format">✦ Cadangan status daripada nota: %1$s (ketik mana-mana status untuk tukar)</string>
+    <string name="report_section_photo">Foto pilihan</string>
+    <string name="report_btn_camera">Ambil foto</string>
+    <string name="report_btn_gallery">Pilih dari galeri</string>
+    <string name="report_btn_remove_photo">Buang foto</string>
+    <string name="report_photo_preview_desc">Pratonton foto laporan stesen air yang dilampirkan</string>
+    <string name="report_btn_submit">Hantar laporan</string>
+    <string name="report_login_required">Sila log masuk dengan e-mel UM untuk menghantar laporan.</string>
+    <string name="report_error_status_required">Sila pilih status sebelum menghantar.</string>
+    <string name="report_error_point_not_found">Stesen isian semula air tidak dapat dimuatkan.</string>
+    <string name="report_error_camera_permission">Kebenaran kamera diperlukan untuk mengambil foto.</string>
+    <string name="report_error_photo_save">Foto yang dipilih tidak dapat disimpan.</string>
+    <string name="report_submitted">Laporan dihantar. Status stesen dikemas kini.</string>
+
 </resources>
