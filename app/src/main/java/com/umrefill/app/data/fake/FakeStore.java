@@ -18,8 +18,8 @@ import java.util.List;
 /**
  * In-memory tables shared by the fake repositories, so every screen can be built before Room exists.
  *
- * PLACEHOLDER SAMPLE DATA: the FSKTM and ENG faculties, floors and positions below are made up.
- * Replace them with the walk-through data (seed sheet) once it is collected.
+ * FSKTM data is based on walk-through observations and manually calibrated coordinates.
+ * ENG data remains placeholder sample data.
  * FBL floors (floorId 6-9) are seeded with surveyed coordinates calibrated to map_fbl_*.webp drawables.
  *
  * Demo accounts: admin@um.edu.my / admin123 (admin), student@siswa.um.edu.my / student123 (user).
@@ -52,10 +52,17 @@ final class FakeStore {
         faculties.add(new Faculty(2, "Faculty of Engineering", "ENG"));
         faculties.add(new Faculty(3, "Faculty of Languages and Linguistics", "FBL"));
 
-        // Placeholder sample floors for FSKTM and ENG (to be updated with walk-through data)
-        floors.add(new Floor(1, 1, 0, "Block A - Ground Floor", "fsktm_blk_a_g"));
-        floors.add(new Floor(2, 1, 1, "Block A - Floor 1", "fsktm_blk_a_f1"));
-        floors.add(new Floor(3, 1, 2, "Block A - Floor 2", "fsktm_blk_a_f2"));
+        // FSKTM Block A Floors (facultyId = 1)
+        floors.add(new Floor(1, 1, 0, "Block A · Ground Floor", "map_fsktm_blk_a_ground"));
+        floors.add(new Floor(2, 1, 1, "Block A · Floor 1", "map_fsktm_blk_a_floor1"));
+        floors.add(new Floor(3, 1, 2, "Block A · Floor 2", "map_fsktm_blk_a_floor2"));
+
+        // FSKTM Block B Floors (facultyId = 1)
+        floors.add(new Floor(10, 1, 0, "Block B · Ground Floor", "map_fsktm_blk_b_ground"));
+        floors.add(new Floor(11, 1, 1, "Block B · Floor 1", "map_fsktm_blk_b_floor1"));
+        floors.add(new Floor(12, 1, 2, "Block B · Floor 2", "map_fsktm_blk_b_floor2"));
+
+        // Placeholder sample floors for ENG
         floors.add(new Floor(4, 2, 0, "Ground floor", null));
         floors.add(new Floor(5, 2, 1, "Level 1", null));
 
@@ -65,9 +72,43 @@ final class FakeStore {
         floors.add(new Floor(8, 3, 0, "Bakawali · Ground Floor", "map_fbl_bakawali_ground"));
         floors.add(new Floor(9, 3, 1, "Bakawali · Floor 1", "map_fbl_bakawali_floor1"));
 
-        for (long floorId = 1; floorId <= 5; floorId++) {
-            entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", 0.50f, 0.50f));
-            entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", 0.10f, 0.85f));
+        // FSKTM Block A Ground Floor (Floor ID = 1)
+        entryPoints.add(new EntryPoint(11, 1, "Main Entrance", 0.52f, 0.796f));
+        entryPoints.add(new EntryPoint(12, 1, "Exit to Block B", 0.15f, 0.39f));
+        entryPoints.add(new EntryPoint(13, 1, "East Exit", 0.90f, 0.39f));
+        entryPoints.add(new EntryPoint(14, 1, "Main Stairs", 0.52f, 0.70f));
+
+        // FSKTM Block A Floor 1 （Floor ID = 2)
+        entryPoints.add(new EntryPoint(21, 2, "Main Stairs", 0.52f, 0.73f));
+        entryPoints.add(new EntryPoint(22, 2, "Bridge to Block B", 0.15f, 0.41f));
+
+        // FSKTM Block A Floor 2 (Floor ID = 3)
+        entryPoints.add(new EntryPoint(31, 3, "West Exit", 0.13f, 0.42f));
+        entryPoints.add(new EntryPoint(32, 3, "East Exit", 0.86f, 0.42f));
+        entryPoints.add(new EntryPoint(33, 3, "Main Stairs", 0.48f, 0.705f));
+
+        // FSKTM Block B Ground Floor (Floor ID = 10)
+        entryPoints.add(new EntryPoint(101, 10, "Side Entrance", 0.70f, 0.65f));
+        entryPoints.add(new EntryPoint(102, 10, "Exit to Block A", 0.86f, 0.35f));
+        entryPoints.add(new EntryPoint(103, 10, "North Exit", 0.475f, 0.125f));
+        entryPoints.add(new EntryPoint(104, 10, "South Exit", 0.51f, 0.88f));
+        entryPoints.add(new EntryPoint(105, 10, "Lift", 0.51f, 0.71f));
+        entryPoints.add(new EntryPoint(106, 10, "Main Stairs", 0.64f, 0.555f));
+
+        // FSKTM Block B Floor 1 (Floor ID = 11)
+        entryPoints.add(new EntryPoint(111, 11, "Lift", 0.525f, 0.71f));
+        entryPoints.add(new EntryPoint(112, 11, "Main Stairs", 0.64f, 0.565f));
+        entryPoints.add(new EntryPoint(113, 11, "Stairs near Block A", 0.80f, 0.38f));
+
+        // FSKTM Block B Floor 2 (Floor ID = 12)
+        entryPoints.add(new EntryPoint(121, 12, "Lift", 0.49f, 0.71f));
+        entryPoints.add(new EntryPoint(122, 12, "Main Stairs", 0.61f, 0.56f));
+        entryPoints.add(new EntryPoint(123, 12, "Exit to Block A", 0.85f, 0.39f));
+
+        // Placeholder entry points for ENG (Floor ID 4–5)
+        for (long floorId = 4; floorId <= 5; floorId++) {
+        entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", 0.50f, 0.50f));
+        entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", 0.10f, 0.85f));
         }
 
         // FBL Floor 6: Anggerik Ground Floor Entry Points (Calibrated to map_fbl_anggerik_ground.webp)
@@ -97,15 +138,7 @@ final class FakeStore {
         entryPoints.add(new EntryPoint(93, 9, "West Stairs (Near TS2)", 0.102f, 0.385f));
         entryPoints.add(new EntryPoint(94, 9, "East Stairs (Near TS26)", 0.890f, 0.385f));
 
-        // Placeholder sample refill points for FSKTM & ENG
-        points.add(new RefillPoint(1, 1, "Cooler near the lifts", PointType.COLD, PointStatus.WORKING,
-                0.58f, 0.45f, "Right of the main lifts", now - (2L * hour), "UMR-FSKTM-G-01", true));
-        points.add(new RefillPoint(2, 1, "Tap by the cafe", PointType.NORMAL, PointStatus.BROKEN,
-                0.85f, 0.20f, "Next to the cafe entrance", now - (26L * hour), "UMR-FSKTM-G-02", true));
-        points.add(new RefillPoint(3, 2, "Filtered dispenser", PointType.FILTERED, PointStatus.WORKING,
-                0.30f, 0.60f, "Outside lab 1", now - (5L * hour), "UMR-FSKTM-1-01", false));
-        points.add(new RefillPoint(4, 3, "Cooler at corridor end", PointType.COLD, PointStatus.EMPTY,
-                0.90f, 0.50f, "End of the east corridor", now - (48L * hour), "UMR-FSKTM-2-01", false));
+        // Placeholder sample refill points for ENG
         points.add(new RefillPoint(5, 4, "Lobby cooler", PointType.COLD, PointStatus.WORKING,
                 0.50f, 0.30f, "Main lobby, by the notice board", now - hour, "UMR-ENG-G-01", true));
         points.add(new RefillPoint(6, 5, "Filtered tap", PointType.FILTERED, PointStatus.DIRTY,
@@ -132,6 +165,22 @@ final class FakeStore {
         // FBL Floor 9 (Bakawali Floor 1) — 1 Red Dot calibrated to map_fbl_bakawali_floor1.webp
         points.add(new RefillPoint(13, 9, "West Wing Dispenser (Near TS1 & TS2)", PointType.COLD, PointStatus.WORKING,
                 0.138f, 0.462f, "Along West lecturer corridor between TS1 and TS2 near toilets", now - hour, "UMR-FBL-BF1-01", true));
+
+        // FSKTM Block A Ground Floor
+        points.add(new RefillPoint(1, 1, "Water Dispenser 1", PointType.COLD, PointStatus.WORKING,
+                0.59f, 0.56f, "At the Lobby, near The Cube", now - hour, "UMR-FSKTM-G-01", true));
+
+        // FSKTM Block A Floor 2
+        points.add(new RefillPoint(2, 3, "Water Dispenser 2", PointType.COLD, PointStatus.WORKING,
+                0.35f, 0.82f, "Near the Surau", now - hour, "UMR-FSKTM-2-01", true));
+
+        // FSKTM Block B Ground Floor
+        points.add(new RefillPoint(3, 10, "Water Dispenser 3", PointType.COLD, PointStatus.WORKING,
+                0.83f, 0.38f, "At the exit to Block A", now - hour, "UMR-FSKTM-BG-01", true));
+
+        // FSKTM Block B Floor 1
+        points.add(new RefillPoint(4, 11, "Water Dispenser 4", PointType.COLD, PointStatus.WORKING,
+                0.61f, 0.34f, "In the Student Lounge", now - hour, "UMR-FSKTM-B1-01", true));
 
         users.add(makeUser(1, "admin@um.edu.my", "admin123", "Admin", UserRole.ADMIN));
         users.add(makeUser(2, "student@siswa.um.edu.my", "student123", "Demo Student", UserRole.USER));
