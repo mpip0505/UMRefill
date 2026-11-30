@@ -37,7 +37,6 @@ When starting work on an issue, check its body (`gh issue view <n>`) for files, 
 
 ## Open inconsistencies (resolve before building the affected screens)
 
-- **Pathway:** issue #3 requires an app-drawn path (graph/A*), while README and the design brief describe a static plan with pins and "no turn-by-turn directions". A computed path overlay is not live navigation, but README, PRD FR3.2 and the brief need updating once #3 picks an approach.
 - **Reporting login:** the design brief implies anyone can update a status; README/PRD require UM email login to report.
 - **Name:** brief uses "UM Refill", code/README use "UMRefill".
 

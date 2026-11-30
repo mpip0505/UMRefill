@@ -12,7 +12,7 @@
 UM Refill shows which water refill points around Universiti Malaya are working right now, and lets anyone standing at one update its status in three taps.
 
 - **Proposed SDG alignment:** SDG 6, target **6.b**: support and strengthen the participation of local communities in improving water management. Fallback: 13.3 (awareness).
-- **Floor guide = a static plan with pins.** It is **not** live navigation: no indoor positioning, no "you are here", no turn-by-turn directions.
+- **Floor guide = a plan with pins and a computed path.** From the entry point the user picks (entrance, lift, stairs), the app draws the shortest corridor path to the nearest working point. It is **not** live navigation: no indoor positioning, no "you are here" that moves, no step-by-step turn instructions.
 
 ### Personas (draft: validate in the user study)
 
@@ -115,7 +115,7 @@ After login, the app opens Report for **the same point**, so the guest loses no 
 | 03 | List | Points sorted by distance with status badges; sort/hide-broken chips. |
 | 04 | Search & filters | Bottom sheet: search, status, water type, filtered, wheelchair height, zone. |
 | 05 | Point detail | Photo, status block, info grid, Floor guide, directions to the building, recent reports, **Report status** button. |
-| 06 | Floor guide | Static floor plan with pins, floor switcher, "not live navigation" notice. |
+| 06 | Floor guide | Floor plan with pins, entry-point picker, computed path to the nearest working point (distance + turns), floor switcher, "not live navigation" notice. |
 | 06L | Floor guide (landscape) | Larger plan; side panel with floors and point info (`layout-land`). |
 | 07 | Scan QR | Camera viewfinder; auto-reads the station sticker and opens its detail. No login needed. |
 | 08 | Report status | Four large status buttons (one tap submits). **AI hints:** a history hint ("usually runs Low at lunchtime") and an optional photo check ("looks like an empty tank, mark Empty?"). Optional note. |
