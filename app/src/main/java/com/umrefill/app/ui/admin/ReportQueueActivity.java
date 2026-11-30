@@ -1,22 +1,280 @@
 package com.umrefill.app.ui.admin;
 
 import android.os.Bundle;
+import android.text.format.DateUtils;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.umrefill.app.R;
+import com.umrefill.app.ai.FaultFlagger;
+import com.umrefill.app.data.ServiceLocator;
+import com.umrefill.app.data.entity.Faculty;
+import com.umrefill.app.data.entity.Floor;
+import com.umrefill.app.data.entity.PointStatus;
+import com.umrefill.app.data.entity.RefillPoint;
+import com.umrefill.app.data.entity.Report;
+import com.umrefill.app.data.entity.User;
+import com.umrefill.app.data.repo.RefillPointRepository;
+import com.umrefill.app.data.repo.ReportRepository;
 import com.umrefill.app.ui.common.BaseActivity;
-import com.umrefill.app.ui.common.Placeholder;
+import com.umrefill.app.util.AppExecutors;
+import com.umrefill.app.util.SessionManager;
 
-/** OWNER: Dev C (reporting and admin). */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * FR4.3 & FR6.3: Lists open reports with "Likely faulty" points promoted to the top,
+ * newest first, letting admins mark points fixed or out of service.
+ * OWNER: Dev C (reporting and admin).
+ */
 public class ReportQueueActivity extends BaseActivity {
+
+    private RecyclerView recyclerReports;
+    private TextView txtEmptyQueue;
+    private ReportQueueAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_report_queue);
         setTitle(R.string.title_report_queue);
-        Placeholder.show(findViewById(android.R.id.content), "TODO Dev C\n"
-                + "FR4.3: list open reports, newest first (ServiceLocator.reports().getOpenReports()).\n"
-                + "Tap one -> mark the point fixed or out of service (reports().resolve(...)).\n"
-                + "FR6.3: show 'likely faulty' points first (FaultFlagger, from the AI lead).");
+
+        recyclerReports = findViewById(R.id.recyclerReports);
+        txtEmptyQueue = findViewById(R.id.txtEmptyQueue);
+
+        adapter = new ReportQueueAdapter(new ReportQueueAdapter.ActionListener() {
+            @Override
+            public void onMarkFixed(@NonNull Report report) {
+                resolveReport(report, PointStatus.WORKING, R.string.msg_marked_fixed);
+            }
+
+            @Override
+            public void onMarkOutOfService(@NonNull Report report) {
+                resolveReport(report, PointStatus.OUT_OF_SERVICE, R.string.msg_marked_out_of_service);
+            }
+        });
+
+        recyclerReports.setLayoutManager(new LinearLayoutManager(this));
+        recyclerReports.setAdapter(adapter);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadOpenReports();
+    }
+
+    private void loadOpenReports() {
+        AppExecutors.io().execute(() -> {
+            ReportRepository reportRepo = ServiceLocator.reports();
+            RefillPointRepository pointRepo = ServiceLocator.refillPoints();
+
+            Map<Long, String> facultyCodes = new HashMap<>();
+            for (Faculty f : pointRepo.getFaculties()) {
+                facultyCodes.put(f.facultyId, f.shortCode);
+            }
+
+            List<Report> openReports = reportRepo.getOpenReports();
+            long now = System.currentTimeMillis();
+
+            Map<Long, Boolean> likelyFaultyCache = new HashMap<>();
+            Map<Long, RefillPoint> pointCache = new HashMap<>();
+            Map<Long, Floor> floorCache = new HashMap<>();
+
+            List<QueueItem> items = new ArrayList<>();
+            for (Report report : openReports) {
+                Boolean flagged = likelyFaultyCache.get(report.pointId);
+                if (flagged == null) {
+                    flagged = FaultFlagger.isLikelyFaulty(
+                            reportRepo.getReportsForPoint(report.pointId), now);
+                    likelyFaultyCache.put(report.pointId, flagged);
+                }
+
+                RefillPoint point = pointCache.get(report.pointId);
+                if (point == null && !pointCache.containsKey(report.pointId)) {
+                    point = pointRepo.getPoint(report.pointId);
+                    pointCache.put(report.pointId, point);
+                }
+
+                String pointName = point != null
+                        ? point.name
+                        : getString(R.string.report_location_unknown);
+                String location = "";
+                if (point != null) {
+                    Floor floor = floorCache.get(point.floorId);
+                    if (floor == null && !floorCache.containsKey(point.floorId)) {
+                        floor = pointRepo.getFloor(point.floorId);
+                        floorCache.put(point.floorId, floor);
+                    }
+                    if (floor != null) {
+                        String code = facultyCodes.get(floor.facultyId);
+                        location = code != null ? code + " · " + floor.label : floor.label;
+                    }
+                }
+
+                items.add(new QueueItem(report, pointName, location, flagged));
+            }
+
+            sortQueueItems(items);
+
+            AppExecutors.main().execute(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                adapter.submit(items);
+                boolean empty = items.isEmpty();
+                txtEmptyQueue.setVisibility(empty ? View.VISIBLE : View.GONE);
+                recyclerReports.setVisibility(empty ? View.GONE : View.VISIBLE);
+            });
+        });
+    }
+
+    private void resolveReport(@NonNull Report report, @NonNull String newStatus, @StringRes int toastRes) {
+        User current = SessionManager.currentUser();
+        long adminId = current != null ? current.userId : 1L;
+
+        AppExecutors.io().execute(() -> {
+            ServiceLocator.reports().resolve(report.reportId, adminId, newStatus);
+            AppExecutors.main().execute(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                toast(toastRes);
+                loadOpenReports();
+            });
+        });
+    }
+
+    /**
+     * Sorts queue items so "likely faulty" points come first, then newest reports first.
+     */
+    static void sortQueueItems(@NonNull List<QueueItem> items) {
+        Collections.sort(items, (a, b) -> {
+            int faultyCompare = Boolean.compare(b.likelyFaulty, a.likelyFaulty);
+            if (faultyCompare != 0) {
+                return faultyCompare;
+            }
+            return Long.compare(b.report.createdAt, a.report.createdAt);
+        });
+    }
+
+    static final class QueueItem {
+        final Report report;
+        final String pointName;
+        final String locationLabel;
+        final boolean likelyFaulty;
+
+        QueueItem(@NonNull Report report, @NonNull String pointName,
+                  @NonNull String locationLabel, boolean likelyFaulty) {
+            this.report = report;
+            this.pointName = pointName;
+            this.locationLabel = locationLabel;
+            this.likelyFaulty = likelyFaulty;
+        }
+    }
+
+    private static final class ReportQueueAdapter extends RecyclerView.Adapter<ReportQueueAdapter.Holder> {
+
+        interface ActionListener {
+            void onMarkFixed(@NonNull Report report);
+            void onMarkOutOfService(@NonNull Report report);
+        }
+
+        private final List<QueueItem> items = new ArrayList<>();
+        private final ActionListener listener;
+
+        ReportQueueAdapter(@NonNull ActionListener listener) {
+            this.listener = listener;
+        }
+
+        void submit(@NonNull List<QueueItem> newItems) {
+            items.clear();
+            items.addAll(newItems);
+            notifyDataSetChanged();
+        }
+
+        @NonNull
+        @Override
+        public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View v = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_report_queue, parent, false);
+            return new Holder(v);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull Holder holder, int position) {
+            QueueItem item = items.get(position);
+            Report report = item.report;
+
+            holder.txtPointName.setText(item.pointName);
+            holder.txtLikelyFaultyBadge.setVisibility(item.likelyFaulty ? View.VISIBLE : View.GONE);
+
+            if (item.locationLabel.isEmpty()) {
+                holder.txtLocation.setVisibility(View.GONE);
+            } else {
+                holder.txtLocation.setVisibility(View.VISIBLE);
+                holder.txtLocation.setText(item.locationLabel);
+            }
+
+            holder.txtStatusBadge.setText(AdminUiHelper.getStatusLabelRes(report.status));
+            holder.txtStatusBadge.setBackgroundColor(ContextCompat.getColor(
+                    holder.itemView.getContext(), AdminUiHelper.getStatusBgColorRes(report.status)));
+            holder.txtStatusBadge.setTextColor(ContextCompat.getColor(
+                    holder.itemView.getContext(), AdminUiHelper.getStatusTextColorRes(report.status)));
+
+            CharSequence relativeTime = DateUtils.getRelativeTimeSpanString(
+                    report.createdAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS);
+            holder.txtTimestamp.setText(relativeTime);
+
+            if (report.note != null && !report.note.trim().isEmpty()) {
+                holder.txtNote.setText(report.note.trim());
+            } else {
+                holder.txtNote.setText(R.string.report_no_note);
+            }
+
+            holder.btnMarkFixed.setOnClickListener(v -> listener.onMarkFixed(report));
+            holder.btnOutOfService.setOnClickListener(v -> listener.onMarkOutOfService(report));
+        }
+
+        @Override
+        public int getItemCount() {
+            return items.size();
+        }
+
+        static final class Holder extends RecyclerView.ViewHolder {
+            final TextView txtPointName;
+            final TextView txtLikelyFaultyBadge;
+            final TextView txtLocation;
+            final TextView txtStatusBadge;
+            final TextView txtTimestamp;
+            final TextView txtNote;
+            final Button btnMarkFixed;
+            final Button btnOutOfService;
+
+            Holder(@NonNull View itemView) {
+                super(itemView);
+                txtPointName = itemView.findViewById(R.id.txtPointName);
+                txtLikelyFaultyBadge = itemView.findViewById(R.id.txtLikelyFaultyBadge);
+                txtLocation = itemView.findViewById(R.id.txtLocation);
+                txtStatusBadge = itemView.findViewById(R.id.txtStatusBadge);
+                txtTimestamp = itemView.findViewById(R.id.txtTimestamp);
+                txtNote = itemView.findViewById(R.id.txtNote);
+                btnMarkFixed = itemView.findViewById(R.id.btnMarkFixed);
+                btnOutOfService = itemView.findViewById(R.id.btnOutOfService);
+            }
+        }
     }
 }

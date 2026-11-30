@@ -77,4 +77,50 @@
     <string name="status_out_of_service">Out of Service</string>
     <string name="status_unknown">Unknown</string>
 
+    <!-- Module 5 & 6: Admin Tools (Dev C) -->
+    <string name="admin_title">Admin tools</string>
+    <string name="admin_summary_format">%1$d open reports · %2$d likely faulty · %3$d refill points</string>
+    <string name="btn_report_queue">Report queue</string>
+    <string name="btn_manage_points">Manage points</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="report_queue_empty">No open reports right now.</string>
+    <string name="badge_likely_faulty">Likely faulty</string>
+    <string name="btn_mark_fixed">Mark fixed</string>
+    <string name="btn_out_of_service">Out of service</string>
+    <string name="msg_marked_fixed">Marked as working</string>
+    <string name="msg_marked_out_of_service">Marked out of service</string>
+    <string name="report_no_note">No additional note</string>
+    <string name="report_location_unknown">Unknown point</string>
+    <string name="manage_select_faculty">Faculty</string>
+    <string name="manage_select_floor">Floor</string>
+    <string name="btn_add_point">Add point</string>
+    <string name="manage_points_empty">No refill points on this floor.</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="dialog_add_point_title">Add refill point</string>
+    <string name="dialog_edit_point_title">Edit refill point</string>
+    <string name="hint_point_name">Point name</string>
+    <string name="hint_point_type">Water type</string>
+    <string name="hint_point_status">Status</string>
+    <string name="hint_point_x">X position (0.0 – 1.0)</string>
+    <string name="hint_point_y">Y position (0.0 – 1.0)</string>
+    <string name="hint_point_note">Location note</string>
+    <string name="hint_point_qr">QR code (optional)</string>
+    <string name="label_point_accessible">Wheelchair accessible</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="error_point_name_required">Point name is required</string>
+    <string name="error_invalid_coordinate">Enter a value between 0.0 and 1.0</string>
+    <string name="msg_point_added">Refill point added</string>
+    <string name="msg_point_updated">Refill point updated</string>
+    <string name="msg_point_deleted">Refill point deleted</string>
+    <string name="dialog_delete_point_title">Delete refill point?</string>
+    <string name="dialog_delete_point_message">Remove \"%1$s\" from this floor?</string>
+    <string name="point_coords_format">(%1$.2f, %2$.2f)</string>
+    <string name="point_accessible_tag">Accessible</string>
+    <string name="csv_share_title">Share points &amp; faults CSV</string>
+    <string name="csv_share_subject">UMRefill Points &amp; Open Faults Export</string>
+    <string name="msg_csv_export_failed">Could not export CSV</string>
+    <string name="msg_no_share_app">No app available to share CSV</string>
+
 </resources>

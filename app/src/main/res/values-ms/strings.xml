@@ -63,5 +63,53 @@
     <string name="status_dirty">Kotor</string>
     <string name="status_out_of_service">Tidak Beroperasi</string>
     <string name="status_unknown">Tidak diketahui</string>
+
+    <!-- Module 5 & 6: Admin Tools (BM) -->
+    <string name="title_report_queue">Barisan laporan</string>
+    <string name="title_manage_points">Urus stesen</string>
+    <string name="admin_title">Alatan admin</string>
+    <string name="admin_summary_format">%1$d laporan terbuka · %2$d berkemungkinan rosak · %3$d stesen air</string>
+    <string name="btn_report_queue">Barisan laporan</string>
+    <string name="btn_manage_points">Urus stesen</string>
+    <string name="btn_export_csv">Eksport CSV</string>
+    <string name="report_queue_empty">Tiada laporan terbuka buat masa ini.</string>
+    <string name="badge_likely_faulty">Berkemungkinan rosak</string>
+    <string name="btn_mark_fixed">Tanda dibaiki</string>
+    <string name="btn_out_of_service">Tidak beroperasi</string>
+    <string name="msg_marked_fixed">Ditanda sebagai tersedia</string>
+    <string name="msg_marked_out_of_service">Ditanda tidak beroperasi</string>
+    <string name="report_no_note">Tiada catatan tambahan</string>
+    <string name="report_location_unknown">Stesen tidak diketahui</string>
+    <string name="manage_select_faculty">Fakulti</string>
+    <string name="manage_select_floor">Aras</string>
+    <string name="btn_add_point">Tambah stesen</string>
+    <string name="manage_points_empty">Tiada stesen air di aras ini.</string>
+    <string name="btn_edit">Sunting</string>
+    <string name="btn_delete">Padam</string>
+    <string name="dialog_add_point_title">Tambah stesen air</string>
+    <string name="dialog_edit_point_title">Sunting stesen air</string>
+    <string name="hint_point_name">Nama stesen</string>
+    <string name="hint_point_type">Jenis air</string>
+    <string name="hint_point_status">Status</string>
+    <string name="hint_point_x">Kedudukan X (0.0 – 1.0)</string>
+    <string name="hint_point_y">Kedudukan Y (0.0 – 1.0)</string>
+    <string name="hint_point_note">Nota lokasi</string>
+    <string name="hint_point_qr">Kod QR (pilihan)</string>
+    <string name="label_point_accessible">Mesra kerusi roda</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="error_point_name_required">Nama stesen diperlukan</string>
+    <string name="error_invalid_coordinate">Masukkan nilai antara 0.0 dan 1.0</string>
+    <string name="msg_point_added">Stesen air ditambah</string>
+    <string name="msg_point_updated">Stesen air dikemas kini</string>
+    <string name="msg_point_deleted">Stesen air dipadam</string>
+    <string name="dialog_delete_point_title">Padam stesen air?</string>
+    <string name="dialog_delete_point_message">Buang \"%1$s\" daripada aras ini?</string>
+    <string name="point_coords_format">(%1$.2f, %2$.2f)</string>
+    <string name="point_accessible_tag">Mesra OKU</string>
+    <string name="csv_share_title">Kongsi CSV stesen &amp; kerosakan</string>
+    <string name="csv_share_subject">Eksport Stesen &amp; Laporan Terbuka UMRefill</string>
+    <string name="msg_csv_export_failed">Gagal mengeksport CSV</string>
+    <string name="msg_no_share_app">Tiada aplikasi untuk berkongsi CSV</string>
     
 </resources>
