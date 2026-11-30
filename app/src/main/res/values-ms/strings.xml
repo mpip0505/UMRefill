@@ -6,6 +6,15 @@
     <string name="tab_account">Akaun</string>
     <string name="tab_admin">Admin</string>
     <string name="choose_faculty">Pilih fakulti</string>
+    <string name="view_plan">Pelan</string>
+    <string name="view_list">Senarai</string>
+
+    <!-- Screen titles -->
+    <string name="title_floors">Aras</string>
+    <string name="title_point">Stesen air</string>
+    <string name="title_report">Lapor status</string>
+    <string name="title_report_queue">Barisan laporan</string>
+    <string name="title_manage_points">Urus stesen</string>
 
     <!-- Module 1: Accounts (Dev D) -->
     <string name="title_login">Log masuk</string>
@@ -52,7 +61,10 @@
     <string name="badge_available">✓ Tersedia</string>
     <string name="badge_switch_floor">↪ Tukar Aras</string>
     <string name="nearest_working_format">Terdekat berfungsi: %1$s (%2$s)</string>
-    <string name="nearest_direction_format">%1$s · %2$d belokan · %3$s</string>
+    <!-- Malay has no singular/plural distinction, so only "other" is needed. -->
+    <plurals name="nearest_direction_format">
+        <item quantity="other">%1$s · %2$d belokan · %3$s</item>
+    </plurals>
     <string name="no_working_points">Tiada stesen air berfungsi di aras ini.</string>
     <string name="route_unreachable_points">Stesen air berfungsi wujud di aras ini, tetapi tiada laluan koridor bersambung ditemui.</string>
     <string name="debug_mode_bitmap_extractor">Mod pengekstrak bitmap automatik (grid visi)</string>

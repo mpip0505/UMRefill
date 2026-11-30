@@ -363,8 +363,9 @@ public class FloorPlanFragment extends Fragment {
                     ContextCompat.getColor(context, R.color.umr_status_available_text));
             txtNearestBadge.setText(R.string.badge_available);
             txtNearestTitle.setText(nearest.name);
-            txtNearestNote.setText(getString(
-                    R.string.nearest_direction_format,
+            txtNearestNote.setText(getResources().getQuantityString(
+                    R.plurals.nearest_direction_format,
+                    route.turnCount,
                     formatPointTypeLabel(nearest.type),
                     route.turnCount,
                     nearest.locationNote));
