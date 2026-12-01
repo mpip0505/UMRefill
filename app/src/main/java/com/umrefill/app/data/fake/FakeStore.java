@@ -78,7 +78,7 @@ final class FakeStore {
         entryPoints.add(new EntryPoint(13, 1, "East Exit", 0.90f, 0.39f));
         entryPoints.add(new EntryPoint(14, 1, "Main Stairs", 0.52f, 0.70f));
 
-        // FSKTM Block A Floor 1 （Floor ID = 2)
+        // FSKTM Block A Floor 1 (Floor ID = 2)
         entryPoints.add(new EntryPoint(21, 2, "Main Stairs", 0.52f, 0.73f));
         entryPoints.add(new EntryPoint(22, 2, "Bridge to Block B", 0.15f, 0.41f));
 
@@ -107,8 +107,8 @@ final class FakeStore {
 
         // Placeholder entry points for ENG (Floor ID 4–5)
         for (long floorId = 4; floorId <= 5; floorId++) {
-        entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", 0.50f, 0.50f));
-        entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", 0.10f, 0.85f));
+            entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", 0.50f, 0.50f));
+            entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", 0.10f, 0.85f));
         }
 
         // FBL Floor 6: Anggerik Ground Floor Entry Points (Calibrated to map_fbl_anggerik_ground.webp)
