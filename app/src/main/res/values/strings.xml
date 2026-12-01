@@ -44,10 +44,14 @@
 
     <!-- Module 2: Browse & Filters (Shared with Dev A) -->
     <string name="filter_working_only">Working only</string>
+    <string name="filter_type_all">All types</string>
     <string name="filter_type_cold">Cold</string>
     <string name="filter_type_filtered">Filtered</string>
     <string name="filter_type_normal">Normal</string>
     <string name="empty_points_filtered">No refill points match the selected filters.</string>
+    <string name="no_floors_found">No floors available for this faculty.</string>
+    <string name="points_count_format">%1$d refill point(s)</string>
+    <string name="accessible_badge">Wheelchair accessible</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding -->
     <string name="floor_guide_notice">ⓘ Pinch or double-tap to zoom. Pick an entrance or tap any corridor to route.</string>

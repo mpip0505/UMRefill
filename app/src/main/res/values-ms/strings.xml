@@ -40,10 +40,14 @@
 
     <!-- Module 2: Browse & Filters (BM) -->
     <string name="filter_working_only">Berfungsi sahaja</string>
+    <string name="filter_type_all">Semua jenis</string>
     <string name="filter_type_cold">Sejuk</string>
     <string name="filter_type_filtered">Bertapis</string>
     <string name="filter_type_normal">Biasa</string>
     <string name="empty_points_filtered">Tiada stesen air sepadan dengan tapisan.</string>
+    <string name="no_floors_found">Tiada aras ditemui untuk fakulti ini.</string>
+    <string name="points_count_format">%1$d stesen air</string>
+    <string name="accessible_badge">Mesra kerusi roda</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding (BM) -->
     <string name="floor_guide_notice">ⓘ Cubit atau dwi-ketik untuk zum. Pilih pintu masuk atau ketik koridor untuk laluan.</string>

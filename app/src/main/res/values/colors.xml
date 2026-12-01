@@ -36,4 +36,9 @@
     <color name="umr_status_faulty_text">#6E2859</color>
     <color name="umr_status_faulty_bg">#F5E1EE</color>
 
+    <!-- Out of Service status tokens -->
+    <color name="umr_status_out_of_service_text">#3F4650</color>
+    <color name="umr_status_out_of_service_bg">#E2E8F0</color>
+    <color name="umr_status_out_of_service_icon">#5F6773</color>
+
 </resources>
