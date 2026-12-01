@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">UMRefill</string>
+    <string name="app_name" translatable="false">UMRefill</string>
 
     <!-- Bottom navigation -->
     <string name="tab_browse">Browse</string>
@@ -65,7 +65,10 @@
     <string name="badge_available">✓ Available</string>
     <string name="badge_switch_floor">↪ Switch Floor</string>
     <string name="nearest_working_format">Nearest working: %1$s (%2$s)</string>
-    <string name="nearest_direction_format">%1$s · %2$d turns · %3$s</string>
+    <plurals name="nearest_direction_format">
+        <item quantity="one">%1$s · %2$d turn · %3$s</item>
+        <item quantity="other">%1$s · %2$d turns · %3$s</item>
+    </plurals>
     <string name="no_working_points">No working refill points on this floor.</string>
     <string name="route_unreachable_points">Working refill point exists on this floor, but no connected corridor route was found.</string>
     <string name="debug_mode_bitmap_extractor">Auto BitmapCorridorExtractor mode (vision grid)</string>

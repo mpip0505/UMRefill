@@ -112,7 +112,7 @@ There are six modules with 19 FRs. The brief's minimum is five modules with thre
 | ID | Requirement | Acceptance criteria | Priority |
 | --- | --- | --- | --- |
 | FR3.1 | The system shows a 2D floor plan with every point pinned | Pins sit at their stored x/y percentages on any screen size and in both orientations | Must |
-| FR3.2 | The system highlights the nearest working point from a chosen entry point (lift, stairs, entrance) and shows a direction note | Changing the entry point changes the highlight; broken points are never highlighted | Must |
+| FR3.2 | The system highlights the nearest working point from a chosen entry point (lift, stairs, entrance), draws the walking path to it along the corridors, and shows a direction note | Changing the entry point changes the highlight and the path; broken points are never highlighted | Must |
 | FR3.3 | Tapping a pin shows the point's type, status and last-confirmed date | The detail sheet opens in one tap and has a Report button | Must |
 | FR3.4 | Scanning a station's QR code opens its detail page | Scanning a printed code opens the right station; an unknown code shows an error, not a crash | Should |
 
@@ -179,14 +179,14 @@ Screens never touch Room directly. They call repository interfaces, so a Supabas
 | Entity | Key fields | Notes |
 | --- | --- | --- |
 | Faculty | facultyId, name, shortCode | Seeded |
-| Floor | floorId, facultyId → Faculty, level, label, planImage | planImage = drawable name |
-| EntryPoint | entryId, floorId → Floor, name, xPct, yPct | Lift, stairs or entrance used for "nearest" |
+| Floor | floorId, facultyId → Faculty, building, level, label, planImage | planImage = drawable name; building groups floors of the same block (e.g. "Block A") |
+| EntryPoint | entryId, floorId → Floor, name, kind, xPct, yPct | Starting point for "nearest"; kind = ENTRANCE, STAIRS, LIFT, BRIDGE or CORRIDOR |
 | RefillPoint | pointId, floorId → Floor, name, type, status, xPct, yPct, locationNote, lastConfirmedAt, qrCode, accessible | type: COLD, FILTERED, NORMAL; status: WORKING, BROKEN, EMPTY, DIRTY, OUT\_OF\_SERVICE |
 | Report | reportId, pointId → RefillPoint, userId → User, status, note, photoPath, aiLabel, aiConfidence, createdAt, resolved, resolvedBy | Photos go to app internal storage |
 | User | userId, email, passwordHash, salt, role, displayName | role: USER or ADMIN; never store plain-text passwords |
 | RefillLog | logId, userId → User, pointId → RefillPoint, loggedAt | Feeds FR5.1 and FR5.2 |
 
-**Nearest point (FR3.2):** take the chosen EntryPoint's (xPct, yPct) and pick the WORKING point on that floor with the smallest straight-line distance. Say in the report that this is approximate.
+**Nearest point (FR3.2):** each floor has a corridor waypoint graph in `assets/maps/` (nodes at xPct/yPct, weighted edges); if a floor has none, a graph is extracted from the plan image. The chosen EntryPoint and every WORKING point on that floor are snapped onto the nearest corridor edge, and Dijkstra picks the point with the shortest walking path. The app draws that path and shows an approximate distance (graph length × an estimated floor span) and the number of turns. If no working point is reachable on the floor, it routes to the nearest stairs or lift and offers the floor that has one. Say in the report that distances are approximate.
 
 **Seed data:** walk-through teams fill one shared sheet (faculty, floor, point name, xPct, yPct, type, status, note, photo). #6 converts it to `assets/seed.json`, which loads on first launch.
 

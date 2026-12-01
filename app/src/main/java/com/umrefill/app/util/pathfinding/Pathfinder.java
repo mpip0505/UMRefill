@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.gson.Gson;
+import com.umrefill.app.data.entity.EntryKind;
 import com.umrefill.app.data.entity.EntryPoint;
 import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.RefillPoint;
@@ -20,7 +21,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.PriorityQueue;
 
@@ -169,7 +169,8 @@ public final class Pathfinder {
         }
         FloorGraph temp = cloneGraph(graph);
         GraphNode projected = insertProjectedNode(temp, "__snap__", rawEntry.xPct, rawEntry.yPct);
-        return new EntryPoint(rawEntry.entryId, rawEntry.floorId, rawEntry.name, projected.xPct, projected.yPct);
+        return new EntryPoint(rawEntry.entryId, rawEntry.floorId, rawEntry.name, rawEntry.kind,
+                projected.xPct, projected.yPct);
     }
 
     /**
@@ -263,7 +264,7 @@ public final class Pathfinder {
 
         List<EntryPoint> verticalConnectors = new ArrayList<>();
         for (EntryPoint ep : floorExits) {
-            if (isVerticalTransitionExit(ep)) {
+            if (EntryKind.leadsToAnotherFloor(ep.kind)) {
                 verticalConnectors.add(ep);
             }
         }
@@ -296,23 +297,6 @@ public final class Pathfinder {
         int meters = Math.max(1, Math.round(bestCost * APPROX_FLOOR_SPAN_METERS));
         int turns = countSignificantTurns(bestPath);
         return new RouteResult(null, bestExit, bestPath, bestCost, meters, turns);
-    }
-
-    /**
-     * Filters EntryPoints for vertical floor-to-floor connectors (stairs, lifts, bridges)
-     * while excluding ground-only main entrances and flat corridor junctions.
-     */
-    public static boolean isVerticalTransitionExit(@NonNull EntryPoint entryPoint) {
-        String lower = entryPoint.name.toLowerCase(Locale.ROOT);
-        if (lower.contains("main entrance")) {
-            return false;
-        }
-        return lower.contains("stair")
-                || lower.contains("lift")
-                || lower.contains("elevator")
-                || lower.contains("bridge")
-                || lower.contains("tangga")
-                || lower.contains("lif");
     }
 
     @NonNull

@@ -18,10 +18,11 @@ Students and staff often don't know where the nearest working fountain or refill
 
 Four taps: **pick faculty → pick floor → 2D floor plan with pinned points → nearest working point highlighted.**
 
-This is a static floor-plan viewer with pins, **not** live indoor turn-by-turn navigation:
+This is a floor-plan viewer with pins and a **computed walking path**, **not** live indoor turn-by-turn navigation:
 - Each floor is a simple 2D plan (traced by the team), stored as an image with points placed by coordinates.
-- "Nearest" is measured from a reference point the user picks (entrance, lift or stairs), not live GPS, which does not work reliably indoors.
-- "Directions" are a pin on the plan plus a short note ("Level 2, left of the lifts").
+- Each floor also has a corridor waypoint graph (`app/src/main/assets/maps/<faculty>/*_graph.json`). If a floor has no graph yet, one is extracted from the plan image.
+- "Nearest" is the working point with the shortest walking distance along the corridors (Dijkstra on the graph), measured from a reference point the user picks (entrance, lift or stairs), not live GPS, which does not work reliably indoors.
+- "Directions" are the path drawn on the plan, an approximate distance and turn count, and a short note ("Level 2, left of the lifts"). The path is computed once from the chosen reference point; it does not track the user as they walk.
 
 ## Features _(planned)_
 

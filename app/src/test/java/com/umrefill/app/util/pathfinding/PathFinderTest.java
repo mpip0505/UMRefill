@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.umrefill.app.data.entity.EntryKind;
 import com.umrefill.app.data.entity.EntryPoint;
 import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.PointType;
@@ -19,7 +20,7 @@ import java.util.List;
 
 /**
  * Unit tests for Dijkstra corridor pathfinding, orthogonal corridor-edge snapping,
- * working-point selection, and vertical exit-stair filtering (FR3.2).
+ * working-point selection, and exit filtering by EntryKind (FR3.2).
  */
 public class PathFinderTest {
 
@@ -48,7 +49,7 @@ public class PathFinderTest {
     @Test
     public void snapEntryToCorridor_projectsOffCorridorTapOntoNearestEdge() {
         FloorGraph graph = buildSampleLShapedCorridorGraph();
-        EntryPoint rawTap = new EntryPoint(-999L, 6L, "Tapped Position", 0.30f, 0.92f);
+        EntryPoint rawTap = new EntryPoint(-999L, 6L, "Tapped Position", EntryKind.CORRIDOR, 0.30f, 0.92f);
 
         EntryPoint snapped = Pathfinder.snapEntryToCorridor(rawTap, graph);
         assertEquals(0.30f, snapped.xPct, 0.001f);
@@ -58,7 +59,7 @@ public class PathFinderTest {
     @Test
     public void findRouteToNearestWorking_skipsBrokenPointAndRoutesToWorkingPoint() {
         FloorGraph graph = buildSampleLShapedCorridorGraph();
-        EntryPoint start = new EntryPoint(1L, 6L, "West Entrance", 0.10f, 0.80f);
+        EntryPoint start = new EntryPoint(1L, 6L, "West Entrance", EntryKind.ENTRANCE, 0.10f, 0.80f);
 
         RefillPoint brokenCloser = new RefillPoint(
                 10L, 6L, "Closer Broken Dispenser", PointType.FILTERED, PointStatus.BROKEN,
@@ -86,7 +87,7 @@ public class PathFinderTest {
         disconnectedGraph.edges.add(new GraphEdge("a1", "a2", 0.10f));
         disconnectedGraph.edges.add(new GraphEdge("b1", "b2", 0.10f));
 
-        EntryPoint start = new EntryPoint(1L, 6L, "West Stairs", 0.10f, 0.80f);
+        EntryPoint start = new EntryPoint(1L, 6L, "West Stairs", EntryKind.STAIRS, 0.10f, 0.80f);
         RefillPoint unreachableWorking = new RefillPoint(
                 12L, 6L, "Isolated Cooler", PointType.COLD, PointStatus.WORKING,
                 0.85f, 0.20f, "Isolated Wing", 1000L, "UMR-TEST-03", true);
@@ -99,18 +100,36 @@ public class PathFinderTest {
     }
 
     @Test
-    public void findRouteToNearestExitStairs_filtersOutCorridorsAndMainEntrance() {
+    public void findRouteToNearestExitStairs_usesKindNotName() {
         FloorGraph graph = buildSampleLShapedCorridorGraph();
-        EntryPoint currentPos = new EntryPoint(-999L, 8L, "Custom Position", 0.15f, 0.80f);
+        EntryPoint currentPos = new EntryPoint(-999L, 8L, "Custom Position", EntryKind.CORRIDOR, 0.15f, 0.80f);
 
-        EntryPoint mainEntrance = new EntryPoint(81L, 8L, "Main Entrance (Foyer)", 0.18f, 0.80f);
-        EntryPoint flatCorridor = new EntryPoint(85L, 8L, "Perpustakaan Corridor", 0.20f, 0.80f);
-        EntryPoint actualStairs = new EntryPoint(82L, 8L, "North Stairs", 0.50f, 0.20f);
+        // Names are deliberately misleading: only the kind decides what leads to another floor.
+        EntryPoint entranceNamedStairs = new EntryPoint(81L, 8L, "Main Entrance Stairs (Lobi)", EntryKind.ENTRANCE, 0.18f, 0.80f);
+        EntryPoint corridor = new EntryPoint(85L, 8L, "Perpustakaan Corridor", EntryKind.CORRIDOR, 0.20f, 0.80f);
+        EntryPoint bridgeWithoutKeyword = new EntryPoint(72L, 8L, "Laluan Keluar", EntryKind.BRIDGE, 0.50f, 0.20f);
 
         Pathfinder.RouteResult exitRoute = Pathfinder.findRouteToNearestExitStairs(
-                currentPos, Arrays.asList(mainEntrance, flatCorridor, actualStairs), graph);
+                currentPos, Arrays.asList(entranceNamedStairs, corridor, bridgeWithoutKeyword), graph);
 
         assertNotNull(exitRoute.targetExitStairs);
-        assertEquals(82L, exitRoute.targetExitStairs.entryId);
+        assertEquals(72L, exitRoute.targetExitStairs.entryId);
+    }
+
+    @Test
+    public void snapEntryToCorridor_keepsKind() {
+        EntryPoint stairs = new EntryPoint(82L, 8L, "North Stairs", EntryKind.STAIRS, 0.52f, 0.30f);
+        EntryPoint snapped = Pathfinder.snapEntryToCorridor(stairs, buildSampleLShapedCorridorGraph());
+        assertEquals(EntryKind.STAIRS, snapped.kind);
+    }
+
+    @Test
+    public void entryKind_onlyStairsLiftAndBridgeLeadToAnotherFloor() {
+        assertTrue(EntryKind.leadsToAnotherFloor(EntryKind.STAIRS));
+        assertTrue(EntryKind.leadsToAnotherFloor(EntryKind.LIFT));
+        assertTrue(EntryKind.leadsToAnotherFloor(EntryKind.BRIDGE));
+        assertFalse(EntryKind.leadsToAnotherFloor(EntryKind.ENTRANCE));
+        assertFalse(EntryKind.leadsToAnotherFloor(EntryKind.CORRIDOR));
+        assertFalse(EntryKind.leadsToAnotherFloor(null));
     }
 }
