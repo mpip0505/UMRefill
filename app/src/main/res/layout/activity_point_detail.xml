@@ -1,49 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- PLACEHOLDER. The owner replaces this whole layout with the real design. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- 05 Point detail (FR3.3). Opened from a floor-plan pin, the point list, or a QR scan (FR3.4). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootPointDetail"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="@dimen/screen_margin">
+    android:background="@color/umr_surface"
+    android:orientation="vertical">
 
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/groupDetailContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_margin">
+
+            <TextView
+                android:id="@+id/txtPointName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textColor="@color/umr_on_surface"
+                tools:text="FSKTM Ground Floor Cooler" />
+
+            <TextView
+                android:id="@+id/txtPointWhere"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/umr_on_surface_variant"
+                tools:text="FSKTM · Ground floor" />
+
+            <!-- Status block: icon + word + colour (design brief hard rule 3), set by StatusStyle. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/screen_margin"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/screen_margin">
+
+                    <ImageView
+                        android:id="@+id/imgStatusIcon"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:importantForAccessibility="no"
+                        tools:src="@drawable/ic_status_working" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/gap"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textStyle="bold"
+                            tools:text="Available" />
+
+                        <TextView
+                            android:id="@+id/txtStatusUpdated"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            tools:text="Updated 2 hours ago" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Info list -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap"
+                app:cardBackgroundColor="@color/umr_surface_white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/umr_outline_variant"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/screen_margin"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="@dimen/screen_margin"
+                    android:paddingBottom="4dp">
+
+                    <include android:id="@+id/rowType" layout="@layout/item_info_row" />
+                    <include android:id="@+id/rowLocation" layout="@layout/item_info_row" />
+                    <include android:id="@+id/rowAccessible" layout="@layout/item_info_row" />
+                    <include android:id="@+id/rowLastConfirmed" layout="@layout/item_info_row" />
+                    <include android:id="@+id/rowQrCode" layout="@layout/item_info_row" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShowOnPlan"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="@string/detail_btn_show_on_plan"
+                app:icon="@drawable/ic_map" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Shown instead of the content when the point id is unknown or was deleted. -->
     <TextView
-        android:id="@+id/txtTodo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        style="@style/UMR.Hint"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:id="@+id/txtPointNotFound"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:padding="@dimen/screen_margin"
+        android:text="@string/detail_point_not_found"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="@color/umr_on_surface_variant"
+        android:visibility="gone" />
 
-    <!-- Temporary shortcuts so other devs can reach their screens before this one is built. -->
-    <Button
-        android:id="@+id/btnTemp1"
-        style="?attr/materialButtonOutlinedStyle"
-        android:layout_width="0dp"
+    <!-- Bottom actions: within thumb reach (design brief section 6, "Report status sits at the bottom"). -->
+    <LinearLayout
+        android:id="@+id/barActions"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/txtTodo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:background="@color/umr_surface_white"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/gap">
 
-    <Button
-        android:id="@+id/btnTemp2"
-        style="?attr/materialButtonOutlinedStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/btnTemp1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <!--
+            Slot for the "Log refill" button (FR5.1, issue #10, Austin).
+            Add the button inside this container and set it to visible; nothing else here needs to change.
+        -->
+        <FrameLayout
+            android:id="@+id/slotLogRefill"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone" />
 
-    <Button
-        android:id="@+id/btnTemp3"
-        style="?attr/materialButtonOutlinedStyle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/btnTemp2"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReportStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:text="@string/detail_btn_report_status"
+            app:backgroundTint="@color/umr_navy"
+            app:cornerRadius="24dp" />
+    </LinearLayout>
+</LinearLayout>

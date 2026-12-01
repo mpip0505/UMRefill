@@ -144,4 +144,39 @@
     <string name="csv_share_subject">Eksport Stesen &amp; Laporan Terbuka UMRefill</string>
     <string name="msg_csv_export_failed">Gagal mengeksport CSV</string>
     <string name="msg_no_share_app">Tiada aplikasi untuk berkongsi CSV</string>
+
+    <!-- Module 3: Butiran stesen (FR3.3) -->
+    <string name="detail_btn_report_status">Lapor status</string>
+    <string name="detail_btn_show_on_plan">Tunjuk pada pelan aras</string>
+    <string name="detail_point_not_found">Stesen air ini tidak dijumpai. Ia mungkin telah dibuang.</string>
+    <string name="detail_label_type">Jenis air</string>
+    <string name="detail_label_location">Lokasi</string>
+    <string name="detail_label_accessible">Mesra kerusi roda</string>
+    <string name="detail_label_last_confirmed">Terakhir disahkan</string>
+    <string name="detail_label_qr_code">Kod QR</string>
+    <string name="detail_value_yes">Ya</string>
+    <string name="detail_value_no">Tidak</string>
+    <string name="detail_value_none">Tiada catatan</string>
+    <string name="detail_value_never">Tidak pernah</string>
+    <string name="detail_status_updated_format">Dikemas kini %1$s</string>
+    <string name="detail_status_never_confirmed">Belum disahkan</string>
+    <string name="detail_status_content_desc">Status: %1$s. %2$s</string>
+
+    <!-- Module 3: Imbas QR (FR3.4) -->
+    <string name="scan_hint">Halakan kamera ke pelekat QR pada stesen air</string>
+    <string name="scan_preview_desc">Paparan kamera untuk mengimbas kod QR stesen air</string>
+    <string name="scan_btn_torch_on">Hidupkan lampu</string>
+    <string name="scan_btn_torch_off">Matikan lampu</string>
+    <string name="scan_btn_enter_code">Masukkan kod</string>
+    <string name="scan_dialog_title">Masukkan kod stesen</string>
+    <string name="scan_hint_code">Kod pada pelekat, cth. UMR-FSKTM-G-01</string>
+    <string name="scan_btn_open">Buka</string>
+    <string name="scan_error_empty">Masukkan kod yang tercetak pada pelekat.</string>
+    <string name="scan_error_unknown_format">Tiada stesen air sepadan dengan \"%1$s\". Semak pelekat, atau tekan Masukkan kod dan taip kod itu.</string>
+    <string name="scan_permission_rationale">Benarkan akses kamera untuk mengimbas pelekat QR pada stesen air. Anda juga boleh menaip kod.</string>
+    <string name="scan_permission_denied">Akses kamera dimatikan. Benarkan dalam Tetapan untuk mengimbas, atau taip kod.</string>
+    <string name="scan_no_camera">Peranti ini tiada kamera. Taip kod yang tercetak pada pelekat.</string>
+    <string name="scan_btn_allow_camera">Benarkan kamera</string>
+    <string name="scan_btn_open_settings">Buka Tetapan</string>
+
 </resources>

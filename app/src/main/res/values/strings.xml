@@ -149,4 +149,38 @@
     <string name="msg_csv_export_failed">Could not export CSV</string>
     <string name="msg_no_share_app">No app available to share CSV</string>
 
+    <!-- Module 3: Point detail (FR3.3) -->
+    <string name="detail_btn_report_status">Report status</string>
+    <string name="detail_btn_show_on_plan">Show on floor plan</string>
+    <string name="detail_point_not_found">This refill point could not be found. It may have been removed.</string>
+    <string name="detail_label_type">Water type</string>
+    <string name="detail_label_location">Location</string>
+    <string name="detail_label_accessible">Wheelchair accessible</string>
+    <string name="detail_label_last_confirmed">Last confirmed</string>
+    <string name="detail_label_qr_code">QR code</string>
+    <string name="detail_value_yes">Yes</string>
+    <string name="detail_value_no">No</string>
+    <string name="detail_value_none">No note</string>
+    <string name="detail_value_never">Never</string>
+    <string name="detail_status_updated_format">Updated %1$s</string>
+    <string name="detail_status_never_confirmed">Not confirmed yet</string>
+    <string name="detail_status_content_desc">Status: %1$s. %2$s</string>
+
+    <!-- Module 3: Scan QR (FR3.4) -->
+    <string name="scan_hint">Point the camera at the QR sticker on a refill station</string>
+    <string name="scan_preview_desc">Camera view for scanning a refill station QR code</string>
+    <string name="scan_btn_torch_on">Torch on</string>
+    <string name="scan_btn_torch_off">Torch off</string>
+    <string name="scan_btn_enter_code">Enter code</string>
+    <string name="scan_dialog_title">Enter station code</string>
+    <string name="scan_hint_code">Code on the sticker, e.g. UMR-FSKTM-G-01</string>
+    <string name="scan_btn_open">Open</string>
+    <string name="scan_error_empty">Enter the code printed on the sticker.</string>
+    <string name="scan_error_unknown_format">No refill point matches \"%1$s\". Check the sticker, or tap Enter code and type it.</string>
+    <string name="scan_permission_rationale">Allow camera access to scan the QR sticker on a refill station. You can also type the code instead.</string>
+    <string name="scan_permission_denied">Camera access is turned off. Allow it in Settings to scan, or type the code instead.</string>
+    <string name="scan_no_camera">This device has no camera. Type the code printed on the sticker instead.</string>
+    <string name="scan_btn_allow_camera">Allow camera</string>
+    <string name="scan_btn_open_settings">Open Settings</string>
+
 </resources>
