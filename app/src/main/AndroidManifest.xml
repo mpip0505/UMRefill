@@ -18,7 +18,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.UMRefill">
 
-        <!-- FileProvider for saving camera photos into app internal storage (FR4.1). -->
+        <!-- FileProvider for community report photos (FR4.1) and admin CSV exports (FR5.3). -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

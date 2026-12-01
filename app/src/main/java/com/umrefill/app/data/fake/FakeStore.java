@@ -137,18 +137,32 @@ final class FakeStore {
         users.add(makeUser(1, "admin@um.edu.my", "admin123", "Admin", UserRole.ADMIN));
         users.add(makeUser(2, "student@siswa.um.edu.my", "student123", "Demo Student", UserRole.USER));
 
-        Report r = new Report();
-        r.reportId = 1;
-        r.pointId = 2;
-        r.userId = 2;
-        r.status = PointStatus.BROKEN;
-        r.note = "No water comes out";
-        r.createdAt = now - (26L * hour);
-        reports.add(r);
+        long minute = 60L * 1000L;
+
+        // Seeded open reports so Admin ReportQueue (FR4.3) and FaultFlagger (FR6.3) can be tested immediately.
+        // Point 2 has 3 recent negative reports in 24h -> flagged as "Likely faulty" at the top of the queue.
+        addReport(1, 2, 2, PointStatus.BROKEN, "No water comes out", now - (26L * hour));
+        addReport(2, 2, 2, PointStatus.BROKEN, "Button stuck, no water flow", now - (5L * hour));
+        addReport(3, 2, 2, PointStatus.BROKEN, "Still broken after lunch", now - (3L * hour));
+        addReport(4, 2, 2, PointStatus.OUT_OF_SERVICE, "Maintenance sign taped on tap", now - hour);
+        addReport(5, 4, 2, PointStatus.EMPTY, "Tank is completely empty", now - (2L * hour));
+        addReport(6, 6, 2, PointStatus.DIRTY, "Water looks cloudy with sediment", now - (30L * minute));
 
         addLog(1, 2, 1, now - (3L * hour));
         addLog(2, 2, 3, now - (6L * hour));
         addLog(3, 2, 5, now - (30L * hour));
+    }
+
+    private static void addReport(long reportId, long pointId, long userId,
+                                  String status, String note, long createdAt) {
+        Report r = new Report();
+        r.reportId = reportId;
+        r.pointId = pointId;
+        r.userId = userId;
+        r.status = status;
+        r.note = note;
+        r.createdAt = createdAt;
+        reports.add(r);
     }
 
     private static User makeUser(long id, String email, String password, String name, String role) {
