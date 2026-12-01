@@ -35,6 +35,10 @@ public final class Pathfinder {
 
     private static final float APPROX_FLOOR_SPAN_METERS = 85.0f;
 
+    /** Ramer-Douglas-Peucker tolerance used only when counting turns (~1.4 cells on a 96x96 grid). */
+    private static final float TURN_COUNT_RDP_EPSILON = 0.015f;
+    private static final double MIN_TURN_ANGLE_DEG = 35.0;
+
     public static final class RouteResult {
         @Nullable
         public final RefillPoint targetPoint;
@@ -511,20 +515,24 @@ public final class Pathfinder {
         return Math.abs((dy * p.xPct) - (dx * p.yPct) + (b.xPct * a.yPct) - (b.yPct * a.xPct)) / len;
     }
 
-    private static int countSignificantTurns(@NonNull List<GraphNode> path) {
+    static int countSignificantTurns(@NonNull List<GraphNode> path) {
         if (path.size() < 3) return 0;
+        // Collapse 1-cell bitmap grid micro-jogs before counting human-meaningful corridor turns.
+        List<GraphNode> simplifiedForTurns = rdpSimplify(path, TURN_COUNT_RDP_EPSILON);
+        if (simplifiedForTurns.size() < 3) return 0;
+
         int turns = 0;
-        for (int i = 1; i < path.size() - 1; i++) {
-            GraphNode a = path.get(i - 1);
-            GraphNode b = path.get(i);
-            GraphNode c = path.get(i + 1);
+        for (int i = 1; i < simplifiedForTurns.size() - 1; i++) {
+            GraphNode a = simplifiedForTurns.get(i - 1);
+            GraphNode b = simplifiedForTurns.get(i);
+            GraphNode c = simplifiedForTurns.get(i + 1);
             double ang1 = Math.atan2(b.yPct - a.yPct, b.xPct - a.xPct);
             double ang2 = Math.atan2(c.yPct - b.yPct, c.xPct - b.xPct);
             double diff = Math.abs(Math.toDegrees(ang2 - ang1));
             if (diff > 180.0) {
                 diff = 360.0 - diff;
             }
-            if (diff > 35.0) turns++;
+            if (diff > MIN_TURN_ANGLE_DEG) turns++;
         }
         return turns;
     }
