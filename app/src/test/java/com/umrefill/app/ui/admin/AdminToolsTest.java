@@ -62,13 +62,38 @@ public class AdminToolsTest {
         RefillPointRepository pointRepo = new FakeRefillPointRepository();
         ReportRepository reportRepo = new FakeReportRepository(pointRepo);
 
-        String csv = CsvExporter.buildPointsAndFaultsCsv(pointRepo, reportRepo, System.currentTimeMillis());
-        String[] lines = csv.split("\r\n");
+        RefillPoint testPoint = new RefillPoint();
+        testPoint.floorId = 1L;
+        testPoint.name = "CSV Test Station";
+        testPoint.type = PointType.FILTERED;
+        testPoint.status = PointStatus.BROKEN;
+        testPoint.xPct = 0.25f;
+        testPoint.yPct = 0.75f;
+        testPoint.locationNote = "Near main entrance";
+        testPoint.accessible = true;
+        long pointId = pointRepo.addPoint(testPoint);
 
-        assertTrue(lines.length > 2);
-        assertTrue(lines[0].startsWith("Point ID,Faculty,Floor,Name,Type,Status,"));
-        assertTrue(lines[0].contains("Open Fault Count,Likely Faulty,Open Fault Details"));
-        assertTrue(csv.contains("Tap by the cafe"));
+        Report fault = new Report();
+        fault.pointId = pointId;
+        fault.userId = 2L;
+        fault.status = PointStatus.BROKEN;
+        fault.note = "CSV fault check";
+        long reportId = reportRepo.submit(fault);
+
+        try {
+            String csv = CsvExporter.buildPointsAndFaultsCsv(
+                    pointRepo, reportRepo, System.currentTimeMillis());
+            String[] lines = csv.split("\r\n");
+
+            assertTrue(lines.length > 2);
+            assertTrue(lines[0].startsWith("Point ID,Faculty,Floor,Name,Type,Status,"));
+            assertTrue(lines[0].contains("Open Fault Count,Likely Faulty,Open Fault Details"));
+            assertTrue(csv.contains("CSV Test Station"));
+            assertTrue(csv.contains("CSV fault check"));
+        } finally {
+            reportRepo.resolve(reportId, 1L, PointStatus.WORKING);
+            pointRepo.deletePoint(pointId);
+        }
     }
 
     @Test
