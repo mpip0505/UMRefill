@@ -1,5 +1,6 @@
 package com.umrefill.app.data.fake;
 
+import com.umrefill.app.data.entity.EntryKind;
 import com.umrefill.app.data.entity.EntryPoint;
 import com.umrefill.app.data.entity.Faculty;
 import com.umrefill.app.data.entity.Floor;
@@ -53,49 +54,49 @@ final class FakeStore {
         faculties.add(new Faculty(3, "Faculty of Languages and Linguistics", "FBL"));
 
         // Placeholder sample floors for FSKTM and ENG (to be updated with walk-through data)
-        floors.add(new Floor(1, 1, 0, "Block A - Ground Floor", "fsktm_blk_a_g"));
-        floors.add(new Floor(2, 1, 1, "Block A - Floor 1", "fsktm_blk_a_f1"));
-        floors.add(new Floor(3, 1, 2, "Block A - Floor 2", "fsktm_blk_a_f2"));
-        floors.add(new Floor(4, 2, 0, "Ground floor", null));
-        floors.add(new Floor(5, 2, 1, "Level 1", null));
+        floors.add(new Floor(1, 1, "Block A", 0, "Block A - Ground Floor", "fsktm_blk_a_g"));
+        floors.add(new Floor(2, 1, "Block A", 1, "Block A - Floor 1", "fsktm_blk_a_f1"));
+        floors.add(new Floor(3, 1, "Block A", 2, "Block A - Floor 2", "fsktm_blk_a_f2"));
+        floors.add(new Floor(4, 2, null, 0, "Ground floor", null));
+        floors.add(new Floor(5, 2, null, 1, "Level 1", null));
 
         // FBL Floors matched to res/drawable/map_fbl_*.webp (level is 0=Ground, 1=Floor 1 per building)
-        floors.add(new Floor(6, 3, 0, "Anggerik · Ground Floor", "map_fbl_anggerik_ground"));
-        floors.add(new Floor(7, 3, 1, "Anggerik · Floor 1", "map_fbl_anggerik_floor1"));
-        floors.add(new Floor(8, 3, 0, "Bakawali · Ground Floor", "map_fbl_bakawali_ground"));
-        floors.add(new Floor(9, 3, 1, "Bakawali · Floor 1", "map_fbl_bakawali_floor1"));
+        floors.add(new Floor(6, 3, "Anggerik", 0, "Anggerik · Ground Floor", "map_fbl_anggerik_ground"));
+        floors.add(new Floor(7, 3, "Anggerik", 1, "Anggerik · Floor 1", "map_fbl_anggerik_floor1"));
+        floors.add(new Floor(8, 3, "Bakawali", 0, "Bakawali · Ground Floor", "map_fbl_bakawali_ground"));
+        floors.add(new Floor(9, 3, "Bakawali", 1, "Bakawali · Floor 1", "map_fbl_bakawali_floor1"));
 
         for (long floorId = 1; floorId <= 5; floorId++) {
-            entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", 0.50f, 0.50f));
-            entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", 0.10f, 0.85f));
+            entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", EntryKind.LIFT, 0.50f, 0.50f));
+            entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", EntryKind.STAIRS, 0.10f, 0.85f));
         }
 
         // FBL Floor 6: Anggerik Ground Floor Entry Points (Calibrated to map_fbl_anggerik_ground.webp)
-        entryPoints.add(new EntryPoint(61, 6, "Main Entrance (Foyer)", 0.424f, 0.775f));
-        entryPoints.add(new EntryPoint(62, 6, "Left Exit (Hunian Lendip / GL28)", 0.115f, 0.748f));
-        entryPoints.add(new EntryPoint(63, 6, "Latar Siswa Stairs (Hunian Cendekia)", 0.171f, 0.495f));
-        entryPoints.add(new EntryPoint(64, 6, "Right Exit (Hunian Santun / GL13)", 0.725f, 0.748f));
-        entryPoints.add(new EntryPoint(65, 6, "North Stairs (Hunian Bajik / GR1)", 0.712f, 0.210f));
+        entryPoints.add(new EntryPoint(61, 6, "Main Entrance (Foyer)", EntryKind.ENTRANCE, 0.424f, 0.775f));
+        entryPoints.add(new EntryPoint(62, 6, "Left Exit (Hunian Lendip / GL28)", EntryKind.ENTRANCE, 0.115f, 0.748f));
+        entryPoints.add(new EntryPoint(63, 6, "Latar Siswa Stairs (Hunian Cendekia)", EntryKind.STAIRS, 0.171f, 0.495f));
+        entryPoints.add(new EntryPoint(64, 6, "Right Exit (Hunian Santun / GL13)", EntryKind.ENTRANCE, 0.725f, 0.748f));
+        entryPoints.add(new EntryPoint(65, 6, "North Stairs (Hunian Bajik / GR1)", EntryKind.STAIRS, 0.712f, 0.210f));
 
         // FBL Floor 7: Anggerik Floor 1 Entry Points (Calibrated to map_fbl_anggerik_floor1.webp)
-        entryPoints.add(new EntryPoint(71, 7, "Center Stairs (Hunian Amal / FL22)", 0.498f, 0.815f));
-        entryPoints.add(new EntryPoint(72, 7, "Bridge to Bakawali (Laluan Keluar)", 0.328f, 0.284f));
-        entryPoints.add(new EntryPoint(73, 7, "Left Exit Stairs (FL30)", 0.160f, 0.810f));
-        entryPoints.add(new EntryPoint(74, 7, "Right Exit Stairs (Surau Lelaki)", 0.870f, 0.810f));
-        entryPoints.add(new EntryPoint(75, 7, "North Stairs (Hunian Tulus / FL1)", 0.880f, 0.145f));
+        entryPoints.add(new EntryPoint(71, 7, "Center Stairs (Hunian Amal / FL22)", EntryKind.STAIRS, 0.498f, 0.815f));
+        entryPoints.add(new EntryPoint(72, 7, "Bridge to Bakawali (Laluan Keluar)", EntryKind.BRIDGE, 0.328f, 0.284f));
+        entryPoints.add(new EntryPoint(73, 7, "Left Exit Stairs (FL30)", EntryKind.STAIRS, 0.160f, 0.810f));
+        entryPoints.add(new EntryPoint(74, 7, "Right Exit Stairs (Surau Lelaki)", EntryKind.STAIRS, 0.870f, 0.810f));
+        entryPoints.add(new EntryPoint(75, 7, "North Stairs (Hunian Tulus / FL1)", EntryKind.STAIRS, 0.880f, 0.145f));
 
         // FBL Floor 8: Bakawali Ground Floor Entry Points (Calibrated to map_fbl_bakawali_ground.webp)
-        entryPoints.add(new EntryPoint(81, 8, "Main Entrance Stairs (Lobi)", 0.355f, 0.675f));
-        entryPoints.add(new EntryPoint(82, 8, "Lobi Central Stairs (Bilik Suis)", 0.368f, 0.415f));
-        entryPoints.add(new EntryPoint(83, 8, "West Stairs (Near TB17)", 0.092f, 0.415f));
-        entryPoints.add(new EntryPoint(84, 8, "East Stairs (Near TB26 & OKU)", 0.632f, 0.415f));
-        entryPoints.add(new EntryPoint(85, 8, "Perpustakaan Corridor", 0.670f, 0.472f));
+        entryPoints.add(new EntryPoint(81, 8, "Main Entrance Stairs (Lobi)", EntryKind.ENTRANCE, 0.355f, 0.675f));
+        entryPoints.add(new EntryPoint(82, 8, "Lobi Central Stairs (Bilik Suis)", EntryKind.STAIRS, 0.368f, 0.415f));
+        entryPoints.add(new EntryPoint(83, 8, "West Stairs (Near TB17)", EntryKind.STAIRS, 0.092f, 0.415f));
+        entryPoints.add(new EntryPoint(84, 8, "East Stairs (Near TB26 & OKU)", EntryKind.STAIRS, 0.632f, 0.415f));
+        entryPoints.add(new EntryPoint(85, 8, "Perpustakaan Corridor", EntryKind.CORRIDOR, 0.670f, 0.472f));
 
         // FBL Floor 9: Bakawali Floor 1 Entry Points (Calibrated to map_fbl_bakawali_floor1.webp)
-        entryPoints.add(new EntryPoint(91, 9, "SAC Foyer (Anda Di Sini / TS24)", 0.645f, 0.470f));
-        entryPoints.add(new EntryPoint(92, 9, "Central Stairs (Near TS20 / SAC1)", 0.498f, 0.385f));
-        entryPoints.add(new EntryPoint(93, 9, "West Stairs (Near TS2)", 0.102f, 0.385f));
-        entryPoints.add(new EntryPoint(94, 9, "East Stairs (Near TS26)", 0.890f, 0.385f));
+        entryPoints.add(new EntryPoint(91, 9, "SAC Foyer (Anda Di Sini / TS24)", EntryKind.CORRIDOR, 0.645f, 0.470f));
+        entryPoints.add(new EntryPoint(92, 9, "Central Stairs (Near TS20 / SAC1)", EntryKind.STAIRS, 0.498f, 0.385f));
+        entryPoints.add(new EntryPoint(93, 9, "West Stairs (Near TS2)", EntryKind.STAIRS, 0.102f, 0.385f));
+        entryPoints.add(new EntryPoint(94, 9, "East Stairs (Near TS26)", EntryKind.STAIRS, 0.890f, 0.385f));
 
         // Placeholder sample refill points for FSKTM & ENG
         points.add(new RefillPoint(1, 1, "Cooler near the lifts", PointType.COLD, PointStatus.WORKING,
