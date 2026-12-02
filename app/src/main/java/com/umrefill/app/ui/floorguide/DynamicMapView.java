@@ -54,6 +54,7 @@ public class DynamicMapView extends AppCompatImageView {
     private int colorUmGold;
     private int colorStatusAvailable;
     private int colorStatusEmpty;
+    private int colorStatusDirty;
     private int colorStatusFaulty;
     private int colorStatusUnknownOutline;
     private int colorSurfaceGrid;
@@ -128,6 +129,7 @@ public class DynamicMapView extends AppCompatImageView {
         colorUmGold = ContextCompat.getColor(context, R.color.umr_gold);
         colorStatusAvailable = ContextCompat.getColor(context, R.color.umr_status_available_fill);
         colorStatusEmpty = ContextCompat.getColor(context, R.color.umr_status_empty_fill);
+        colorStatusDirty = ContextCompat.getColor(context, R.color.umr_status_low_stroke);
         colorStatusFaulty = ContextCompat.getColor(context, R.color.umr_status_faulty_fill);
         colorStatusUnknownOutline = ContextCompat.getColor(context, R.color.umr_status_unknown_outline);
         colorSurfaceGrid = ContextCompat.getColor(context, R.color.umr_surface_grid);
@@ -503,7 +505,12 @@ public class DynamicMapView extends AppCompatImageView {
             canvas.drawLine(cx - (s * 0.25f), cy + (s * 0.75f), cx + s, cy - (s * 0.75f), iconPaint);
         } else if (PointStatus.EMPTY.equals(status)) {
             canvas.drawLine(cx - s, cy, cx + s, cy, iconPaint);
+        } else if (PointStatus.DIRTY.equals(status)) {
+            // Exclamation mark ! for DIRTY
+            canvas.drawLine(cx, cy - (s * 0.9f), cx, cy + (s * 0.1f), iconPaint);
+            canvas.drawCircle(cx, cy + (s * 0.7f), dpToPx(getContext(), 1.1f) * invScale, iconPaint);
         } else {
+            // Cross ✕ for BROKEN and OUT_OF_SERVICE
             canvas.drawLine(cx - (s * 0.8f), cy - (s * 0.8f), cx + (s * 0.8f), cy + (s * 0.8f), iconPaint);
             canvas.drawLine(cx - (s * 0.8f), cy + (s * 0.8f), cx + (s * 0.8f), cy - (s * 0.8f), iconPaint);
         }
@@ -515,8 +522,9 @@ public class DynamicMapView extends AppCompatImageView {
                 return colorStatusAvailable;
             case PointStatus.EMPTY:
                 return colorStatusEmpty;
-            case PointStatus.BROKEN:
             case PointStatus.DIRTY:
+                return colorStatusDirty;
+            case PointStatus.BROKEN:
             case PointStatus.OUT_OF_SERVICE:
                 return colorStatusFaulty;
             default:
