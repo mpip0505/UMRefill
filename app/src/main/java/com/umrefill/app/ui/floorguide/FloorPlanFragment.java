@@ -37,6 +37,7 @@ import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.data.repo.RefillPointRepository;
 import com.umrefill.app.util.AppExecutors;
 import com.umrefill.app.util.Extras;
+import com.umrefill.app.util.PointFilter;
 import com.umrefill.app.util.pathfinding.FloorGraph;
 import com.umrefill.app.util.pathfinding.Pathfinder;
 
@@ -179,14 +180,9 @@ public class FloorPlanFragment extends Fragment {
             List<EntryPoint> loadedEntries = repo.getEntryPoints(requestedFloorId);
             List<RefillPoint> loadedPoints = repo.getPoints(requestedFloorId);
 
-            // Check if current floor has at least one WORKING station; if not, find nearest working floor in faculty
-            boolean hasWorkingOnCurrent = false;
-            for (RefillPoint p : loadedPoints) {
-                if (PointStatus.WORKING.equals(p.status)) {
-                    hasWorkingOnCurrent = true;
-                    break;
-                }
-            }
+            // Check if current floor has at least one WORKING station using PointFilter
+            List<RefillPoint> workingOnCurrent = PointFilter.apply(loadedPoints, true, null);
+            boolean hasWorkingOnCurrent = !workingOnCurrent.isEmpty();
 
             Floor foundFallbackFloor = null;
             RefillPoint foundFallbackPoint = null;
@@ -195,17 +191,16 @@ public class FloorPlanFragment extends Fragment {
                 for (Floor candidateFloor : facultyFloors) {
                     if (candidateFloor.floorId == requestedFloorId) continue;
                     List<RefillPoint> otherPoints = repo.getPoints(candidateFloor.floorId);
-                    for (RefillPoint op : otherPoints) {
-                        if (PointStatus.WORKING.equals(op.status)) {
-                            boolean sameBuilding = Objects.equals(floor.building, candidateFloor.building);
-                            int buildingPenalty = sameBuilding ? 0 : 100;
-                            int score = buildingPenalty + Math.abs(candidateFloor.level - floor.level);
-                            if (score < bestScore) {
-                                bestScore = score;
-                                foundFallbackFloor = candidateFloor;
-                                foundFallbackPoint = op;
-                            }
-                            break;
+                    List<RefillPoint> workingOthers = PointFilter.apply(otherPoints, true, null);
+                    if (!workingOthers.isEmpty()) {
+                        RefillPoint op = workingOthers.get(0);
+                        boolean sameBuilding = Objects.equals(floor.building, candidateFloor.building);
+                        int buildingPenalty = sameBuilding ? 0 : 100;
+                        int score = buildingPenalty + Math.abs(candidateFloor.level - floor.level);
+                        if (score < bestScore) {
+                            bestScore = score;
+                            foundFallbackFloor = candidateFloor;
+                            foundFallbackPoint = op;
                         }
                     }
                 }

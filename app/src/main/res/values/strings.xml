@@ -48,6 +48,8 @@
     <string name="filter_type_filtered">Filtered</string>
     <string name="filter_type_normal">Normal</string>
     <string name="empty_points_filtered">No refill points match the selected filters.</string>
+    <string name="no_floors_found">No floors found for this faculty.</string>
+    <string name="points_count_format">%1$d water points</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding -->
     <string name="floor_guide_notice">ⓘ Pinch or double-tap to zoom. Pick an entrance or tap any corridor to route.</string>
