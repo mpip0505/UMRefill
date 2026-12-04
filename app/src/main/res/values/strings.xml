@@ -164,6 +164,4 @@
     <string name="impact_no_records">No refill records yet</string>
     <string name="impact_loading">Loading...</string>
     <string name="impact_load_error">Unable to load refill statistics</string>
-    <string name="impact_zero">0</string>
-
 </resources>

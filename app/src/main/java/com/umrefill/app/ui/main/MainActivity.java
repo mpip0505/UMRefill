@@ -1,14 +1,9 @@
 package com.umrefill.app.ui.main;
 
 import android.os.Bundle;
-import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.umrefill.app.R;
@@ -26,26 +21,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
-
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().hide();
-        }
-
-        View root = findViewById(R.id.mainRoot);
-        int baseLeft = root.getPaddingLeft();
-        int baseTop = root.getPaddingTop();
-        int baseRight = root.getPaddingRight();
-        int baseBottom = root.getPaddingBottom();
-        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
-            Insets systemBars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars()
-                            | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(baseLeft + systemBars.left, baseTop + systemBars.top,
-                    baseRight + systemBars.right, baseBottom + systemBars.bottom);
-            return windowInsets;
-        });
 
         bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {
@@ -55,7 +31,6 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             showTab(R.id.nav_browse);
         }
-        ViewCompat.requestApplyInsets(root);
     }
 
     @Override

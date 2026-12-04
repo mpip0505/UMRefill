@@ -41,10 +41,9 @@ public class ImpactStatsTest {
     }
 
     @Test
-    public void bottleCountIncreasesWithOneRefill() {
-        int refillCount = 4;
-        assertEquals(5, ImpactStats.calculateBottleCount(refillCount + 1));
-        assertEquals(5, ImpactStats.calculateBottlesAvoided(refillCount + 1));
+    public void bottleCountClampsNegativeCounts() {
+        assertEquals(4, ImpactStats.calculateBottleCount(4));
+        assertEquals(0, ImpactStats.calculateBottleCount(-1));
     }
 
     @Test

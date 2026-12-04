@@ -160,5 +160,4 @@
     <string name="impact_no_records">Belum ada rekod pengisian semula</string>
     <string name="impact_loading">Memuatkan...</string>
     <string name="impact_load_error">Tidak dapat memuatkan statistik pengisian semula</string>
-    <string name="impact_zero">0</string>
 </resources>

@@ -2,6 +2,7 @@ package com.umrefill.app.ui.impact;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -112,8 +113,7 @@ public class ImpactFragment extends Fragment {
 
                     if (loggedIn) {
                         txtMyRefills.setText(String.valueOf(safeRefillCount));
-                        txtPlasticBottles.setText(
-                                String.valueOf(ImpactStats.calculateBottlesAvoided(safeRefillCount)));
+                        txtPlasticBottles.setText(String.valueOf(safeRefillCount));
                     }
                     renderFacultyTotals(sortedTotals, campusTotal);
                 });
@@ -140,11 +140,13 @@ public class ImpactFragment extends Fragment {
             txtNoRefillRecords.setVisibility(View.VISIBLE);
         } else {
             txtNoRefillRecords.setVisibility(View.GONE);
+            int verticalPadding = Math.round(TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_DIP, 8, getResources().getDisplayMetrics()));
             for (Map.Entry<String, Integer> entry : sortedTotals.entrySet()) {
                 TextView row = new TextView(requireContext());
                 row.setText(getString(R.string.impact_faculty_count_format,
                         entry.getKey(), entry.getValue()));
-                row.setPadding(0, 8, 0, 8);
+                row.setPadding(0, verticalPadding, 0, verticalPadding);
                 layoutFacultyTotals.addView(row);
             }
         }

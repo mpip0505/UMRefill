@@ -62,10 +62,6 @@ public final class ImpactStats {
         return validCount(refillCount);
     }
 
-    public static int calculateBottlesAvoided(int refillCount) {
-        return calculateBottleCount(refillCount);
-    }
-
     private static int validCount(@Nullable Integer count) {
         return count == null || count < 0 ? 0 : count;
     }
