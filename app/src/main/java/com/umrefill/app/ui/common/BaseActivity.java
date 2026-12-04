@@ -19,6 +19,12 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPostCreate(@Nullable Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        ActionBarInsets.keepContentBelowActionBar(this);
+    }
+
+    @Override
     public boolean onSupportNavigateUp() {
         finish();
         return true;

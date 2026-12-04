@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Viewfinder target on the Scan screen. Gold = tertiary accent ("scan line", design brief section 5). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@android:color/transparent" />
+    <stroke android:width="3dp" android:color="@color/umr_gold" />
+    <corners android:radius="20dp" />
+</shape>
