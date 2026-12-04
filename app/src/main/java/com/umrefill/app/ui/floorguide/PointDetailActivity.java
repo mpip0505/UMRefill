@@ -17,19 +17,24 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.snackbar.Snackbar;
 import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.Faculty;
 import com.umrefill.app.data.entity.Floor;
 import com.umrefill.app.data.entity.PointType;
 import com.umrefill.app.data.entity.RefillPoint;
+import com.umrefill.app.data.entity.User;
 import com.umrefill.app.data.repo.RefillPointRepository;
+import com.umrefill.app.ui.account.LoginActivity;
 import com.umrefill.app.ui.common.BaseActivity;
 import com.umrefill.app.ui.common.StatusStyle;
 import com.umrefill.app.ui.report.ReportActivity;
 import com.umrefill.app.util.AppExecutors;
 import com.umrefill.app.util.Extras;
+import com.umrefill.app.util.SessionManager;
 
 /**
  * 05 Point detail (FR3.3). Opened in one tap from a floor-plan pin, the point list, or a QR scan
@@ -56,6 +61,8 @@ public class PointDetailActivity extends BaseActivity {
     private View rowLastConfirmed;
     private View rowQrCode;
     private View btnShowOnPlan;
+    private MaterialButton btnLogRefill;
+    private boolean refillRequestInProgress;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,6 +86,7 @@ public class PointDetailActivity extends BaseActivity {
         rowLastConfirmed = findViewById(R.id.rowLastConfirmed);
         rowQrCode = findViewById(R.id.rowQrCode);
         btnShowOnPlan = findViewById(R.id.btnShowOnPlan);
+        btnLogRefill = findViewById(R.id.btnLogRefill);
 
         ViewCompat.setAccessibilityHeading(txtName, true);
         setRowLabel(rowType, R.string.detail_label_type);
@@ -88,6 +96,7 @@ public class PointDetailActivity extends BaseActivity {
         setRowLabel(rowQrCode, R.string.detail_label_qr_code);
 
         findViewById(R.id.btnReportStatus).setOnClickListener(v -> openReport());
+        btnLogRefill.setOnClickListener(v -> logRefill());
         btnShowOnPlan.setOnClickListener(v -> openFloorPlan());
 
         // targetSdk 35+ draws edge-to-edge: keep the bottom buttons above the navigation bar.
@@ -220,6 +229,42 @@ public class PointDetailActivity extends BaseActivity {
         Intent i = new Intent(this, ReportActivity.class);
         i.putExtra(Extras.POINT_ID, point.pointId);
         startActivity(i);
+    }
+
+    /** FR5.1: log one refill here. The repository rejects a repeat within 60 s (issue #10). */
+    private void logRefill() {
+        if (point == null || refillRequestInProgress) return;
+
+        User currentUser = SessionManager.currentUser();
+        if (!SessionManager.isLoggedIn() || currentUser == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            return;
+        }
+
+        refillRequestInProgress = true;
+        btnLogRefill.setEnabled(false);
+        final long userId = currentUser.userId;
+        final long refillPointId = point.pointId;
+
+        AppExecutors.io().execute(() -> {
+            int message;
+            try {
+                message = ServiceLocator.impact().logRefill(userId, refillPointId)
+                        ? R.string.refill_logged_success
+                        : R.string.refill_duplicate_rejected;
+            } catch (RuntimeException error) {
+                message = R.string.refill_logging_failed;
+            }
+            final int result = message;
+            AppExecutors.main().execute(() -> {
+                refillRequestInProgress = false;
+                if (isFinishing() || isDestroyed()) return;
+                btnLogRefill.setEnabled(true);
+                Snackbar.make(barActions, result, Snackbar.LENGTH_SHORT)
+                        .setAnchorView(barActions)
+                        .show();
+            });
+        });
     }
 
     private void openFloorPlan() {
