@@ -29,9 +29,9 @@ final class AdminUiHelper {
     static int getStatusBgColorRes(@Nullable String status) {
         if (PointStatus.WORKING.equals(status)) return R.color.umr_status_available_bg;
         if (PointStatus.DIRTY.equals(status)) return R.color.umr_status_low_bg;
-        if (PointStatus.EMPTY.equals(status)) return R.color.umr_status_empty_bg;
+        if (PointStatus.EMPTY.equals(status)) return R.color.umr_status_empty_fill;
         if (PointStatus.BROKEN.equals(status) || PointStatus.OUT_OF_SERVICE.equals(status)) {
-            return R.color.umr_status_faulty_bg;
+            return R.color.umr_status_faulty_fill;
         }
         return R.color.umr_surface_grid;
     }
@@ -40,9 +40,10 @@ final class AdminUiHelper {
     static int getStatusTextColorRes(@Nullable String status) {
         if (PointStatus.WORKING.equals(status)) return R.color.umr_status_available_text;
         if (PointStatus.DIRTY.equals(status)) return R.color.umr_status_low_text;
-        if (PointStatus.EMPTY.equals(status)) return R.color.umr_status_empty_text;
-        if (PointStatus.BROKEN.equals(status) || PointStatus.OUT_OF_SERVICE.equals(status)) {
-            return R.color.umr_status_faulty_text;
+        if (PointStatus.EMPTY.equals(status)
+                || PointStatus.BROKEN.equals(status)
+                || PointStatus.OUT_OF_SERVICE.equals(status)) {
+            return R.color.umr_surface_white;
         }
         return R.color.umr_on_surface;
     }

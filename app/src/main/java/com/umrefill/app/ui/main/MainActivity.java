@@ -10,6 +10,7 @@ import com.umrefill.app.R;
 import com.umrefill.app.ui.account.AccountFragment;
 import com.umrefill.app.ui.admin.AdminFragment;
 import com.umrefill.app.ui.browse.BrowseFragment;
+import com.umrefill.app.ui.common.ActionBarInsets;
 import com.umrefill.app.ui.impact.ImpactFragment;
 import com.umrefill.app.ui.scan.ScanFragment;
 import com.umrefill.app.util.SessionManager;
@@ -22,6 +23,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ActionBarInsets.keepContentBelowActionBar(this);
 
         bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {

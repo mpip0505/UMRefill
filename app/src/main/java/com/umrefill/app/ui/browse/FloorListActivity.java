@@ -35,7 +35,7 @@ public class FloorListActivity extends BaseActivity {
         Faculty faculty = findFaculty(facultyId);
 
         if (faculty != null) {
-            setTitle(faculty.shortCode + " - " + getString(R.string.title_floors));
+            setTitle(getString(R.string.faculty_floors_title_format, faculty.shortCode, getString(R.string.title_floors)));
         } else {
             setTitle(R.string.title_floors);
         }

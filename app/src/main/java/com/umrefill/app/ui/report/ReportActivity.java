@@ -382,8 +382,8 @@ public class ReportActivity extends BaseActivity {
                 R.color.umr_status_empty_bg, R.color.umr_status_empty_text,
                 R.color.umr_status_empty_fill);
         applyStatusButtonStyle(btnStatusDirty, PointStatus.DIRTY.equals(selectedStatus),
-                R.color.umr_status_low_bg, R.color.umr_status_low_text,
-                R.color.umr_status_low_stroke);
+                R.color.umr_status_faulty_bg, R.color.umr_status_faulty_text,
+                R.color.umr_status_faulty_fill);
     }
 
     private void applyStatusButtonStyle(@NonNull MaterialButton button, boolean selected,
@@ -399,7 +399,6 @@ public class ReportActivity extends BaseActivity {
 
         button.setBackgroundTintList(ColorStateList.valueOf(bgColor));
         button.setTextColor(textColor);
-        button.setIconTint(ColorStateList.valueOf(textColor));
         button.setStrokeColor(ColorStateList.valueOf(strokeColor));
         button.setStrokeWidth(selected ? 4 : 2);
     }
