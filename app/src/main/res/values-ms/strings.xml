@@ -11,6 +11,7 @@
 
     <!-- Screen titles -->
     <string name="title_floors">Aras</string>
+    <string name="faculty_floors_title_format">%1$s - %2$s</string>
     <string name="title_point">Stesen air</string>
     <string name="title_report">Lapor status</string>
     <string name="title_report_queue">Barisan laporan</string>
@@ -40,10 +41,13 @@
 
     <!-- Module 2: Browse & Filters (BM) -->
     <string name="filter_working_only">Berfungsi sahaja</string>
+    <string name="filter_type_all">Semua jenis</string>
     <string name="filter_type_cold">Sejuk</string>
     <string name="filter_type_filtered">Bertapis</string>
     <string name="filter_type_normal">Biasa</string>
     <string name="empty_points_filtered">Tiada stesen air sepadan dengan tapisan.</string>
+    <string name="no_floors_found">Tiada aras ditemui untuk fakulti ini.</string>
+    <string name="points_count_format">%1$d stesen air</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding (BM) -->
     <string name="floor_guide_notice">ⓘ Cubit atau dwi-ketik untuk zum. Pilih pintu masuk atau ketik koridor untuk laluan.</string>
@@ -145,6 +149,21 @@
     <string name="msg_csv_export_failed">Gagal mengeksport CSV</string>
     <string name="msg_no_share_app">Tiada aplikasi untuk berkongsi CSV</string>
 
+    <!-- Module 5: Impak (Issue #10) -->
+    <string name="btn_log_refill">Catat pengisian semula</string>
+    <string name="refill_logged_success">Pengisian semula dicatat, 1 botol plastik dijimatkan</string>
+    <string name="refill_duplicate_rejected">Pengisian semula ini baru sahaja dicatat</string>
+    <string name="refill_logging_failed">Gagal mencatat pengisian semula</string>
+    <string name="impact_my_refills">Pengisian semula saya</string>
+    <string name="impact_plastic_bottles">Botol plastik dielakkan</string>
+    <string name="impact_login_prompt">Log masuk untuk menjejaki pengisian semula anda</string>
+    <string name="impact_login">Log masuk</string>
+    <string name="impact_faculty_statistics">Statistik pengisian semula fakulti</string>
+    <string name="impact_campus_total_format">Jumlah kampus: %1$d</string>
+    <string name="impact_faculty_count_format">%1$s: %2$d</string>
+    <string name="impact_no_records">Belum ada rekod pengisian semula</string>
+    <string name="impact_loading">Memuatkan...</string>
+    <string name="impact_load_error">Tidak dapat memuatkan statistik pengisian semula</string>
     <!-- Module 3: Butiran stesen (FR3.3) -->
     <string name="detail_btn_report_status">Lapor status</string>
     <string name="detail_btn_show_on_plan">Tunjuk pada pelan aras</string>
