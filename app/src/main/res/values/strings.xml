@@ -15,6 +15,7 @@
 
     <!-- Screen titles -->
     <string name="title_floors">Floors</string>
+    <string name="faculty_floors_title_format">%1$s - %2$s</string>
     <string name="title_point">Refill point</string>
     <string name="title_report">Report status</string>
     <string name="title_login">Log in</string>
@@ -44,10 +45,13 @@
 
     <!-- Module 2: Browse & Filters (Shared with Dev A) -->
     <string name="filter_working_only">Working only</string>
+    <string name="filter_type_all">All types</string>
     <string name="filter_type_cold">Cold</string>
     <string name="filter_type_filtered">Filtered</string>
     <string name="filter_type_normal">Normal</string>
     <string name="empty_points_filtered">No refill points match the selected filters.</string>
+    <string name="no_floors_found">No floors found for this faculty.</string>
+    <string name="points_count_format">%1$d water points</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding -->
     <string name="floor_guide_notice">ⓘ Pinch or double-tap to zoom. Pick an entrance or tap any corridor to route.</string>

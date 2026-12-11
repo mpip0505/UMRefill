@@ -11,6 +11,7 @@
 
     <!-- Screen titles -->
     <string name="title_floors">Aras</string>
+    <string name="faculty_floors_title_format">%1$s - %2$s</string>
     <string name="title_point">Stesen air</string>
     <string name="title_report">Lapor status</string>
     <string name="title_report_queue">Barisan laporan</string>
@@ -40,10 +41,13 @@
 
     <!-- Module 2: Browse & Filters (BM) -->
     <string name="filter_working_only">Berfungsi sahaja</string>
+    <string name="filter_type_all">Semua jenis</string>
     <string name="filter_type_cold">Sejuk</string>
     <string name="filter_type_filtered">Bertapis</string>
     <string name="filter_type_normal">Biasa</string>
     <string name="empty_points_filtered">Tiada stesen air sepadan dengan tapisan.</string>
+    <string name="no_floors_found">Tiada aras ditemui untuk fakulti ini.</string>
+    <string name="points_count_format">%1$d stesen air</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding (BM) -->
     <string name="floor_guide_notice">ⓘ Cubit atau dwi-ketik untuk zum. Pilih pintu masuk atau ketik koridor untuk laluan.</string>
