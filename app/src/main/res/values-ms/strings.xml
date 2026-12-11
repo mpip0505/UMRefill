@@ -6,6 +6,15 @@
     <string name="tab_account">Akaun</string>
     <string name="tab_admin">Admin</string>
     <string name="choose_faculty">Pilih fakulti</string>
+    <string name="view_plan">Pelan</string>
+    <string name="view_list">Senarai</string>
+
+    <!-- Screen titles -->
+    <string name="title_floors">Aras</string>
+    <string name="title_point">Stesen air</string>
+    <string name="title_report">Lapor status</string>
+    <string name="title_report_queue">Barisan laporan</string>
+    <string name="title_manage_points">Urus stesen</string>
 
     <!-- Module 1: Accounts (Dev D) -->
     <string name="title_login">Log masuk</string>
@@ -52,7 +61,10 @@
     <string name="badge_available">✓ Tersedia</string>
     <string name="badge_switch_floor">↪ Tukar Aras</string>
     <string name="nearest_working_format">Terdekat berfungsi: %1$s (%2$s)</string>
-    <string name="nearest_direction_format">%1$s · %2$d belokan · %3$s</string>
+    <!-- Malay has no singular/plural distinction, so only "other" is needed. -->
+    <plurals name="nearest_direction_format">
+        <item quantity="other">%1$s · %2$d belokan · %3$s</item>
+    </plurals>
     <string name="no_working_points">Tiada stesen air berfungsi di aras ini.</string>
     <string name="route_unreachable_points">Stesen air berfungsi wujud di aras ini, tetapi tiada laluan koridor bersambung ditemui.</string>
     <string name="debug_mode_bitmap_extractor">Mod pengekstrak bitmap automatik (grid visi)</string>
@@ -63,5 +75,108 @@
     <string name="status_dirty">Kotor</string>
     <string name="status_out_of_service">Tidak Beroperasi</string>
     <string name="status_unknown">Tidak diketahui</string>
-    
+
+    <!-- Module 4 & 6: Community Reporting (BM) -->
+    <string name="report_point_fallback">Stesen isian semula air</string>
+    <string name="report_current_status_format">Status semasa: %1$s</string>
+    <string name="report_section_status">Pilih status baharu</string>
+    <string name="report_status_working_btn">✓ Berfungsi</string>
+    <string name="report_status_broken_btn">✗ Rosak</string>
+    <string name="report_status_empty_btn">— Kosong</string>
+    <string name="report_status_dirty_btn">⚠ Kotor</string>
+    <string name="report_hint_note">Nota pilihan (cth. bocor, tiada air, kotor)</string>
+    <string name="report_ai_suggestion_format">✦ Cadangan status daripada nota: %1$s (ketik mana-mana status untuk tukar)</string>
+    <string name="report_section_photo">Foto pilihan</string>
+    <string name="report_btn_camera">Ambil foto</string>
+    <string name="report_btn_gallery">Pilih dari galeri</string>
+    <string name="report_btn_remove_photo">Buang foto</string>
+    <string name="report_photo_preview_desc">Pratonton foto laporan stesen air yang dilampirkan</string>
+    <string name="report_btn_submit">Hantar laporan</string>
+    <string name="report_login_required">Sila log masuk dengan e-mel UM untuk menghantar laporan.</string>
+    <string name="report_error_status_required">Sila pilih status sebelum menghantar.</string>
+    <string name="report_error_point_not_found">Stesen isian semula air tidak dapat dimuatkan.</string>
+    <string name="report_error_camera_permission">Kebenaran kamera diperlukan untuk mengambil foto.</string>
+    <string name="report_error_photo_save">Foto yang dipilih tidak dapat disimpan.</string>
+    <string name="report_submitted">Laporan dihantar. Status stesen dikemas kini.</string>
+
+    <!-- Module 5 & 6: Admin Tools (BM) -->
+    <string name="admin_title">Alatan admin</string>
+    <string name="admin_summary_format">%1$d laporan terbuka · %2$d berkemungkinan rosak · %3$d stesen air</string>
+    <string name="btn_report_queue">Barisan laporan</string>
+    <string name="btn_manage_points">Urus stesen</string>
+    <string name="btn_export_csv">Eksport CSV</string>
+    <string name="report_queue_empty">Tiada laporan terbuka buat masa ini.</string>
+    <string name="badge_likely_faulty">Berkemungkinan rosak</string>
+    <string name="btn_mark_fixed">Tanda dibaiki</string>
+    <string name="btn_out_of_service">Tidak beroperasi</string>
+    <string name="msg_marked_fixed">Ditanda sebagai tersedia</string>
+    <string name="msg_marked_out_of_service">Ditanda tidak beroperasi</string>
+    <string name="report_no_note">Tiada catatan tambahan</string>
+    <string name="report_location_unknown">Stesen tidak diketahui</string>
+    <string name="manage_select_faculty">Fakulti</string>
+    <string name="manage_select_floor">Aras</string>
+    <string name="btn_add_point">Tambah stesen</string>
+    <string name="manage_points_empty">Tiada stesen air di aras ini.</string>
+    <string name="btn_edit">Sunting</string>
+    <string name="btn_delete">Padam</string>
+    <string name="dialog_add_point_title">Tambah stesen air</string>
+    <string name="dialog_edit_point_title">Sunting stesen air</string>
+    <string name="hint_point_name">Nama stesen</string>
+    <string name="hint_point_type">Jenis air</string>
+    <string name="hint_point_status">Status</string>
+    <string name="hint_point_x">Kedudukan X (0.0 – 1.0)</string>
+    <string name="hint_point_y">Kedudukan Y (0.0 – 1.0)</string>
+    <string name="hint_point_note">Nota lokasi</string>
+    <string name="hint_point_qr">Kod QR (pilihan)</string>
+    <string name="label_point_accessible">Mesra kerusi roda</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="error_point_name_required">Nama stesen diperlukan</string>
+    <string name="error_invalid_coordinate">Masukkan nilai antara 0.0 dan 1.0</string>
+    <string name="msg_point_added">Stesen air ditambah</string>
+    <string name="msg_point_updated">Stesen air dikemas kini</string>
+    <string name="msg_point_deleted">Stesen air dipadam</string>
+    <string name="dialog_delete_point_title">Padam stesen air?</string>
+    <string name="dialog_delete_point_message">Buang \"%1$s\" daripada aras ini?</string>
+    <string name="point_coords_format">(%1$.2f, %2$.2f)</string>
+    <string name="point_accessible_tag">Mesra OKU</string>
+    <string name="csv_share_title">Kongsi CSV stesen &amp; kerosakan</string>
+    <string name="csv_share_subject">Eksport Stesen &amp; Laporan Terbuka UMRefill</string>
+    <string name="msg_csv_export_failed">Gagal mengeksport CSV</string>
+    <string name="msg_no_share_app">Tiada aplikasi untuk berkongsi CSV</string>
+
+    <!-- Module 3: Butiran stesen (FR3.3) -->
+    <string name="detail_btn_report_status">Lapor status</string>
+    <string name="detail_btn_show_on_plan">Tunjuk pada pelan aras</string>
+    <string name="detail_point_not_found">Stesen air ini tidak dijumpai. Ia mungkin telah dibuang.</string>
+    <string name="detail_label_type">Jenis air</string>
+    <string name="detail_label_location">Lokasi</string>
+    <string name="detail_label_accessible">Mesra kerusi roda</string>
+    <string name="detail_label_last_confirmed">Terakhir disahkan</string>
+    <string name="detail_label_qr_code">Kod QR</string>
+    <string name="detail_value_yes">Ya</string>
+    <string name="detail_value_no">Tidak</string>
+    <string name="detail_value_none">Tiada catatan</string>
+    <string name="detail_value_never">Tidak pernah</string>
+    <string name="detail_status_updated_format">Dikemas kini %1$s</string>
+    <string name="detail_status_never_confirmed">Belum disahkan</string>
+    <string name="detail_status_content_desc">Status: %1$s. %2$s</string>
+
+    <!-- Module 3: Imbas QR (FR3.4) -->
+    <string name="scan_hint">Halakan kamera ke pelekat QR pada stesen air</string>
+    <string name="scan_preview_desc">Paparan kamera untuk mengimbas kod QR stesen air</string>
+    <string name="scan_btn_torch_on">Hidupkan lampu</string>
+    <string name="scan_btn_torch_off">Matikan lampu</string>
+    <string name="scan_btn_enter_code">Masukkan kod</string>
+    <string name="scan_dialog_title">Masukkan kod stesen</string>
+    <string name="scan_hint_code">Kod pada pelekat, cth. UMR-FSKTM-G-01</string>
+    <string name="scan_btn_open">Buka</string>
+    <string name="scan_error_empty">Masukkan kod yang tercetak pada pelekat.</string>
+    <string name="scan_error_unknown_format">Tiada stesen air sepadan dengan \"%1$s\". Semak pelekat, atau tekan Masukkan kod dan taip kod itu.</string>
+    <string name="scan_permission_rationale">Benarkan akses kamera untuk mengimbas pelekat QR pada stesen air. Anda juga boleh menaip kod.</string>
+    <string name="scan_permission_denied">Akses kamera dimatikan. Benarkan dalam Tetapan untuk mengimbas, atau taip kod.</string>
+    <string name="scan_no_camera">Peranti ini tiada kamera. Taip kod yang tercetak pada pelekat.</string>
+    <string name="scan_btn_allow_camera">Benarkan kamera</string>
+    <string name="scan_btn_open_settings">Buka Tetapan</string>
+
 </resources>

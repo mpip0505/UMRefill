@@ -25,6 +25,13 @@ public class Floor {
     @NonNull
     public String label = "";
 
+    /**
+     * Building within the faculty, e.g. "Anggerik", "Block A". Null if the faculty has one building.
+     * Logic that compares buildings must use this, never {@link #label}.
+     */
+    @Nullable
+    public String building;
+
     /** Drawable resource name of the floor plan image, e.g. "plan_fsktm_g". Null until traced. */
     @Nullable
     public String planImage;
@@ -32,9 +39,11 @@ public class Floor {
     public Floor() {}
 
     @Ignore
-    public Floor(long floorId, long facultyId, int level, @NonNull String label, @Nullable String planImage) {
+    public Floor(long floorId, long facultyId, @Nullable String building, int level,
+                 @NonNull String label, @Nullable String planImage) {
         this.floorId = floorId;
         this.facultyId = facultyId;
+        this.building = building;
         this.level = level;
         this.label = label;
         this.planImage = planImage;

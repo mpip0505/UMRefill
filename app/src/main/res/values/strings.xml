@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">UMRefill</string>
+    <string name="app_name" translatable="false">UMRefill</string>
 
     <!-- Bottom navigation -->
     <string name="tab_browse">Browse</string>
@@ -65,7 +65,10 @@
     <string name="badge_available">✓ Available</string>
     <string name="badge_switch_floor">↪ Switch Floor</string>
     <string name="nearest_working_format">Nearest working: %1$s (%2$s)</string>
-    <string name="nearest_direction_format">%1$s · %2$d turns · %3$s</string>
+    <plurals name="nearest_direction_format">
+        <item quantity="one">%1$s · %2$d turn · %3$s</item>
+        <item quantity="other">%1$s · %2$d turns · %3$s</item>
+    </plurals>
     <string name="no_working_points">No working refill points on this floor.</string>
     <string name="route_unreachable_points">Working refill point exists on this floor, but no connected corridor route was found.</string>
     <string name="debug_mode_bitmap_extractor">Auto BitmapCorridorExtractor mode (vision grid)</string>
@@ -76,5 +79,108 @@
     <string name="status_dirty">Dirty</string>
     <string name="status_out_of_service">Out of Service</string>
     <string name="status_unknown">Unknown</string>
+
+    <!-- Module 4 & 6: Community Reporting (FR4.1, FR4.2, FR6.2) -->
+    <string name="report_point_fallback">Water refill point</string>
+    <string name="report_current_status_format">Current status: %1$s</string>
+    <string name="report_section_status">Select new status</string>
+    <string name="report_status_working_btn">✓ Working</string>
+    <string name="report_status_broken_btn">✗ Broken</string>
+    <string name="report_status_empty_btn">— Empty</string>
+    <string name="report_status_dirty_btn">⚠ Dirty</string>
+    <string name="report_hint_note">Optional note (e.g. leak, no water, dirty)</string>
+    <string name="report_ai_suggestion_format">✦ Suggested status from note: %1$s (tap any status to change)</string>
+    <string name="report_section_photo">Optional photo</string>
+    <string name="report_btn_camera">Take photo</string>
+    <string name="report_btn_gallery">Choose from gallery</string>
+    <string name="report_btn_remove_photo">Remove photo</string>
+    <string name="report_photo_preview_desc">Attached refill point report photo preview</string>
+    <string name="report_btn_submit">Submit report</string>
+    <string name="report_login_required">Please log in with a UM email to submit a report.</string>
+    <string name="report_error_status_required">Please select a status before submitting.</string>
+    <string name="report_error_point_not_found">Refill point could not be loaded.</string>
+    <string name="report_error_camera_permission">Camera permission is needed to take a photo.</string>
+    <string name="report_error_photo_save">Could not save the selected photo.</string>
+    <string name="report_submitted">Report submitted. Point status updated.</string>
+
+    <!-- Module 5 & 6: Admin Tools (Dev C) -->
+    <string name="admin_title">Admin tools</string>
+    <string name="admin_summary_format">%1$d open reports · %2$d likely faulty · %3$d refill points</string>
+    <string name="btn_report_queue">Report queue</string>
+    <string name="btn_manage_points">Manage points</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="report_queue_empty">No open reports right now.</string>
+    <string name="badge_likely_faulty">Likely faulty</string>
+    <string name="btn_mark_fixed">Mark fixed</string>
+    <string name="btn_out_of_service">Out of service</string>
+    <string name="msg_marked_fixed">Marked as working</string>
+    <string name="msg_marked_out_of_service">Marked out of service</string>
+    <string name="report_no_note">No additional note</string>
+    <string name="report_location_unknown">Unknown point</string>
+    <string name="manage_select_faculty">Faculty</string>
+    <string name="manage_select_floor">Floor</string>
+    <string name="btn_add_point">Add point</string>
+    <string name="manage_points_empty">No refill points on this floor.</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="dialog_add_point_title">Add refill point</string>
+    <string name="dialog_edit_point_title">Edit refill point</string>
+    <string name="hint_point_name">Point name</string>
+    <string name="hint_point_type">Water type</string>
+    <string name="hint_point_status">Status</string>
+    <string name="hint_point_x">X position (0.0 – 1.0)</string>
+    <string name="hint_point_y">Y position (0.0 – 1.0)</string>
+    <string name="hint_point_note">Location note</string>
+    <string name="hint_point_qr">QR code (optional)</string>
+    <string name="label_point_accessible">Wheelchair accessible</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="error_point_name_required">Point name is required</string>
+    <string name="error_invalid_coordinate">Enter a value between 0.0 and 1.0</string>
+    <string name="msg_point_added">Refill point added</string>
+    <string name="msg_point_updated">Refill point updated</string>
+    <string name="msg_point_deleted">Refill point deleted</string>
+    <string name="dialog_delete_point_title">Delete refill point?</string>
+    <string name="dialog_delete_point_message">Remove \"%1$s\" from this floor?</string>
+    <string name="point_coords_format">(%1$.2f, %2$.2f)</string>
+    <string name="point_accessible_tag">Accessible</string>
+    <string name="csv_share_title">Share points &amp; faults CSV</string>
+    <string name="csv_share_subject">UMRefill Points &amp; Open Faults Export</string>
+    <string name="msg_csv_export_failed">Could not export CSV</string>
+    <string name="msg_no_share_app">No app available to share CSV</string>
+
+    <!-- Module 3: Point detail (FR3.3) -->
+    <string name="detail_btn_report_status">Report status</string>
+    <string name="detail_btn_show_on_plan">Show on floor plan</string>
+    <string name="detail_point_not_found">This refill point could not be found. It may have been removed.</string>
+    <string name="detail_label_type">Water type</string>
+    <string name="detail_label_location">Location</string>
+    <string name="detail_label_accessible">Wheelchair accessible</string>
+    <string name="detail_label_last_confirmed">Last confirmed</string>
+    <string name="detail_label_qr_code">QR code</string>
+    <string name="detail_value_yes">Yes</string>
+    <string name="detail_value_no">No</string>
+    <string name="detail_value_none">No note</string>
+    <string name="detail_value_never">Never</string>
+    <string name="detail_status_updated_format">Updated %1$s</string>
+    <string name="detail_status_never_confirmed">Not confirmed yet</string>
+    <string name="detail_status_content_desc">Status: %1$s. %2$s</string>
+
+    <!-- Module 3: Scan QR (FR3.4) -->
+    <string name="scan_hint">Point the camera at the QR sticker on a refill station</string>
+    <string name="scan_preview_desc">Camera view for scanning a refill station QR code</string>
+    <string name="scan_btn_torch_on">Torch on</string>
+    <string name="scan_btn_torch_off">Torch off</string>
+    <string name="scan_btn_enter_code">Enter code</string>
+    <string name="scan_dialog_title">Enter station code</string>
+    <string name="scan_hint_code">Code on the sticker, e.g. UMR-FSKTM-G-01</string>
+    <string name="scan_btn_open">Open</string>
+    <string name="scan_error_empty">Enter the code printed on the sticker.</string>
+    <string name="scan_error_unknown_format">No refill point matches \"%1$s\". Check the sticker, or tap Enter code and type it.</string>
+    <string name="scan_permission_rationale">Allow camera access to scan the QR sticker on a refill station. You can also type the code instead.</string>
+    <string name="scan_permission_denied">Camera access is turned off. Allow it in Settings to scan, or type the code instead.</string>
+    <string name="scan_no_camera">This device has no camera. Type the code printed on the sticker instead.</string>
+    <string name="scan_btn_allow_camera">Allow camera</string>
+    <string name="scan_btn_open_settings">Open Settings</string>
 
 </resources>

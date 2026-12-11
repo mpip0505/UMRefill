@@ -1,5 +1,6 @@
 package com.umrefill.app.data.fake;
 
+import com.umrefill.app.data.entity.EntryKind;
 import com.umrefill.app.data.entity.EntryPoint;
 import com.umrefill.app.data.entity.Faculty;
 import com.umrefill.app.data.entity.Floor;
@@ -53,90 +54,90 @@ final class FakeStore {
         faculties.add(new Faculty(3, "Faculty of Languages and Linguistics", "FBL"));
 
         // FSKTM Block A Floors (facultyId = 1)
-        floors.add(new Floor(1, 1, 0, "Block A · Ground Floor", "map_fsktm_blk_a_ground"));
-        floors.add(new Floor(2, 1, 1, "Block A · Floor 1", "map_fsktm_blk_a_floor1"));
-        floors.add(new Floor(3, 1, 2, "Block A · Floor 2", "map_fsktm_blk_a_floor2"));
+        floors.add(new Floor(1, 1, "Block A", 0, "Ground Floor", "map_fsktm_blk_a_ground"));
+        floors.add(new Floor(2, 1, "Block A", 1, "Floor 1", "map_fsktm_blk_a_floor1"));
+        floors.add(new Floor(3, 1, "Block A", 2, "Floor 2", "map_fsktm_blk_a_floor2"));
 
         // FSKTM Block B Floors (facultyId = 1)
-        floors.add(new Floor(10, 1, 0, "Block B · Ground Floor", "map_fsktm_blk_b_ground"));
-        floors.add(new Floor(11, 1, 1, "Block B · Floor 1", "map_fsktm_blk_b_floor1"));
-        floors.add(new Floor(12, 1, 2, "Block B · Floor 2", "map_fsktm_blk_b_floor2"));
+        floors.add(new Floor(10, 1, "Block B", 0, "Ground Floor", "map_fsktm_blk_b_ground"));
+        floors.add(new Floor(11, 1, "Block B", 1, "Floor 1", "map_fsktm_blk_b_floor1"));
+        floors.add(new Floor(12, 1, "Block B", 2, "Floor 2", "map_fsktm_blk_b_floor2"));
 
         // Placeholder sample floors for ENG
-        floors.add(new Floor(4, 2, 0, "Ground floor", null));
-        floors.add(new Floor(5, 2, 1, "Level 1", null));
+        floors.add(new Floor(4, 2, null, 0, "Ground floor", null));
+        floors.add(new Floor(5, 2, null, 1, "Level 1", null));
 
         // FBL Floors matched to res/drawable/map_fbl_*.webp (level is 0=Ground, 1=Floor 1 per building)
-        floors.add(new Floor(6, 3, 0, "Anggerik · Ground Floor", "map_fbl_anggerik_ground"));
-        floors.add(new Floor(7, 3, 1, "Anggerik · Floor 1", "map_fbl_anggerik_floor1"));
-        floors.add(new Floor(8, 3, 0, "Bakawali · Ground Floor", "map_fbl_bakawali_ground"));
-        floors.add(new Floor(9, 3, 1, "Bakawali · Floor 1", "map_fbl_bakawali_floor1"));
+        floors.add(new Floor(6, 3, "Anggerik", 0, "Anggerik · Ground Floor", "map_fbl_anggerik_ground"));
+        floors.add(new Floor(7, 3, "Anggerik", 1, "Anggerik · Floor 1", "map_fbl_anggerik_floor1"));
+        floors.add(new Floor(8, 3, "Bakawali", 0, "Bakawali · Ground Floor", "map_fbl_bakawali_ground"));
+        floors.add(new Floor(9, 3, "Bakawali", 1, "Bakawali · Floor 1", "map_fbl_bakawali_floor1"));
 
         // FSKTM Block A Ground Floor (Floor ID = 1)
-        entryPoints.add(new EntryPoint(11, 1, "Main Entrance", 0.52f, 0.796f));
-        entryPoints.add(new EntryPoint(12, 1, "Exit to Block B", 0.15f, 0.39f));
-        entryPoints.add(new EntryPoint(13, 1, "East Exit", 0.90f, 0.39f));
-        entryPoints.add(new EntryPoint(14, 1, "Main Stairs", 0.52f, 0.70f));
+        entryPoints.add(new EntryPoint(11, 1, "Main Entrance", EntryKind.ENTRANCE, 0.52f, 0.796f));
+        entryPoints.add(new EntryPoint(12, 1, "Exit to Block B", EntryKind.ENTRANCE, 0.15f, 0.39f));
+        entryPoints.add(new EntryPoint(13, 1, "East Exit", EntryKind.ENTRANCE, 0.90f, 0.39f));
+        entryPoints.add(new EntryPoint(14, 1, "Main Stairs", EntryKind.STAIRS, 0.52f, 0.70f));
 
         // FSKTM Block A Floor 1 (Floor ID = 2)
-        entryPoints.add(new EntryPoint(21, 2, "Main Stairs", 0.52f, 0.73f));
-        entryPoints.add(new EntryPoint(22, 2, "Bridge to Block B", 0.15f, 0.41f));
+        entryPoints.add(new EntryPoint(21, 2, "Main Stairs", EntryKind.STAIRS, 0.52f, 0.73f));
+        entryPoints.add(new EntryPoint(22, 2, "Bridge to Block B", EntryKind.BRIDGE, 0.15f, 0.41f));
 
         // FSKTM Block A Floor 2 (Floor ID = 3)
-        entryPoints.add(new EntryPoint(31, 3, "West Exit", 0.13f, 0.42f));
-        entryPoints.add(new EntryPoint(32, 3, "East Exit", 0.86f, 0.42f));
-        entryPoints.add(new EntryPoint(33, 3, "Main Stairs", 0.48f, 0.705f));
+        entryPoints.add(new EntryPoint(31, 3, "West Exit", EntryKind.ENTRANCE, 0.13f, 0.42f));
+        entryPoints.add(new EntryPoint(32, 3, "East Exit", EntryKind.ENTRANCE, 0.86f, 0.42f));
+        entryPoints.add(new EntryPoint(33, 3, "Main Stairs", EntryKind.STAIRS, 0.48f, 0.705f));
 
         // FSKTM Block B Ground Floor (Floor ID = 10)
-        entryPoints.add(new EntryPoint(101, 10, "Side Entrance", 0.70f, 0.65f));
-        entryPoints.add(new EntryPoint(102, 10, "Exit to Block A", 0.86f, 0.35f));
-        entryPoints.add(new EntryPoint(103, 10, "North Exit", 0.475f, 0.125f));
-        entryPoints.add(new EntryPoint(104, 10, "South Exit", 0.51f, 0.88f));
-        entryPoints.add(new EntryPoint(105, 10, "Lift", 0.51f, 0.71f));
-        entryPoints.add(new EntryPoint(106, 10, "Main Stairs", 0.64f, 0.555f));
+        entryPoints.add(new EntryPoint(101, 10, "Side Entrance", EntryKind.ENTRANCE, 0.70f, 0.65f));
+        entryPoints.add(new EntryPoint(102, 10, "Exit to Block A", EntryKind.ENTRANCE, 0.86f, 0.35f));
+        entryPoints.add(new EntryPoint(103, 10, "North Exit", EntryKind.ENTRANCE, 0.475f, 0.125f));
+        entryPoints.add(new EntryPoint(104, 10, "South Exit", EntryKind.ENTRANCE, 0.51f, 0.88f));
+        entryPoints.add(new EntryPoint(105, 10, "Lift", EntryKind.LIFT, 0.51f, 0.71f));
+        entryPoints.add(new EntryPoint(106, 10, "Main Stairs", EntryKind.STAIRS, 0.64f, 0.555f));
 
         // FSKTM Block B Floor 1 (Floor ID = 11)
-        entryPoints.add(new EntryPoint(111, 11, "Lift", 0.525f, 0.71f));
-        entryPoints.add(new EntryPoint(112, 11, "Main Stairs", 0.64f, 0.565f));
-        entryPoints.add(new EntryPoint(113, 11, "Stairs near Block A", 0.80f, 0.38f));
+        entryPoints.add(new EntryPoint(111, 11, "Lift", EntryKind.LIFT, 0.525f, 0.71f));
+        entryPoints.add(new EntryPoint(112, 11, "Main Stairs", EntryKind.STAIRS, 0.64f, 0.565f));
+        entryPoints.add(new EntryPoint(113, 11, "Stairs near Block A", EntryKind.STAIRS, 0.80f, 0.38f));
 
         // FSKTM Block B Floor 2 (Floor ID = 12)
-        entryPoints.add(new EntryPoint(121, 12, "Lift", 0.49f, 0.71f));
-        entryPoints.add(new EntryPoint(122, 12, "Main Stairs", 0.61f, 0.56f));
-        entryPoints.add(new EntryPoint(123, 12, "Exit to Block A", 0.85f, 0.39f));
+        entryPoints.add(new EntryPoint(121, 12, "Lift", EntryKind.LIFT, 0.49f, 0.71f));
+        entryPoints.add(new EntryPoint(122, 12, "Main Stairs", EntryKind.STAIRS, 0.61f, 0.56f));
+        entryPoints.add(new EntryPoint(123, 12, "Exit to Block A", EntryKind.ENTRANCE, 0.85f, 0.39f));
 
         // Placeholder entry points for ENG (Floor ID 4–5)
         for (long floorId = 4; floorId <= 5; floorId++) {
-            entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", 0.50f, 0.50f));
-            entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", 0.10f, 0.85f));
+            entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", EntryKind.LIFT, 0.50f, 0.50f));
+            entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", EntryKind.STAIRS, 0.10f, 0.85f));
         }
 
         // FBL Floor 6: Anggerik Ground Floor Entry Points (Calibrated to map_fbl_anggerik_ground.webp)
-        entryPoints.add(new EntryPoint(61, 6, "Main Entrance (Foyer)", 0.424f, 0.775f));
-        entryPoints.add(new EntryPoint(62, 6, "Left Exit (Hunian Lendip / GL28)", 0.115f, 0.748f));
-        entryPoints.add(new EntryPoint(63, 6, "Latar Siswa Stairs (Hunian Cendekia)", 0.171f, 0.495f));
-        entryPoints.add(new EntryPoint(64, 6, "Right Exit (Hunian Santun / GL13)", 0.725f, 0.748f));
-        entryPoints.add(new EntryPoint(65, 6, "North Stairs (Hunian Bajik / GR1)", 0.712f, 0.210f));
+        entryPoints.add(new EntryPoint(61, 6, "Main Entrance (Foyer)", EntryKind.ENTRANCE, 0.424f, 0.775f));
+        entryPoints.add(new EntryPoint(62, 6, "Left Exit (Hunian Lendip / GL28)", EntryKind.ENTRANCE, 0.115f, 0.748f));
+        entryPoints.add(new EntryPoint(63, 6, "Latar Siswa Stairs (Hunian Cendekia)", EntryKind.STAIRS, 0.171f, 0.495f));
+        entryPoints.add(new EntryPoint(64, 6, "Right Exit (Hunian Santun / GL13)", EntryKind.ENTRANCE, 0.725f, 0.748f));
+        entryPoints.add(new EntryPoint(65, 6, "North Stairs (Hunian Bajik / GR1)", EntryKind.STAIRS, 0.712f, 0.210f));
 
         // FBL Floor 7: Anggerik Floor 1 Entry Points (Calibrated to map_fbl_anggerik_floor1.webp)
-        entryPoints.add(new EntryPoint(71, 7, "Center Stairs (Hunian Amal / FL22)", 0.498f, 0.815f));
-        entryPoints.add(new EntryPoint(72, 7, "Bridge to Bakawali (Laluan Keluar)", 0.328f, 0.284f));
-        entryPoints.add(new EntryPoint(73, 7, "Left Exit Stairs (FL30)", 0.160f, 0.810f));
-        entryPoints.add(new EntryPoint(74, 7, "Right Exit Stairs (Surau Lelaki)", 0.870f, 0.810f));
-        entryPoints.add(new EntryPoint(75, 7, "North Stairs (Hunian Tulus / FL1)", 0.880f, 0.145f));
+        entryPoints.add(new EntryPoint(71, 7, "Center Stairs (Hunian Amal / FL22)", EntryKind.STAIRS, 0.498f, 0.815f));
+        entryPoints.add(new EntryPoint(72, 7, "Bridge to Bakawali (Laluan Keluar)", EntryKind.BRIDGE, 0.328f, 0.284f));
+        entryPoints.add(new EntryPoint(73, 7, "Left Exit Stairs (FL30)", EntryKind.STAIRS, 0.160f, 0.810f));
+        entryPoints.add(new EntryPoint(74, 7, "Right Exit Stairs (Surau Lelaki)", EntryKind.STAIRS, 0.870f, 0.810f));
+        entryPoints.add(new EntryPoint(75, 7, "North Stairs (Hunian Tulus / FL1)", EntryKind.STAIRS, 0.880f, 0.145f));
 
         // FBL Floor 8: Bakawali Ground Floor Entry Points (Calibrated to map_fbl_bakawali_ground.webp)
-        entryPoints.add(new EntryPoint(81, 8, "Main Entrance Stairs (Lobi)", 0.355f, 0.675f));
-        entryPoints.add(new EntryPoint(82, 8, "Lobi Central Stairs (Bilik Suis)", 0.368f, 0.415f));
-        entryPoints.add(new EntryPoint(83, 8, "West Stairs (Near TB17)", 0.092f, 0.415f));
-        entryPoints.add(new EntryPoint(84, 8, "East Stairs (Near TB26 & OKU)", 0.632f, 0.415f));
-        entryPoints.add(new EntryPoint(85, 8, "Perpustakaan Corridor", 0.670f, 0.472f));
+        entryPoints.add(new EntryPoint(81, 8, "Main Entrance Stairs (Lobi)", EntryKind.ENTRANCE, 0.355f, 0.675f));
+        entryPoints.add(new EntryPoint(82, 8, "Lobi Central Stairs (Bilik Suis)", EntryKind.STAIRS, 0.368f, 0.415f));
+        entryPoints.add(new EntryPoint(83, 8, "West Stairs (Near TB17)", EntryKind.STAIRS, 0.092f, 0.415f));
+        entryPoints.add(new EntryPoint(84, 8, "East Stairs (Near TB26 & OKU)", EntryKind.STAIRS, 0.632f, 0.415f));
+        entryPoints.add(new EntryPoint(85, 8, "Perpustakaan Corridor", EntryKind.CORRIDOR, 0.670f, 0.472f));
 
         // FBL Floor 9: Bakawali Floor 1 Entry Points (Calibrated to map_fbl_bakawali_floor1.webp)
-        entryPoints.add(new EntryPoint(91, 9, "SAC Foyer (Anda Di Sini / TS24)", 0.645f, 0.470f));
-        entryPoints.add(new EntryPoint(92, 9, "Central Stairs (Near TS20 / SAC1)", 0.498f, 0.385f));
-        entryPoints.add(new EntryPoint(93, 9, "West Stairs (Near TS2)", 0.102f, 0.385f));
-        entryPoints.add(new EntryPoint(94, 9, "East Stairs (Near TS26)", 0.890f, 0.385f));
+        entryPoints.add(new EntryPoint(91, 9, "SAC Foyer (Anda Di Sini / TS24)", EntryKind.CORRIDOR, 0.645f, 0.470f));
+        entryPoints.add(new EntryPoint(92, 9, "Central Stairs (Near TS20 / SAC1)", EntryKind.STAIRS, 0.498f, 0.385f));
+        entryPoints.add(new EntryPoint(93, 9, "West Stairs (Near TS2)", EntryKind.STAIRS, 0.102f, 0.385f));
+        entryPoints.add(new EntryPoint(94, 9, "East Stairs (Near TS26)", EntryKind.STAIRS, 0.890f, 0.385f));
 
         // Placeholder sample refill points for ENG
         points.add(new RefillPoint(5, 4, "Lobby cooler", PointType.COLD, PointStatus.WORKING,
@@ -167,36 +168,50 @@ final class FakeStore {
                 0.138f, 0.462f, "Along West lecturer corridor between TS1 and TS2 near toilets", now - hour, "UMR-FBL-BF1-01", true));
 
         // FSKTM Block A Ground Floor
-        points.add(new RefillPoint(1, 1, "Water Dispenser 1", PointType.COLD, PointStatus.WORKING,
+        points.add(new RefillPoint(101, 1, "Water Dispenser 1", PointType.COLD, PointStatus.WORKING,
                 0.59f, 0.56f, "At the Lobby, near The Cube", now - hour, "UMR-FSKTM-G-01", true));
 
         // FSKTM Block A Floor 2
-        points.add(new RefillPoint(2, 3, "Water Dispenser 2", PointType.COLD, PointStatus.WORKING,
+        points.add(new RefillPoint(102, 3, "Water Dispenser 2", PointType.COLD, PointStatus.WORKING,
                 0.35f, 0.82f, "Near the Surau", now - hour, "UMR-FSKTM-2-01", true));
 
         // FSKTM Block B Ground Floor
-        points.add(new RefillPoint(3, 10, "Water Dispenser 3", PointType.COLD, PointStatus.WORKING,
+        points.add(new RefillPoint(103, 10, "Water Dispenser 3", PointType.COLD, PointStatus.WORKING,
                 0.83f, 0.38f, "At the exit to Block A", now - hour, "UMR-FSKTM-BG-01", true));
 
         // FSKTM Block B Floor 1
-        points.add(new RefillPoint(4, 11, "Water Dispenser 4", PointType.COLD, PointStatus.WORKING,
+        points.add(new RefillPoint(104, 11, "Water Dispenser 4", PointType.COLD, PointStatus.WORKING,
                 0.61f, 0.34f, "In the Student Lounge", now - hour, "UMR-FSKTM-B1-01", true));
 
         users.add(makeUser(1, "admin@um.edu.my", "admin123", "Admin", UserRole.ADMIN));
         users.add(makeUser(2, "student@siswa.um.edu.my", "student123", "Demo Student", UserRole.USER));
 
-        Report r = new Report();
-        r.reportId = 1;
-        r.pointId = 2;
-        r.userId = 2;
-        r.status = PointStatus.BROKEN;
-        r.note = "No water comes out";
-        r.createdAt = now - (26L * hour);
-        reports.add(r);
+        long minute = 60L * 1000L;
 
-        addLog(1, 2, 1, now - (3L * hour));
-        addLog(2, 2, 3, now - (6L * hour));
+        // Seeded open reports so Admin ReportQueue (FR4.3) and FaultFlagger (FR6.3) can be tested immediately.
+        // ENG Point 5 has 3 recent negative reports in 24h -> flagged as "Likely faulty".
+        addReport(1, 5, 2, PointStatus.BROKEN, "No water comes out", now - (23L * hour));
+        addReport(2, 5, 2, PointStatus.BROKEN, "Button stuck, no water flow", now - (5L * hour));
+        addReport(3, 5, 2, PointStatus.BROKEN, "Still broken after lunch", now - (3L * hour));
+        addReport(4, 5, 2, PointStatus.OUT_OF_SERVICE, "Maintenance sign taped on tap", now - hour);
+        addReport(5, 6, 2, PointStatus.EMPTY, "Tank is completely empty", now - (2L * hour));
+        addReport(6, 6, 2, PointStatus.DIRTY, "Water looks cloudy with sediment", now - (30L * minute));
+
+        addLog(1, 2, 101, now - (3L * hour));
+        addLog(2, 2, 103, now - (6L * hour));
         addLog(3, 2, 5, now - (30L * hour));
+    }
+
+    private static void addReport(long reportId, long pointId, long userId,
+                                  String status, String note, long createdAt) {
+        Report r = new Report();
+        r.reportId = reportId;
+        r.pointId = pointId;
+        r.userId = userId;
+        r.status = status;
+        r.note = note;
+        r.createdAt = createdAt;
+        reports.add(r);
     }
 
     private static User makeUser(long id, String email, String password, String name, String role) {

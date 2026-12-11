@@ -49,6 +49,13 @@ dependencies {
     // Read JSON files of floor graphs
     implementation(libs.gson)
 
+    // FR3.4 QR scan: CameraX preview + ML Kit barcode scanning (bundled model, works offline)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.androidx.camera.mlkit.vision)
+    implementation(libs.mlkit.barcode.scanning)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

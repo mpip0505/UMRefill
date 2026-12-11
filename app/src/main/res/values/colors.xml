@@ -29,5 +29,12 @@
     <color name="umr_status_empty_fill">#D55E00</color>
     <color name="umr_status_faulty_fill">#7A2E63</color>
     <color name="umr_status_unknown_outline">#5F6773</color>
+    <color name="umr_status_unknown_text">#3F4650</color>
+
+    <!-- Module 4: Community Reporting Status Tints (DESIGN_BRIEF.md Section 5) -->
+    <color name="umr_status_empty_text">#9A3600</color>
+    <color name="umr_status_empty_bg">#FBE3D6</color>
+    <color name="umr_status_faulty_text">#6E2859</color>
+    <color name="umr_status_faulty_bg">#F5E1EE</color>
 
 </resources>

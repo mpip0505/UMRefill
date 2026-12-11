@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.gson.Gson;
+import com.umrefill.app.data.entity.EntryKind;
 import com.umrefill.app.data.entity.EntryPoint;
 import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.RefillPoint;
@@ -20,7 +21,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.PriorityQueue;
 
@@ -34,6 +34,10 @@ public final class Pathfinder {
     public static boolean FORCE_BITMAP_EXTRACTOR_FOR_TEST = false;
 
     private static final float APPROX_FLOOR_SPAN_METERS = 85.0f;
+
+    /** Ramer-Douglas-Peucker tolerance used only when counting turns (~1.4 cells on a 96x96 grid). */
+    private static final float TURN_COUNT_RDP_EPSILON = 0.015f;
+    private static final double MIN_TURN_ANGLE_DEG = 35.0;
 
     public static final class RouteResult {
         @Nullable
@@ -187,7 +191,8 @@ public final class Pathfinder {
         }
         FloorGraph temp = cloneGraph(graph);
         GraphNode projected = insertProjectedNode(temp, "__snap__", rawEntry.xPct, rawEntry.yPct);
-        return new EntryPoint(rawEntry.entryId, rawEntry.floorId, rawEntry.name, projected.xPct, projected.yPct);
+        return new EntryPoint(rawEntry.entryId, rawEntry.floorId, rawEntry.name, rawEntry.kind,
+                projected.xPct, projected.yPct);
     }
 
     /**
@@ -281,7 +286,7 @@ public final class Pathfinder {
 
         List<EntryPoint> verticalConnectors = new ArrayList<>();
         for (EntryPoint ep : floorExits) {
-            if (isVerticalTransitionExit(ep)) {
+            if (EntryKind.leadsToAnotherFloor(ep.kind)) {
                 verticalConnectors.add(ep);
             }
         }
@@ -314,23 +319,6 @@ public final class Pathfinder {
         int meters = Math.max(1, Math.round(bestCost * APPROX_FLOOR_SPAN_METERS));
         int turns = countSignificantTurns(bestPath);
         return new RouteResult(null, bestExit, bestPath, bestCost, meters, turns);
-    }
-
-    /**
-     * Filters EntryPoints for vertical floor-to-floor connectors (stairs, lifts, bridges)
-     * while excluding ground-only main entrances and flat corridor junctions.
-     */
-    public static boolean isVerticalTransitionExit(@NonNull EntryPoint entryPoint) {
-        String lower = entryPoint.name.toLowerCase(Locale.ROOT);
-        if (lower.contains("main entrance")) {
-            return false;
-        }
-        return lower.contains("stair")
-                || lower.contains("lift")
-                || lower.contains("elevator")
-                || lower.contains("bridge")
-                || lower.contains("tangga")
-                || lower.contains("lif");
     }
 
     @NonNull
@@ -545,20 +533,24 @@ public final class Pathfinder {
         return Math.abs((dy * p.xPct) - (dx * p.yPct) + (b.xPct * a.yPct) - (b.yPct * a.xPct)) / len;
     }
 
-    private static int countSignificantTurns(@NonNull List<GraphNode> path) {
+    static int countSignificantTurns(@NonNull List<GraphNode> path) {
         if (path.size() < 3) return 0;
+        // Collapse 1-cell bitmap grid micro-jogs before counting human-meaningful corridor turns.
+        List<GraphNode> simplifiedForTurns = rdpSimplify(path, TURN_COUNT_RDP_EPSILON);
+        if (simplifiedForTurns.size() < 3) return 0;
+
         int turns = 0;
-        for (int i = 1; i < path.size() - 1; i++) {
-            GraphNode a = path.get(i - 1);
-            GraphNode b = path.get(i);
-            GraphNode c = path.get(i + 1);
+        for (int i = 1; i < simplifiedForTurns.size() - 1; i++) {
+            GraphNode a = simplifiedForTurns.get(i - 1);
+            GraphNode b = simplifiedForTurns.get(i);
+            GraphNode c = simplifiedForTurns.get(i + 1);
             double ang1 = Math.atan2(b.yPct - a.yPct, b.xPct - a.xPct);
             double ang2 = Math.atan2(c.yPct - b.yPct, c.xPct - b.xPct);
             double diff = Math.abs(Math.toDegrees(ang2 - ang1));
             if (diff > 180.0) {
                 diff = 360.0 - diff;
             }
-            if (diff > 35.0) turns++;
+            if (diff > MIN_TURN_ANGLE_DEG) turns++;
         }
         return turns;
     }
