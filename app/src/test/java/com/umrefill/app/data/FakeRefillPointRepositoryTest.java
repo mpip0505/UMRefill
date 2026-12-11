@@ -42,12 +42,19 @@ public class FakeRefillPointRepositoryTest {
         assertNull(repo.findByQrCode("NOT-A-CODE"));
     }
 
+
     @Test
     public void updateStatusChangesPoint() {
-        repo.updateStatus(1, PointStatus.EMPTY, 123L);
-        RefillPoint p = repo.getPoint(1);
-        assertEquals(PointStatus.EMPTY, p.status);
-        assertEquals(123L, p.lastConfirmedAt);
-        repo.updateStatus(1, PointStatus.WORKING, 456L); // put it back for other tests
+        RefillPoint p = repo.findByQrCode("UMR-FSKTM-G-01");
+        assertNotNull(p);
+
+        repo.updateStatus(p.pointId, PointStatus.EMPTY, 123L);
+
+        RefillPoint updated = repo.getPoint(p.pointId);
+        assertNotNull(updated);
+        assertEquals(PointStatus.EMPTY, updated.status);
+        assertEquals(123L, updated.lastConfirmedAt);
+
+        repo.updateStatus(p.pointId, PointStatus.WORKING, 456L);
     }
 }

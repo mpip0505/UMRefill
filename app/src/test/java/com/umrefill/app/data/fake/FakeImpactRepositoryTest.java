@@ -14,7 +14,7 @@ public class FakeImpactRepositoryTest {
     public void sameUserCannotLogSamePointTwiceWithinDuplicateWindow() {
         FakeImpactRepository repository = new FakeImpactRepository();
         long userId = System.nanoTime();
-        long pointId = 1L;
+        long pointId = 101L;
         int beforeRefillCount = repository.getRefillCount(userId);
         Map<String, Integer> beforeFacultyTotals = repository.getRefillTotalsByFaculty();
 
@@ -35,8 +35,8 @@ public class FakeImpactRepositoryTest {
         FakeImpactRepository repository = new FakeImpactRepository();
         long userId = System.nanoTime();
 
-        assertTrue(repository.logRefill(userId, 1L));
-        assertTrue(repository.logRefill(userId, 3L));
+        assertTrue(repository.logRefill(userId, 101L));
+        assertTrue(repository.logRefill(userId, 103L));
         assertEquals(2, repository.getRefillCount(userId));
     }
 }

@@ -116,7 +116,7 @@ public class AdminToolsTest {
         ReportRepository reportRepo = new FakeReportRepository(pointRepo);
 
         Report report = new Report();
-        report.pointId = 1L;
+        report.pointId = 101L;
         report.userId = 2L;
         report.status = PointStatus.BROKEN;
         report.note = "Test fault";
@@ -127,12 +127,12 @@ public class AdminToolsTest {
         reportRepo.resolve(reportId, 1L, PointStatus.OUT_OF_SERVICE);
 
         assertFalse(containsReport(reportRepo.getOpenReports(), reportId));
-        RefillPoint updated = pointRepo.getPoint(1L);
+        RefillPoint updated = pointRepo.getPoint(101L);
         assertNotNull(updated);
         assertEquals(PointStatus.OUT_OF_SERVICE, updated.status);
 
         // Restore point 1 status for other tests
-        pointRepo.updateStatus(1L, PointStatus.WORKING, System.currentTimeMillis());
+        pointRepo.updateStatus(101L, PointStatus.WORKING, System.currentTimeMillis());
     }
 
     @Test

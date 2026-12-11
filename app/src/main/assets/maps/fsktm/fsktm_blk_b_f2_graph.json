@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    { "id": "entry_main_stairs", "xPct": 0.610, "yPct": 0.560, "label": "Main Stairs" },
+    { "id": "entry_exit_block_a", "xPct": 0.850, "yPct": 0.390, "label": "Exit to Block A" },
+    { "id": "entry_lift", "xPct": 0.490, "yPct": 0.710, "label": "Lift" },
+    { "id": "corridor_north_west", "xPct": 0.460, "yPct": 0.380, "label": "North-West Corridor Junction" },
+    { "id": "corridor_north_center", "xPct": 0.630, "yPct": 0.380, "label": "North Corridor Junction (Stroustrup Lab North)" },
+    { "id": "corridor_center", "xPct": 0.460, "yPct": 0.560, "label": "Central Corridor Junction" },
+    { "id": "corridor_south_jct", "xPct": 0.490, "yPct": 0.560, "label": "South Foyer Junction (Lift / Main Stairs)" },
+    { "id": "corridor_east_jct", "xPct": 0.630, "yPct": 0.560, "label": "East Corridor Junction (Stroustrup Lab East)" }
+  ],
+  "edges": [
+    { "from": "corridor_north_west", "to": "corridor_north_center", "weight": 0.170 },
+    { "from": "corridor_north_center", "to": "entry_exit_block_a", "weight": 0.220 },
+    { "from": "corridor_north_west", "to": "corridor_center", "weight": 0.180 },
+    { "from": "corridor_center", "to": "corridor_south_jct", "weight": 0.030 },
+    { "from": "corridor_south_jct", "to": "entry_main_stairs", "weight": 0.120 },
+    { "from": "entry_main_stairs", "to": "corridor_east_jct", "weight": 0.020 },
+    { "from": "corridor_north_center", "to": "corridor_east_jct", "weight": 0.180 },
+    { "from": "corridor_south_jct", "to": "entry_lift", "weight": 0.150 },
+    { "from": "corridor_east_jct", "to": "entry_exit_block_a", "weight": 0.278 }
+  ]
+}
