@@ -19,7 +19,6 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.PointType;
-import com.umrefill.app.data.entity.PointType;
 import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.ui.common.StatusStyle;
 import com.umrefill.app.util.Extras;

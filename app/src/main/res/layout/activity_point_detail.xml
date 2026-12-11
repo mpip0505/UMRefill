@@ -155,16 +155,18 @@
         android:paddingEnd="@dimen/screen_margin"
         android:paddingBottom="@dimen/gap">
 
-        <!--
-            Slot for the "Log refill" button (FR5.1, issue #10, Austin).
-            Add the button inside this container and set it to visible; nothing else here needs to change.
-        -->
-        <FrameLayout
-            android:id="@+id/slotLogRefill"
+        <!-- FR5.1 (issue #10): log a refill at this point. Guests are sent to login. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogRefill"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:visibility="gone" />
+            android:minHeight="52dp"
+            android:text="@string/btn_log_refill"
+            android:textColor="@color/umr_navy"
+            app:cornerRadius="24dp"
+            app:strokeColor="@color/umr_navy" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnReportStatus"
