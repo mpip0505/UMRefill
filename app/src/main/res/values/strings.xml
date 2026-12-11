@@ -149,6 +149,21 @@
     <string name="msg_csv_export_failed">Could not export CSV</string>
     <string name="msg_no_share_app">No app available to share CSV</string>
 
+    <!-- Module 5: Impact (Issue #10) -->
+    <string name="btn_log_refill">Log refill</string>
+    <string name="refill_logged_success">Refill logged, 1 bottle saved</string>
+    <string name="refill_duplicate_rejected">This refill was just logged</string>
+    <string name="refill_logging_failed">Refill logging failed</string>
+    <string name="impact_my_refills">My refills</string>
+    <string name="impact_plastic_bottles">Plastic bottles avoided</string>
+    <string name="impact_login_prompt">Log in to track your refills</string>
+    <string name="impact_login">Log in</string>
+    <string name="impact_faculty_statistics">Faculty refill statistics</string>
+    <string name="impact_campus_total_format">Campus total: %1$d</string>
+    <string name="impact_faculty_count_format">%1$s: %2$d</string>
+    <string name="impact_no_records">No refill records yet</string>
+    <string name="impact_loading">Loading...</string>
+    <string name="impact_load_error">Unable to load refill statistics</string>
     <!-- Module 3: Point detail (FR3.3) -->
     <string name="detail_btn_report_status">Report status</string>
     <string name="detail_btn_show_on_plan">Show on floor plan</string>
