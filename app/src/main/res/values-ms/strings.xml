@@ -223,11 +223,4 @@
     <string name="error_reset_locked">Terlalu banyak jawapan salah. Kembali dan cuba lagi kemudian.</string>
     <string name="reset_success">Kata laluan ditukar. Log masuk dengan kata laluan baharu anda.</string>
 
-    <!-- Module 6: Photo check, FR6.1 (Afif) -->
-    <string name="report_photo_checking">Menyemak foto…</string>
-    <string name="report_photo_ok_format">Semakan foto: kelihatan seperti stesen air (%1$s, %2$d%%)</string>
-    <string name="report_photo_warning_format">Foto ini tidak kelihatan seperti dispenser air atau paip (dikesan: %1$s). Anda masih boleh menghantarnya.</string>
-    <string name="report_photo_nothing_detected">tiada yang dikenali</string>
-    <string name="report_photo_check_failed">Foto ini tidak dapat disemak. Anda masih boleh menghantarnya.</string>
-
 </resources>

@@ -227,11 +227,4 @@
     <string name="error_reset_locked">Too many wrong answers. Go back and try again later.</string>
     <string name="reset_success">Password changed. Log in with your new password.</string>
 
-    <!-- Module 6: Photo check, FR6.1 (Afif) -->
-    <string name="report_photo_checking">Checking photo…</string>
-    <string name="report_photo_ok_format">Photo check: looks like a water point (%1$s, %2$d%%)</string>
-    <string name="report_photo_warning_format">This photo doesn\'t look like a water dispenser or tap (saw: %1$s). You can still submit it.</string>
-    <string name="report_photo_nothing_detected">nothing recognisable</string>
-    <string name="report_photo_check_failed">Couldn\'t check this photo. You can still submit it.</string>
-
 </resources>
