@@ -243,7 +243,7 @@ public class FloorPlanFragment extends Fragment {
                 // Ignore stale result if the fragment detached or the user switched to another floor mid-load
                 if (!isAdded() || this.floorId != requestedFloorId) return;
                 if (finalFloor != null) {
-                    requireActivity().setTitle(finalFloor.label);
+                    requireActivity().setTitle(finalFloor.fullLabel());
                 }
                 this.floorGraph = finalGraph;
                 this.siblingFloors.clear();
@@ -292,7 +292,7 @@ public class FloorPlanFragment extends Fragment {
 
         for (Floor f : siblingFloors) {
             Chip chip = new Chip(context);
-            chip.setText(f.label);
+            chip.setText(f.fullLabel());
             chip.setCheckable(true);
             chip.setClickable(true);
             chip.setChipBackgroundColor(bgColors);
@@ -393,7 +393,7 @@ public class FloorPlanFragment extends Fragment {
             String stairsName = (exitRoute.targetExitStairs != null)
                     ? exitRoute.targetExitStairs.name : getString(R.string.default_stairs_lift);
             txtNearestOverline.setText(getString(
-                    R.string.cross_floor_overline_format, fallbackWorkingFloor.label));
+                    R.string.cross_floor_overline_format, fallbackWorkingFloor.fullLabel()));
             txtNearestBadge.setVisibility(View.VISIBLE);
             txtNearestBadge.setBackgroundColor(
                     ContextCompat.getColor(context, R.color.umr_status_low_bg));
@@ -405,7 +405,7 @@ public class FloorPlanFragment extends Fragment {
             txtNearestNote.setText(getString(
                     R.string.cross_floor_note_format,
                     formatPointTypeLabel(fallbackWorkingPoint.type),
-                    fallbackWorkingFloor.label));
+                    fallbackWorkingFloor.fullLabel()));
             final long targetFloorId = fallbackWorkingFloor.floorId;
             cardNearestPoint.setOnClickListener(v -> switchToFloor(targetFloorId));
         } else {

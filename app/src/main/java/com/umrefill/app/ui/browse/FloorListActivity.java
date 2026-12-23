@@ -92,7 +92,7 @@ public class FloorListActivity extends BaseActivity {
         List<String> subtitles = new ArrayList<>();
 
         for (Floor f : floors) {
-            titles.add(f.label);
+            titles.add(f.fullLabel());
             List<RefillPoint> points = ServiceLocator.refillPoints().getPoints(f.floorId);
             String sub = getString(R.string.points_count_format, points.size());
             subtitles.add(sub);

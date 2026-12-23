@@ -124,7 +124,7 @@ public final class CsvExporter {
 
                     sb.append(point.pointId).append(',')
                             .append(escapeCsv(faculty.shortCode)).append(',')
-                            .append(escapeCsv(floor.label)).append(',')
+                            .append(escapeCsv(floor.fullLabel())).append(',')
                             .append(escapeCsv(point.name)).append(',')
                             .append(escapeCsv(point.type)).append(',')
                             .append(escapeCsv(point.status)).append(',')

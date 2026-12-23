@@ -158,7 +158,7 @@ public class ManagePointsActivity extends BaseActivity {
 
                 List<String> labels = new ArrayList<>();
                 for (Floor f : floors) {
-                    labels.add(f.label);
+                    labels.add(f.fullLabel());
                 }
                 ArrayAdapter<String> floorAdapter = new ArrayAdapter<>(
                         this, android.R.layout.simple_dropdown_item_1line, labels);
