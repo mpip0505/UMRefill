@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    { "id": "entry_west_exit", "xPct": 0.130, "yPct": 0.425, "label": "West Exit" },
+    { "id": "entry_east_exit", "xPct": 0.865, "yPct": 0.425, "label": "East Exit" },
+    { "id": "entry_main_stairs", "xPct": 0.480, "yPct": 0.705, "label": "Main Stairs" },
+    { "id": "refill_dispenser_2", "xPct": 0.350, "yPct": 0.820, "label": "Water Dispenser 2" },
+    { "id": "corridor_north_west", "xPct": 0.333, "yPct": 0.425, "label": "North-West Corridor Junction" },
+    { "id": "corridor_north_center", "xPct": 0.480, "yPct": 0.425, "label": "North Atrium Corridor (Void)" },
+    { "id": "corridor_north_east", "xPct": 0.642, "yPct": 0.425, "label": "North-East Corridor Junction" },
+    { "id": "corridor_west_center", "xPct": 0.333, "yPct": 0.560, "label": "West Corridor (IS Lab)" },
+    { "id": "corridor_east_center", "xPct": 0.642, "yPct": 0.560, "label": "East Corridor (BS2)" },
+    { "id": "corridor_south_west", "xPct": 0.333, "yPct": 0.730, "label": "South-West Foyer Corner" },
+    { "id": "surau_foyer_jct", "xPct": 0.350, "yPct": 0.730, "label": "Surau & Dispenser Foyer Junction" },
+    { "id": "corridor_south_east", "xPct": 0.642, "yPct": 0.730, "label": "South-East Foyer Corner" }
+  ],
+  "edges": [
+    { "from": "entry_west_exit", "to": "corridor_north_west", "weight": 0.203 },
+    { "from": "corridor_north_west", "to": "corridor_north_center", "weight": 0.147 },
+    { "from": "corridor_north_center", "to": "corridor_north_east", "weight": 0.162 },
+    { "from": "corridor_north_east", "to": "entry_east_exit", "weight": 0.223 },
+    { "from": "corridor_north_west", "to": "corridor_west_center", "weight": 0.135 },
+    { "from": "corridor_west_center", "to": "corridor_south_west", "weight": 0.170 },
+    { "from": "corridor_south_west", "to": "surau_foyer_jct", "weight": 0.017 },
+    { "from": "surau_foyer_jct", "to": "refill_dispenser_2", "weight": 0.090 },
+    { "from": "surau_foyer_jct", "to": "entry_main_stairs", "weight": 0.132 },
+    { "from": "entry_main_stairs", "to": "corridor_south_east", "weight": 0.164 },
+    { "from": "corridor_north_east", "to": "corridor_east_center", "weight": 0.135 },
+    { "from": "corridor_east_center", "to": "corridor_south_east", "weight": 0.170 }
+  ]
+}

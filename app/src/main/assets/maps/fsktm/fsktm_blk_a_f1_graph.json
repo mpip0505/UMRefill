@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    { "id": "entry_bridge_block_b", "xPct": 0.150, "yPct": 0.410, "label": "Bridge to Block B" },
+    { "id": "entry_main_stairs", "xPct": 0.520, "yPct": 0.730, "label": "Main Stairs" },
+    { "id": "corridor_bridge_b_jct", "xPct": 0.367, "yPct": 0.410, "label": "Bridge to Block B Corridor Junction" },
+    { "id": "corridor_north_west", "xPct": 0.367, "yPct": 0.387, "label": "North-West Atrium Corner" },
+    { "id": "corridor_north_center", "xPct": 0.520, "yPct": 0.387, "label": "North Atrium Corridor (Void)" },
+    { "id": "corridor_north_east", "xPct": 0.690, "yPct": 0.387, "label": "North-East Atrium Corner" },
+    { "id": "corridor_east_center", "xPct": 0.690, "yPct": 0.560, "label": "East Atrium Corridor" },
+    { "id": "corridor_south_east", "xPct": 0.690, "yPct": 0.730, "label": "South-East Atrium Corner" },
+    { "id": "corridor_south_west", "xPct": 0.367, "yPct": 0.730, "label": "South-West Atrium Corner" },
+    { "id": "surau_toilet_jct", "xPct": 0.250, "yPct": 0.730, "label": "Surau & Toilet Access Corridor" }
+  ],
+  "edges": [
+    { "from": "entry_bridge_block_b", "to": "corridor_bridge_b_jct", "weight": 0.217 },
+    { "from": "corridor_bridge_b_jct", "to": "corridor_north_west", "weight": 0.023 },
+    { "from": "corridor_north_west", "to": "corridor_north_center", "weight": 0.153 },
+    { "from": "corridor_north_center", "to": "corridor_north_east", "weight": 0.170 },
+    { "from": "corridor_north_east", "to": "corridor_east_center", "weight": 0.173 },
+    { "from": "corridor_east_center", "to": "corridor_south_east", "weight": 0.170 },
+    { "from": "corridor_south_east", "to": "entry_main_stairs", "weight": 0.170 },
+    { "from": "entry_main_stairs", "to": "corridor_south_west", "weight": 0.153 },
+    { "from": "corridor_south_west", "to": "corridor_bridge_b_jct", "weight": 0.320 },
+    { "from": "corridor_south_west", "to": "surau_toilet_jct", "weight": 0.117 }
+  ]
+}

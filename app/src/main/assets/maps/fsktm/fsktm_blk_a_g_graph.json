@@ -1,0 +1,40 @@
+{
+  "nodes": [
+    { "id": "entry_main_entrance", "xPct": 0.520, "yPct": 0.796, "label": "Main Entrance" },
+    { "id": "foyer_south", "xPct": 0.520, "yPct": 0.740, "label": "Main Foyer Center" },
+    { "id": "foyer_west", "xPct": 0.215, "yPct": 0.660, "label": "West Foyer Junction (Toilets South)" },
+    { "id": "foyer_east", "xPct": 0.630, "yPct": 0.700, "label": "East Foyer Junction (Lab)" },
+    { "id": "entry_main_stairs", "xPct": 0.520, "yPct": 0.700, "label": "Main Stairs" },
+    { "id": "bk1_toilet_jct", "xPct": 0.215, "yPct": 0.682, "label": "BK1 & Toilet Narrow Corridor" },
+    { "id": "oku_jct", "xPct": 0.400, "yPct": 0.682, "label": "OKU Corridor Junction (North)" },
+    { "id": "lobby_bk1_jct", "xPct": 0.400, "yPct": 0.560, "label": "West Lobby Junction (BK1)" },
+    { "id": "lobby_center", "xPct": 0.520, "yPct": 0.560, "label": "Lobby Center" },
+    { "id": "refill_dispenser_1", "xPct": 0.590, "yPct": 0.560, "label": "Water Dispenser 1" },
+    { "id": "cube_west_corridor", "xPct": 0.630, "yPct": 0.560, "label": "East Lobby Junction (The Cube)" },
+    { "id": "counter_center_jct", "xPct": 0.520, "yPct": 0.390, "label": "Admin Counter Junction" },
+    { "id": "counter_west_jct", "xPct": 0.400, "yPct": 0.390, "label": "North-West Corridor Junction" },
+    { "id": "entry_exit_block_b", "xPct": 0.150, "yPct": 0.390, "label": "Exit to Block B" },
+    { "id": "counter_east_jct", "xPct": 0.650, "yPct": 0.390, "label": "North-East Corridor Junction" },
+    { "id": "entry_east_exit", "xPct": 0.900, "yPct": 0.390, "label": "East Exit" }
+  ],
+  "edges": [
+    { "from": "entry_main_entrance", "to": "foyer_south", "weight": 0.056 },
+    { "from": "foyer_south", "to": "entry_main_stairs", "weight": 0.040 },
+    { "from": "foyer_south", "to": "foyer_east", "weight": 0.117 },
+    { "from": "foyer_east", "to": "cube_west_corridor", "weight": 0.140 },
+    { "from": "entry_main_stairs", "to": "foyer_east", "weight": 0.110 },
+    { "from": "foyer_west", "to": "bk1_toilet_jct", "weight": 0.058 },
+    { "from": "bk1_toilet_jct", "to": "oku_jct", "weight": 0.185 },
+    { "from": "oku_jct", "to": "lobby_bk1_jct", "weight": 0.122 },
+    { "from": "lobby_bk1_jct", "to": "counter_west_jct", "weight": 0.170 },
+    { "from": "counter_west_jct", "to": "entry_exit_block_b", "weight": 0.250 },
+    { "from": "lobby_center", "to": "lobby_bk1_jct", "weight": 0.120 },
+    { "from": "lobby_center", "to": "refill_dispenser_1", "weight": 0.070 },
+    { "from": "refill_dispenser_1", "to": "cube_west_corridor", "weight": 0.040 },
+    { "from": "lobby_center", "to": "counter_center_jct", "weight": 0.170 },
+    { "from": "counter_center_jct", "to": "counter_west_jct", "weight": 0.120 },
+    { "from": "counter_center_jct", "to": "counter_east_jct", "weight": 0.130 },
+    { "from": "counter_east_jct", "to": "entry_east_exit", "weight": 0.250 },
+    { "from": "counter_east_jct", "to": "cube_west_corridor", "weight": 0.171 }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "nodes": [
+    { "id": "entry_north_exit", "xPct": 0.475, "yPct": 0.125, "label": "North Exit" },
+    { "id": "entry_block_a", "xPct": 0.860, "yPct": 0.350, "label": "Exit to Block A" },
+    { "id": "entry_side_entrance", "xPct": 0.700, "yPct": 0.588, "label": "Side Entrance" },
+    { "id": "entry_south_exit", "xPct": 0.510, "yPct": 0.840, "label": "South Exit" },
+    { "id": "entry_lift", "xPct": 0.510, "yPct": 0.710, "label": "Lift" },
+    { "id": "entry_main_stairs", "xPct": 0.640, "yPct": 0.555, "label": "Main Stairs" },
+    { "id": "refill_dispenser_3", "xPct": 0.830, "yPct": 0.380, "label": "Water Dispenser 3" },
+    { "id": "foyer_north_jct", "xPct": 0.475, "yPct": 0.170, "label": "North Exit Corridor Junction" },
+    { "id": "foyer_wc_jct", "xPct": 0.475, "yPct": 0.310, "label": "WC & Courtyard Walkway West Junction" },
+    { "id": "courtyard_walkway_east", "xPct": 0.770, "yPct": 0.310, "label": "Courtyard Walkway East Junction" },
+    { "id": "foyer_center", "xPct": 0.510, "yPct": 0.520, "label": "Foyer Center" },
+    { "id": "arc_center_jct", "xPct": 0.350, "yPct": 0.440, "label": "Lecture Hall Arcade Junction (DK1/DK2)" },
+    { "id": "foyer_south_jct", "xPct": 0.475, "yPct": 0.588, "label": "South Foyer Junction" },
+    { "id": "foyer_courtyard_corner", "xPct": 0.600, "yPct": 0.520, "label": "Foyer Courtyard South-West Corner" },
+    { "id": "east_corridor_south", "xPct": 0.770, "yPct": 0.520, "label": "East Corridor South Junction" },
+    { "id": "east_corridor_north", "xPct": 0.770, "yPct": 0.380, "label": "East Corridor North Junction (Dispenser 3)" },
+    { "id": "south_hall_jct", "xPct": 0.475, "yPct": 0.710, "label": "South Hallway Junction (Lift)" }
+  ],
+  "edges": [
+    { "from": "entry_north_exit", "to": "foyer_north_jct", "weight": 0.045 },
+    { "from": "foyer_north_jct", "to": "foyer_wc_jct", "weight": 0.118 },
+    { "from": "foyer_wc_jct", "to": "courtyard_walkway_east", "weight": 0.295 },
+    { "from": "courtyard_walkway_east", "to": "refill_dispenser_3", "weight": 0.092 },
+    { "from": "foyer_wc_jct", "to": "foyer_center", "weight": 0.135 },
+    { "from": "refill_dispenser_3", "to": "entry_block_a", "weight": 0.042 },
+    { "from": "refill_dispenser_3", "to": "east_corridor_north", "weight": 0.060 },
+    { "from": "east_corridor_north", "to": "east_corridor_south", "weight": 0.140 },
+    { "from": "foyer_center", "to": "arc_center_jct", "weight": 0.160 },
+    { "from": "foyer_center", "to": "foyer_south_jct", "weight": 0.152 },
+    { "from": "foyer_center", "to": "foyer_courtyard_corner", "weight": 0.120 },
+    { "from": "foyer_courtyard_corner", "to": "east_corridor_south", "weight": 0.170 },
+    { "from": "east_corridor_south", "to": "entry_side_entrance", "weight": 0.091 },
+    { "from": "east_corridor_south", "to": "entry_main_stairs", "weight": 0.135 },
+    { "from": "foyer_south_jct", "to": "south_hall_jct", "weight": 0.122 },
+    { "from": "south_hall_jct", "to": "entry_lift", "weight": 0.035 },
+    { "from": "south_hall_jct", "to": "entry_south_exit", "weight": 0.135 }
+  ]
+}

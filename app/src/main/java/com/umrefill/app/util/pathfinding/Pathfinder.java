@@ -110,6 +110,24 @@ public final class Pathfinder {
             case "map_fbl_bakawali_floor1":
             case "fbl_bakawali_f1":
                 return "maps/fbl/fbl_bakawali_f1_graph.json";
+            case "map_fsktm_blk_a_ground":
+            case "fsktm_blk_a_g":
+                return "maps/fsktm/fsktm_blk_a_g_graph.json";
+            case "map_fsktm_blk_b_ground":
+            case "fsktm_blk_b_g":
+                return "maps/fsktm/fsktm_blk_b_g_graph.json";
+            case "map_fsktm_blk_a_floor1":
+            case "fsktm_blk_a_f1":
+                return "maps/fsktm/fsktm_blk_a_f1_graph.json";
+            case "map_fsktm_blk_a_floor2":
+            case "fsktm_blk_a_f2":
+                return "maps/fsktm/fsktm_blk_a_f2_graph.json";
+            case "map_fsktm_blk_b_floor1":
+            case "fsktm_blk_b_f1":
+                return "maps/fsktm/fsktm_blk_b_f1_graph.json";
+            case "map_fsktm_blk_b_floor2":
+            case "fsktm_blk_b_f2":
+                return "maps/fsktm/fsktm_blk_b_f2_graph.json";
             default:
                 break;
         }

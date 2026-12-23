@@ -6,17 +6,24 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.google.gson.Gson;
+import com.umrefill.app.data.fake.FakeRefillPointRepository;
 import com.umrefill.app.data.entity.EntryKind;
 import com.umrefill.app.data.entity.EntryPoint;
+import com.umrefill.app.data.entity.Floor;
 import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.PointType;
 import com.umrefill.app.data.entity.RefillPoint;
 
 import org.junit.Test;
 
+import java.io.File;
+import java.io.FileReader;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Unit tests for Dijkstra corridor pathfinding, orthogonal corridor-edge snapping,
@@ -33,6 +40,19 @@ public class PathFinderTest {
         graph.edges.add(new GraphEdge("n1", "n2", 0.40f));
         graph.edges.add(new GraphEdge("n2", "n3", 0.60f));
         return graph;
+    }
+
+    private static FloorGraph loadGraphFromFile(String assetPath) {
+        File primaryFile = new File("src/main/assets/" + assetPath);
+        File file = primaryFile.exists() ? primaryFile : new File("app/src/main/assets/" + assetPath);
+        assertTrue("Asset file must exist: " + assetPath, file.exists());
+        try (FileReader reader = new FileReader(file)) {
+            FloorGraph graph = new Gson().fromJson(reader, FloorGraph.class);
+            assertNotNull("Parsed graph must not be null for " + assetPath, graph);
+            return graph;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to read graph: " + assetPath, e);
+        }
     }
 
     @Test
@@ -160,5 +180,95 @@ public class PathFinderTest {
         );
 
         assertEquals(2, Pathfinder.countSignificantTurns(uShapedPath));
+    }
+
+    @Test
+    public void resolveAssetPath_resolvesAllSixFsktmFloorGraphs() {
+        assertEquals("maps/fsktm/fsktm_blk_a_g_graph.json", Pathfinder.resolveAssetPath("map_fsktm_blk_a_ground"));
+        assertEquals("maps/fsktm/fsktm_blk_a_g_graph.json", Pathfinder.resolveAssetPath("fsktm_blk_a_g"));
+
+        assertEquals("maps/fsktm/fsktm_blk_a_f1_graph.json", Pathfinder.resolveAssetPath("map_fsktm_blk_a_floor1"));
+        assertEquals("maps/fsktm/fsktm_blk_a_f1_graph.json", Pathfinder.resolveAssetPath("fsktm_blk_a_f1"));
+
+        assertEquals("maps/fsktm/fsktm_blk_a_f2_graph.json", Pathfinder.resolveAssetPath("map_fsktm_blk_a_floor2"));
+        assertEquals("maps/fsktm/fsktm_blk_a_f2_graph.json", Pathfinder.resolveAssetPath("fsktm_blk_a_f2"));
+
+        assertEquals("maps/fsktm/fsktm_blk_b_g_graph.json", Pathfinder.resolveAssetPath("map_fsktm_blk_b_ground"));
+        assertEquals("maps/fsktm/fsktm_blk_b_g_graph.json", Pathfinder.resolveAssetPath("fsktm_blk_b_g"));
+
+        assertEquals("maps/fsktm/fsktm_blk_b_f1_graph.json", Pathfinder.resolveAssetPath("map_fsktm_blk_b_floor1"));
+        assertEquals("maps/fsktm/fsktm_blk_b_f1_graph.json", Pathfinder.resolveAssetPath("fsktm_blk_b_f1"));
+
+        assertEquals("maps/fsktm/fsktm_blk_b_f2_graph.json", Pathfinder.resolveAssetPath("map_fsktm_blk_b_floor2"));
+        assertEquals("maps/fsktm/fsktm_blk_b_f2_graph.json", Pathfinder.resolveAssetPath("fsktm_blk_b_f2"));
+    }
+
+    @Test
+    public void loadAssetGraphs_validatesFsktmGraphIntegrity() {
+        String[] fsktmAssetPaths = {
+                "maps/fsktm/fsktm_blk_a_g_graph.json",
+                "maps/fsktm/fsktm_blk_a_f1_graph.json",
+                "maps/fsktm/fsktm_blk_a_f2_graph.json",
+                "maps/fsktm/fsktm_blk_b_g_graph.json",
+                "maps/fsktm/fsktm_blk_b_f1_graph.json",
+                "maps/fsktm/fsktm_blk_b_f2_graph.json"
+        };
+
+        for (String assetPath : fsktmAssetPaths) {
+            FloorGraph graph = loadGraphFromFile(assetPath);
+            assertNotNull("Graph must not be null: " + assetPath, graph);
+            assertNotNull("Nodes must not be null: " + assetPath, graph.nodes);
+            assertFalse("Nodes must not be empty: " + assetPath, graph.nodes.isEmpty());
+
+            Set<String> nodeIds = new HashSet<>();
+            for (GraphNode node : graph.nodes) {
+                assertNotNull("Node ID must not be null in " + assetPath, node.id);
+                assertTrue("Duplicate node ID '" + node.id + "' in " + assetPath, nodeIds.add(node.id));
+            }
+
+            assertNotNull("Edges must not be null: " + assetPath, graph.edges);
+            for (GraphEdge edge : graph.edges) {
+                assertTrue("Edge weight must be positive in " + assetPath, edge.weight > 0f);
+                assertTrue("Edge 'from' node '" + edge.from + "' must exist in " + assetPath, nodeIds.contains(edge.from));
+                assertTrue("Edge 'to' node '" + edge.to + "' must exist in " + assetPath, nodeIds.contains(edge.to));
+            }
+        }
+    }
+
+    @Test
+    public void findRouteToNearestWorking_allFsktmEntryPointsCanReachDispensers() {
+        FakeRefillPointRepository repo = new FakeRefillPointRepository();
+
+        long[] floorsWithDispensers = { 1L, 3L, 10L, 11L };
+        long[] expectedDispenserIds = { 101L, 102L, 103L, 104L };
+
+        for (int i = 0; i < floorsWithDispensers.length; i++) {
+            long floorId = floorsWithDispensers[i];
+            long expectedPointId = expectedDispenserIds[i];
+
+            Floor floor = repo.getFloor(floorId);
+            assertNotNull("Floor must exist for ID " + floorId, floor);
+
+            String assetPath = Pathfinder.resolveAssetPath(floor.planImage);
+            assertNotNull("Asset path must resolve for floor " + floor.label, assetPath);
+
+            FloorGraph graph = loadGraphFromFile(assetPath);
+            List<EntryPoint> entryPoints = repo.getEntryPoints(floorId);
+            List<RefillPoint> refillPoints = repo.getPoints(floorId);
+
+            assertFalse("Entry points must not be empty for " + floor.label, entryPoints.isEmpty());
+            assertFalse("Refill points must not be empty for " + floor.label, refillPoints.isEmpty());
+
+            for (EntryPoint startEntry : entryPoints) {
+                Pathfinder.RouteResult route = Pathfinder.findRouteToNearestWorking(
+                        startEntry, refillPoints, graph);
+
+                assertNotNull("Target point must not be null from entry '" + startEntry.name + "' on " + floor.label, route.targetPoint);
+                assertEquals("Target point ID must match expected dispenser for " + floor.label, expectedPointId, route.targetPoint.pointId);
+                assertFalse("Route must not report unreachable working points from entry '" + startEntry.name + "' on " + floor.label, route.hasUnreachableWorkingPoints);
+                assertTrue("Path must contain at least 2 nodes from entry '" + startEntry.name + "' on " + floor.label, route.path.size() >= 2);
+                assertTrue("Estimated meters must be positive from entry '" + startEntry.name + "' on " + floor.label, route.estimatedMeters > 0);
+            }
+        }
     }
 }
