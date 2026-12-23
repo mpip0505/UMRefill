@@ -137,7 +137,7 @@ app/src/main/java/com/umrefill/app/
     account/      account tab, login, reset password
     impact/       impact tab
     admin/        admin tab, report queue, manage points
-    common/       BaseActivity, TwoLineAdapter, Placeholder (temporary)
+    common/       BaseActivity, TwoLineAdapter, StatusStyle, ActionBarInsets
   util/           Extras (intent keys), SessionManager, PasswordUtils, AppExecutors
 app/src/test/     local unit tests (example: FakeRefillPointRepositoryTest)
 docs/             PRD, AI usage log, evidence (survey, interviews, test results)

@@ -121,7 +121,7 @@ public class ReportQueueActivity extends BaseActivity {
                     }
                     if (floor != null) {
                         String code = facultyCodes.get(floor.facultyId);
-                        location = code != null ? code + " · " + floor.label : floor.label;
+                        location = code != null ? code + " · " + floor.fullLabel() : floor.fullLabel();
                     }
                 }
 

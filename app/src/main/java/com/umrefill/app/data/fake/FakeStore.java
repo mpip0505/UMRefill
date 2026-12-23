@@ -9,6 +9,7 @@ import com.umrefill.app.data.entity.PointType;
 import com.umrefill.app.data.entity.RefillLog;
 import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.data.entity.Report;
+import com.umrefill.app.data.entity.SecurityQuestion;
 import com.umrefill.app.data.entity.User;
 import com.umrefill.app.data.entity.UserRole;
 import com.umrefill.app.util.PasswordUtils;
@@ -24,6 +25,10 @@ import java.util.List;
  * FBL floors (floorId 6-9) are seeded with surveyed coordinates calibrated to map_fbl_*.webp drawables.
  *
  * Demo accounts: admin@um.edu.my / admin123 (admin), student@siswa.um.edu.my / student123 (user).
+ * Security answers for the reset-password test (FR1.2): admin "Kuala Lumpur" (hometown),
+ * student "SK Bukit Damansara" (primary school).
+ *
+ * Changes made in the app are saved to a file by {@link FakeStoreFile}, so they survive a restart.
  */
 final class FakeStore {
     static final List<Faculty> faculties = new ArrayList<>();
@@ -41,6 +46,29 @@ final class FakeStore {
 
     static synchronized long newId() {
         return nextId++;
+    }
+
+    /** For {@link FakeStoreFile}: the next id that {@link #newId()} will hand out. */
+    static synchronized long peekNextId() {
+        return nextId;
+    }
+
+    /** For {@link FakeStoreFile}: never hand out an id that a saved row already uses. */
+    static synchronized void raiseNextId(long atLeast) {
+        if (atLeast > nextId) nextId = atLeast;
+    }
+
+    /** Tests only: forget everything, as if the app process had been killed. */
+    static synchronized void resetForTests() {
+        faculties.clear();
+        floors.clear();
+        entryPoints.clear();
+        points.clear();
+        reports.clear();
+        users.clear();
+        refillLogs.clear();
+        nextId = 1000;
+        seeded = false;
     }
 
     static synchronized void ensureSeeded() {
@@ -183,8 +211,10 @@ final class FakeStore {
         points.add(new RefillPoint(104, 11, "Water Dispenser 4", PointType.COLD, PointStatus.WORKING,
                 0.61f, 0.34f, "In the Student Lounge", now - hour, "UMR-FSKTM-B1-01", true));
 
-        users.add(makeUser(1, "admin@um.edu.my", "admin123", "Admin", UserRole.ADMIN));
-        users.add(makeUser(2, "student@siswa.um.edu.my", "student123", "Demo Student", UserRole.USER));
+        users.add(makeUser(1, "admin@um.edu.my", "admin123", "Admin", UserRole.ADMIN,
+                SecurityQuestion.HOMETOWN, "Kuala Lumpur"));
+        users.add(makeUser(2, "student@siswa.um.edu.my", "student123", "Demo Student", UserRole.USER,
+                SecurityQuestion.PRIMARY_SCHOOL, "SK Bukit Damansara"));
 
         long minute = 60L * 1000L;
 
@@ -214,7 +244,8 @@ final class FakeStore {
         reports.add(r);
     }
 
-    private static User makeUser(long id, String email, String password, String name, String role) {
+    private static User makeUser(long id, String email, String password, String name, String role,
+                                 String question, String answer) {
         User u = new User();
         u.userId = id;
         u.email = email;
@@ -222,6 +253,9 @@ final class FakeStore {
         u.passwordHash = PasswordUtils.hash(password, u.salt);
         u.displayName = name;
         u.role = role;
+        u.securityQuestion = question;
+        u.securityAnswerSalt = PasswordUtils.newSalt();
+        u.securityAnswerHash = PasswordUtils.hash(PasswordUtils.normaliseAnswer(answer), u.securityAnswerSalt);
         return u;
     }
 

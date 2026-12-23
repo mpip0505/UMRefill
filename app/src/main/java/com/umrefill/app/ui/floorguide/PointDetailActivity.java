@@ -195,11 +195,8 @@ public class PointDetailActivity extends BaseActivity {
         StringBuilder sb = new StringBuilder();
         if (faculty != null) sb.append(faculty.shortCode.isEmpty() ? faculty.name : faculty.shortCode);
         if (floor != null) {
-            // Some labels already name the building ("Anggerik · Ground Floor"): don't repeat it.
-            if (!TextUtils.isEmpty(floor.building) && !floor.label.contains(floor.building)) {
-                appendPart(sb, floor.building);
-            }
-            if (!floor.label.isEmpty()) appendPart(sb, floor.label);
+            String floorLabel = floor.fullLabel();
+            if (!floorLabel.isEmpty()) appendPart(sb, floorLabel);
         }
         return sb.toString();
     }

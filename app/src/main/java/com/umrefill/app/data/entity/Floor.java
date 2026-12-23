@@ -48,4 +48,15 @@ public class Floor {
         this.label = label;
         this.planImage = planImage;
     }
+
+    /**
+     * Label to show users, e.g. "Block A · Floor 1". Faculties with several buildings repeat
+     * {@link #label}, so screens should use this instead.
+     */
+    @NonNull
+    public String fullLabel() {
+        // Some labels already name the building ("Anggerik · Ground Floor"): don't repeat it.
+        if (building == null || building.isEmpty() || label.contains(building)) return label;
+        return label.isEmpty() ? building : building + " · " + label;
+    }
 }

@@ -28,7 +28,6 @@
     <string name="error_password_required">Kata laluan diperlukan</string>
     <string name="error_invalid_um_email">Hanya e-mel @um.edu.my dan @siswa.um.edu.my diterima</string>
     <string name="error_login_failed">E-mel atau kata laluan tidak sah</string>
-    <string name="btn_forgot_password_temp">Lupa kata laluan (sementara)</string>
     <string name="account_title">Akaun</string>
     <string name="account_guest">Tetamu</string>
     <string name="account_not_logged_in">Anda kini melayari sebagai tetamu.</string>
@@ -197,5 +196,31 @@
     <string name="scan_no_camera">Peranti ini tiada kamera. Taip kod yang tercetak pada pelekat.</string>
     <string name="scan_btn_allow_camera">Benarkan kamera</string>
     <string name="scan_btn_open_settings">Buka Tetapan</string>
+
+    <!-- Module 1: Reset password, FR1.2 (Afif) -->
+    <string name="btn_forgot_password">Lupa kata laluan?</string>
+    <string name="reset_intro">Masukkan e-mel UM anda, kemudian jawab soalan keselamatan untuk menetapkan kata laluan baharu.</string>
+    <string name="btn_reset_continue">Teruskan</string>
+    <string name="security_q_primary_school">Apakah nama sekolah rendah anda?</string>
+    <string name="security_q_hometown">Di manakah kampung halaman anda?</string>
+    <string name="security_q_first_pet">Apakah nama haiwan peliharaan pertama anda?</string>
+    <string name="hint_security_answer">Jawapan anda</string>
+    <string name="hint_new_password">Kata laluan baharu</string>
+    <string name="hint_confirm_password">Sahkan kata laluan baharu</string>
+    <string name="btn_reset_password">Tetapkan kata laluan baharu</string>
+    <string name="error_reset_no_account">Tiada akaun dengan soalan keselamatan yang menggunakan e-mel ini</string>
+    <string name="error_answer_required">Jawapan diperlukan</string>
+    <string name="error_password_too_short">Gunakan sekurang-kurangnya 8 aksara</string>
+    <string name="error_password_mismatch">Kata laluan tidak sepadan</string>
+    <string name="error_reset_wrong_answer">Jawapan tidak sepadan. Baki cubaan: %1$d</string>
+    <string name="error_reset_locked">Terlalu banyak jawapan salah. Kembali dan cuba lagi kemudian.</string>
+    <string name="reset_success">Kata laluan ditukar. Log masuk dengan kata laluan baharu anda.</string>
+
+    <!-- Module 6: Photo check, FR6.1 (Afif) -->
+    <string name="report_photo_checking">Menyemak foto…</string>
+    <string name="report_photo_ok_format">Semakan foto: kelihatan seperti stesen air (%1$s, %2$d%%)</string>
+    <string name="report_photo_warning_format">Foto ini tidak kelihatan seperti dispenser air atau paip (dikesan: %1$s). Anda masih boleh menghantarnya.</string>
+    <string name="report_photo_nothing_detected">tiada yang dikenali</string>
+    <string name="report_photo_check_failed">Foto ini tidak dapat disemak. Anda masih boleh menghantarnya.</string>
 
 </resources>

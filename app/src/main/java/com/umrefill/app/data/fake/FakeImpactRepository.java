@@ -37,8 +37,9 @@ public class FakeImpactRepository implements ImpactRepository {
             log.pointId = pointId;
             log.loggedAt = now;
             FakeStore.refillLogs.add(log);
-            return true;
         }
+        FakeStoreFile.save();
+        return true;
     }
 
     @Override

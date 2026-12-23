@@ -25,7 +25,7 @@ public class FloorActivity extends BaseActivity {
 
         floorId = getIntent().getLongExtra(Extras.FLOOR_ID, -1);
         Floor floor = ServiceLocator.refillPoints().getFloor(floorId);
-        if (floor != null) setTitle(floor.label);
+        if (floor != null) setTitle(floor.fullLabel());
 
         MaterialButtonToggleGroup toggle = findViewById(R.id.toggleView);
         toggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {

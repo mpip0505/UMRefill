@@ -247,6 +247,18 @@
                 app:layout_constraintTop_toBottomOf="@id/imgPhotoPreview"
                 app:layout_constraintStart_toStartOf="parent" />
 
+            <!-- FR6.1 photo check result: a warning only, never blocks Submit. -->
+            <TextView
+                android:id="@+id/txtPhotoCheck"
+                style="@style/UMR.Hint"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/btnRemovePhoto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 

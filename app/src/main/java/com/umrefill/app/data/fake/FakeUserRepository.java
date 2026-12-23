@@ -35,15 +35,28 @@ public class FakeUserRepository implements UserRepository {
         u.displayName = displayName;
         u.role = UserRole.USER;
         FakeStore.users.add(u);
+        FakeStoreFile.save();
         return u.userId;
     }
 
+    @Nullable
     @Override
-    public boolean resetPassword(@NonNull String email, @NonNull String newPassword) {
+    public String getSecurityQuestion(@NonNull String email) {
         User u = findByEmail(email);
-        if (u == null) return false;
+        if (u == null || u.securityQuestion.isEmpty()) return null;
+        return u.securityQuestion;
+    }
+
+    @Override
+    public boolean resetPassword(@NonNull String email, @NonNull String securityAnswer,
+                                 @NonNull String newPassword) {
+        User u = findByEmail(email);
+        if (u == null || u.securityQuestion.isEmpty()) return false;
+        String answer = PasswordUtils.normaliseAnswer(securityAnswer);
+        if (!PasswordUtils.matches(answer, u.securityAnswerSalt, u.securityAnswerHash)) return false;
         u.salt = PasswordUtils.newSalt();
         u.passwordHash = PasswordUtils.hash(newPassword, u.salt);
+        FakeStoreFile.save();
         return true;
     }
 
