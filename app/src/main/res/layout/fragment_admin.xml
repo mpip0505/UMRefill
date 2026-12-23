@@ -36,6 +36,20 @@
             android:padding="16dp" />
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- FR6.4: only shown when a report note is rated urgent -->
+    <Button
+        android:id="@+id/btnUrgentReports"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/umr_status_empty_text"
+        android:minHeight="48dp"
+        android:textColor="@color/umr_surface_white"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardAdminSummary" />
+
     <Button
         android:id="@+id/btnReportQueue"
         android:layout_width="0dp"
@@ -45,7 +59,7 @@
         android:text="@string/btn_report_queue"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardAdminSummary" />
+        app:layout_constraintTop_toBottomOf="@id/btnUrgentReports" />
 
     <Button
         android:id="@+id/btnManagePoints"

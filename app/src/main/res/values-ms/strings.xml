@@ -110,6 +110,13 @@
     <string name="btn_export_csv">Eksport CSV</string>
     <string name="report_queue_empty">Tiada laporan terbuka buat masa ini.</string>
     <string name="badge_likely_faulty">Berkemungkinan rosak</string>
+    <string name="urgency_urgent">✦ ‼ Segera</string>
+    <string name="urgency_high">✦ ▲ Tinggi</string>
+    <string name="urgency_medium">✦ ● Sederhana</string>
+    <string name="urgency_low">✦ ▽ Rendah</string>
+    <string name="urgency_reason_format">Penilaian AI daripada catatan: %1$s (%2$d%%)</string>
+    <string name="urgency_reason_unsure_format">AI tidak pasti, sila baca catatan: %1$s (%2$d%%)</string>
+    <string name="admin_urgent_format">✦ ‼ Laporan segera: %1$d. Ketik untuk semak.</string>
     <string name="btn_mark_fixed">Tanda dibaiki</string>
     <string name="btn_out_of_service">Tidak beroperasi</string>
     <string name="msg_marked_fixed">Ditanda sebagai tersedia</string>

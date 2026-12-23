@@ -89,7 +89,7 @@ Version 1 covers 2–3 faculty buildings, a few floors each, with six modules. A
 
 ## Functional requirements
 
-There are six modules with 19 FRs. The brief's minimum is five modules with three FRs each. Module 6 covers AI, as the brief requires for any app that uses it. Owners are role numbers from Team and workflow. "Must" items are needed for the video; "Should" items can drop if time runs out.
+There are six modules with 20 FRs. The brief's minimum is five modules with three FRs each. Module 6 covers AI, as the brief requires for any app that uses it. Owners are role numbers from Team and workflow. "Must" items are needed for the video; "Should" items can drop if time runs out.
 
 **Module 1: Access and profile** (owner: #5 screens, #2 data)
 
@@ -139,8 +139,9 @@ There are six modules with 19 FRs. The brief's minimum is five modules with thre
 | FR6.1 | The system checks a report photo and warns if it doesn't appear to show a fountain or tap | ML Kit Image Labeling, on-device; the user can still submit after the warning; accuracy is measured on 30–50 UM photos | Must |
 | FR6.2 | The system categorises a free-text report (leak, no water, dirty, low pressure) and suggests a status | Keyword rules or a small TFLite model; the suggestion fills the status field and the user can change it | Should |
 | FR6.3 | The system flags a point as "likely faulty" after repeated negative reports in a short window | For example, 3 negative reports in 24 h pushes the point to the top of the admin queue with a badge; the threshold is set in one constant | Must |
+| FR6.4 | The system reads the note of a report, rates how urgent it is (urgent, high, medium, low) and highlights it to admins | A small text model trained by the team runs on-device (EN and BM); urgent reports come first in the admin queue, above "likely faulty" points, with a badge and the words behind the rating; the rating never changes a status; accuracy is reported on held-out notes | Should |
 
-Why the AI earns its place: FR6.1 cuts fake or spam reports, FR6.2 saves typing on the move, and FR6.3 helps JPPHB decide what to fix first. All three support target 6.b.
+Why the AI earns its place: FR6.1 cuts fake or spam reports, FR6.2 saves typing on the move, FR6.3 helps JPPHB decide what to fix first, and FR6.4 brings safety problems (sparks, floods, contaminated water) to the front. All four support target 6.b.
 
 ## Non-functional requirements
 
@@ -170,7 +171,7 @@ Screens never touch Room directly. They call repository interfaces, so a Supabas
 1. **UI**: Activities and XML layouts (ConstraintLayout at the root, RecyclerView for lists)
 2. **Repository interfaces**: `RefillPointRepository`, `ReportRepository`, `UserRepository`, `ImpactRepository`
 3. **Room implementation**: DAOs and entities; queries run on an `ExecutorService`, never on the main thread
-4. **AI helpers**: `PhotoChecker` (ML Kit labelling), `ReportClassifier`, `FaultFlagger`, all in the `ai` package
+4. **AI helpers**: `PhotoChecker` (ML Kit labelling), `ReportClassifier`, `FaultFlagger`, `UrgencyModel` (text model trained in `ml/urgency/`), all in the `ai` package
 
 **Package layout:** `my.edu.um.umrefill` → `ui.*` (one sub-package per module), `data.entity`, `data.dao`, `data.repo`, `ai`, `util`
 

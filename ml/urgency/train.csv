@@ -1,0 +1,624 @@
+urgency,note
+URGENT,Got a small electric shock when I touched the tap
+URGENT,Sparks coming out of the plug behind the dispenser
+URGENT,Burning smell from the machine
+URGENT,There is smoke coming from the dispenser
+URGENT,Exposed wire near the water
+URGENT,Water is leaking onto the power socket
+URGENT,The floor is flooded and people are slipping
+URGENT,A student slipped and fell because of the puddle
+URGENT,Broken glass on the floor next to the dispenser
+URGENT,Someone got sick after drinking the water
+URGENT,My friend vomited after drinking from this station
+URGENT,Stomach pain after drinking here and two others have it too
+URGENT,Worms in the water
+URGENT,Found insects floating in the water
+URGENT,Dead cockroach inside the water tank
+URGENT,Water smells like chemicals and burns my throat
+URGENT,Hot water splashed and scalded my hand
+URGENT,The hot tap will not shut off and boiling water is spraying
+URGENT,Dispenser is tilting and about to fall on someone
+URGENT,Water is dripping from the ceiling onto the electrical panel
+URGENT,Metal part is sharp and cut my finger
+URGENT,The cable is melted and the plug is black
+URGENT,Whole corridor is flooded since the pipe burst
+URGENT,Pipe burst and water is everywhere
+URGENT,Machine is giving electric current when wet
+URGENT,Rat droppings inside the dispenser
+URGENT,Dangerous wire hanging out of the machine
+URGENT,Fire risk because the socket is burnt
+URGENT,Water came out black and smells like petrol
+URGENT,Several students have diarrhoea after using this station
+URGENT,Slippery floor and somebody already fell down
+URGENT,The machine exploded with a loud bang and smoke
+URGENT,Tap gives a shock every time I press the button
+URGENT,Water is flowing into the lift area and near the wiring
+URGENT,Kena renjatan elektrik bila sentuh paip
+URGENT,Ada percikan api dekat plag mesin air
+URGENT,Bau hangit dari mesin air
+URGENT,Mesin air keluar asap
+URGENT,Wayar terdedah dekat dengan air
+URGENT,Air bocor kena soket elektrik
+URGENT,Lantai banjir dan ramai orang tergelincir
+URGENT,Pelajar jatuh sebab lantai licin
+URGENT,Kaca pecah atas lantai sebelah mesin air
+URGENT,Kawan saya muntah lepas minum air di sini
+URGENT,Sakit perut lepas minum air dari stesen ini
+URGENT,Ada ulat dalam air
+URGENT,Ada lipas mati dalam tangki air
+URGENT,Air panas terpercik dan tangan saya melecur
+URGENT,Mesin air senget dan hampir jatuh
+URGENT,Paip pecah dan air melimpah di seluruh koridor
+URGENT,Bahaya wayar terkeluar dari mesin
+URGENT,Plag terbakar dan berwarna hitam
+URGENT,Air berbau bahan kimia
+URGENT,Ada tahi tikus dalam mesin air
+URGENT,Saya kena kejutan elektrik masa tekan butang
+URGENT,Lantai licin sangat dan sudah ada orang jatuh
+URGENT,Air mengalir ke arah suis elektrik
+URGENT,Beberapa pelajar cirit birit selepas minum air ini
+URGENT,Bahagian besi tajam dan jari saya luka
+URGENT,Banjir teruk sebab paip pecah
+URGENT,Electric shock please switch off the machine now
+URGENT,Someone is hurt after slipping on the wet floor
+URGENT,Smoke and burning smell coming from the plug
+URGENT,Insects and worms coming out of the tap
+HIGH,No water comes out at all
+HIGH,The dispenser is completely broken
+HIGH,Not working since yesterday
+HIGH,Tank is empty and nobody has refilled it
+HIGH,No water on this whole floor
+HIGH,Water looks brown and dirty
+HIGH,The water is cloudy with sediment
+HIGH,Mold around the nozzle
+HIGH,Machine does not turn on
+HIGH,Out of order and we have an exam today
+HIGH,Button is stuck and nothing comes out
+HIGH,Leaking a lot from the bottom
+HIGH,Big leak under the machine
+HIGH,Rusty water coming out
+HIGH,The water smells bad
+HIGH,Green algae inside the spout
+HIGH,Still broken after three days
+HIGH,No power to the machine
+HIGH,Cannot use this station at all
+HIGH,Tap handle broke off so no one can use it
+HIGH,Water has a strong metal taste and yellow colour
+HIGH,Dispenser is dead
+HIGH,Been empty the whole week
+HIGH,The filter is very dirty and the water is murky
+HIGH,Water keeps running and will not stop
+HIGH,Pressed every button but there is no water flow
+HIGH,Maintenance sign taped on the tap and it is closed
+HIGH,This is the only station in the building and it is broken
+HIGH,Water supply is cut off
+HIGH,Screen shows an error and no water is dispensed
+HIGH,Dirty water with black bits in it
+HIGH,Tap is jammed and cannot open
+HIGH,Dispenser faulty again please repair
+HIGH,Tiada air langsung
+HIGH,Mesin air rosak sepenuhnya
+HIGH,Tidak berfungsi sejak semalam
+HIGH,Air habis dan tiada orang isi semula
+HIGH,Air berwarna coklat dan kotor
+HIGH,Air keruh dan ada mendapan
+HIGH,Ada kulat di muncung paip
+HIGH,Mesin tidak boleh dihidupkan
+HIGH,Butang tersekat dan air tidak keluar
+HIGH,Bocor teruk di bawah mesin
+HIGH,Air berkarat
+HIGH,Air berbau busuk
+HIGH,Masih rosak selepas tiga hari
+HIGH,Tiada elektrik pada mesin
+HIGH,Tak boleh guna langsung
+HIGH,Pemegang paip patah dan tidak boleh digunakan
+HIGH,Tangki kosong seminggu
+HIGH,Penapis sangat kotor
+HIGH,Air tidak berhenti mengalir
+HIGH,Paip tersumbat dan air tidak keluar
+HIGH,Takde air satu bangunan
+HIGH,Mesin mati
+HIGH,Ada lumut dalam muncung air
+HIGH,Dispenser rosak lagi tolong baiki
+HIGH,Air kuning dan rasa besi
+HIGH,Semua stesen di aras ini kosong
+HIGH,Air tak keluar bila tekan butang
+HIGH,Not working and no water comes out
+HIGH,Tak berfungsi dan air tidak keluar
+HIGH,Water is not clean and looks brown
+HIGH,Air tidak bersih dan ada kotoran hitam
+MEDIUM,Water flow is slow
+MEDIUM,Low pressure takes a minute to fill my bottle
+MEDIUM,Water is not cold
+MEDIUM,Cold water is only lukewarm today
+MEDIUM,Small drip from the tap
+MEDIUM,Tap drips a little after closing
+MEDIUM,Button is hard to press
+MEDIUM,Have to press the button several times before it works
+MEDIUM,Drip tray is full
+MEDIUM,The hot water is not hot enough
+MEDIUM,Weak flow but still usable
+MEDIUM,Slight leak at the side but it still works
+MEDIUM,Water tastes a bit strange
+MEDIUM,The filter light is red
+MEDIUM,Filter needs to be replaced soon
+MEDIUM,Drain is slow and the tray is filling up
+MEDIUM,Takes a long time to cool down
+MEDIUM,Only one of the two taps works
+MEDIUM,Cold tap works but the hot tap does not
+MEDIUM,Machine makes a loud noise
+MEDIUM,Sensor sometimes does not detect my bottle
+MEDIUM,Tray is dirty and needs wiping
+MEDIUM,A little bit of rust on the outside
+MEDIUM,Water stops halfway and I have to press again
+MEDIUM,Pressure is lower than usual
+MEDIUM,The nozzle is loose
+MEDIUM,Flow is uneven and splashes a bit
+MEDIUM,Water level is getting low
+MEDIUM,Almost empty will need a refill soon
+MEDIUM,Handle is a bit loose but it still works
+MEDIUM,Works but very slowly
+MEDIUM,Some water around the base probably a small drip
+MEDIUM,Air keluar perlahan
+MEDIUM,Tekanan air rendah
+MEDIUM,Air tidak sejuk
+MEDIUM,Air sejuk kurang sejuk hari ini
+MEDIUM,Menitis sikit dari paip
+MEDIUM,Butang susah nak tekan
+MEDIUM,Kena tekan banyak kali baru air keluar
+MEDIUM,Dulang air penuh
+MEDIUM,Air panas tidak cukup panas
+MEDIUM,Aliran lemah tapi masih boleh guna
+MEDIUM,Bocor sikit di tepi tapi masih berfungsi
+MEDIUM,Rasa air pelik sikit
+MEDIUM,Lampu penapis merah
+MEDIUM,Penapis perlu ditukar tidak lama lagi
+MEDIUM,Satu paip sahaja yang berfungsi
+MEDIUM,Mesin bunyi bising
+MEDIUM,Sensor kadang kadang tidak kesan botol
+MEDIUM,Dulang kotor perlu dilap
+MEDIUM,Karat sikit di bahagian luar
+MEDIUM,Air berhenti separuh jalan
+MEDIUM,Tekanan lebih rendah daripada biasa
+MEDIUM,Muncung longgar
+MEDIUM,Air hampir habis perlu isi semula
+MEDIUM,Pemegang longgar sikit tapi boleh guna
+MEDIUM,Boleh guna tapi lambat
+MEDIUM,Lambat nak penuhkan botol
+MEDIUM,Air suam sahaja bukan sejuk
+MEDIUM,Paip panas tidak berfungsi tapi paip sejuk okay
+MEDIUM,Not broken but the flow is slow
+MEDIUM,Tidak rosak tapi air perlahan
+MEDIUM,It is not empty but the water level is low
+MEDIUM,Longkang bawah mesin lambat surut
+LOW,Working fine
+LOW,Everything is good
+LOW,Water is cold and clean
+LOW,It has been fixed thank you
+LOW,Works well now
+LOW,The sticker is peeling off
+LOW,QR code sticker is faded
+LOW,Label is hard to read
+LOW,Please add a cup holder
+LOW,Would be nice to have a hot water option
+LOW,The sign is crooked
+LOW,Scratches on the front panel
+LOW,Someone left an empty bottle on top
+LOW,Just refilled and it is working normally
+LOW,No problem here
+LOW,Not broken anymore
+LOW,No leak now all good
+LOW,The water is not dirty it looks clear
+LOW,Not empty there is plenty of water
+LOW,Paint is coming off the side
+LOW,Suggest adding another station near the library
+LOW,Great station and nice cold water
+LOW,Repaired this morning and running well
+LOW,Just checking the station is okay
+LOW,Nothing wrong with this one
+LOW,Poster on the wall next to it is torn
+LOW,Location pin on the map is slightly wrong
+LOW,Display text is a little dim
+LOW,Cleaner already wiped it and it is clean
+LOW,Test report please ignore
+LOW,Thanks for the quick repair
+LOW,Water tastes good
+LOW,Berfungsi dengan baik
+LOW,Semua okay
+LOW,Air sejuk dan bersih
+LOW,Sudah dibaiki terima kasih
+LOW,Dah elok sekarang
+LOW,Pelekat tertanggal
+LOW,Kod QR sudah pudar
+LOW,Label susah nak baca
+LOW,Tolong tambah pemegang cawan
+LOW,Cadangan tambah stesen dekat perpustakaan
+LOW,Papan tanda senget
+LOW,Ada calar di bahagian depan
+LOW,Ada orang tinggalkan botol kosong di atas mesin
+LOW,Baru diisi semula dan berfungsi seperti biasa
+LOW,Tiada masalah
+LOW,Tidak rosak lagi
+LOW,Tidak bocor lagi semua baik
+LOW,Air tidak kotor nampak jernih
+LOW,Tidak kosong air masih banyak
+LOW,Cat tertanggal di tepi
+LOW,Air sedap dan sejuk
+LOW,Pagi tadi sudah dibaiki dan lancar
+LOW,Tiada apa yang rosak
+LOW,Poster di dinding koyak
+LOW,Kedudukan pin pada peta salah sikit
+LOW,Tulisan pada skrin agak malap
+LOW,Sudah dibersihkan
+LOW,Laporan ujian sila abaikan
+LOW,Terima kasih sebab cepat baiki
+LOW,Station is available and normal
+LOW,Boleh guna macam biasa
+LOW,No smell and no leak everything normal
+URGENT,I was shocked by electricity when filling my bottle
+URGENT,Smoke from the back of the cooler
+URGENT,Wires are exposed and touching the wet floor
+URGENT,I fell because the floor is so slippery
+URGENT,Small worms came out with the water
+URGENT,Feeling sick and vomiting since I drank this
+URGENT,Boiling water sprayed on my arm and burned it
+URGENT,There is burnt smell and the socket is hot
+URGENT,Big flood near the lift because of a burst pipe
+URGENT,Cockroaches inside the tank
+URGENT,Rasa kejutan elektrik pada mesin ini
+URGENT,Asap keluar dari belakang mesin
+URGENT,Orang tergelincir sebab air banjir
+URGENT,Ada cacing dalam air minuman
+URGENT,Tangan melecur kena air panas
+URGENT,Saya sakit perut dan muntah minum air sini
+URGENT,Wayar terbakar bau hangit
+URGENT,Serpihan kaca dekat paip boleh luka
+HIGH,There is no water coming from the tap
+HIGH,Machine is broken again
+HIGH,Water is yellow and has particles
+HIGH,It is totally dead with no lights on
+HIGH,Tank has been empty since Monday
+HIGH,Heavy leak from the pipe under the sink
+HIGH,The water smells rotten
+HIGH,Cannot get any water because the button is stuck
+HIGH,Station closed and out of service
+HIGH,Mouldy spout looks disgusting
+HIGH,Air langsung tak keluar
+HIGH,Mesin ni dah rosak lama
+HIGH,Air nampak keruh dan kekuningan
+HIGH,Tangki air kosong dari pagi
+HIGH,Paip bocor teruk
+HIGH,Bau air busuk sangat
+HIGH,Mesin tak hidup tiada lampu
+HIGH,Tidak boleh digunakan sejak minggu lepas
+MEDIUM,Water comes out very slowly
+MEDIUM,Not cold enough for a hot day
+MEDIUM,Tap keeps dripping a little
+MEDIUM,Pressure is weak today
+MEDIUM,Need to push the button many times
+MEDIUM,Tray under the tap is overflowing slightly
+MEDIUM,Strange noise when dispensing
+MEDIUM,Hot tap not working but cold one is fine
+MEDIUM,Filter light turned red
+MEDIUM,Water is running low in the tank
+MEDIUM,Air keluar lambat sangat
+MEDIUM,Air tak berapa sejuk
+MEDIUM,Paip menitis sikit
+MEDIUM,Tekanan lemah hari ini
+MEDIUM,Butang keras kena tekan kuat
+MEDIUM,Bunyi bising bila guna
+MEDIUM,Penapis patut ditukar
+MEDIUM,Bocor sedikit tapi boleh guna
+LOW,All good here
+LOW,Water is clean and cold thanks
+LOW,QR sticker is torn
+LOW,Fixed already and works normally
+LOW,Please put a bench near this station
+LOW,No issues with the dispenser
+LOW,It is not leaking anymore
+LOW,Not dirty at all
+LOW,Small scratch on the cover
+LOW,Sign is hard to see from the stairs
+LOW,Berfungsi seperti biasa
+LOW,Air sejuk dan sedap
+LOW,Pelekat QR koyak
+LOW,Dah dibaiki semalam
+LOW,Tiada masalah dengan mesin ini
+LOW,Tidak kotor langsung
+LOW,Cadangan letak kerusi di sini
+LOW,Calar sikit pada penutup
+URGENT,Electric shock from the tap
+URGENT,Gave me an electric shock
+URGENT,I got shocked touching the metal
+URGENT,Electricity is leaking from the machine
+URGENT,Sparks when I press the button
+URGENT,Sparking plug
+URGENT,Plug is sparking and hot
+URGENT,Smoke
+URGENT,Smoke coming out
+URGENT,Fire at the socket
+URGENT,The machine caught fire
+URGENT,Smells like something is burning
+URGENT,Burnt plug
+URGENT,Exposed wires
+URGENT,Loose wire touching water
+URGENT,Water dripping onto the wires
+URGENT,Socket is wet
+URGENT,Flood
+URGENT,Flooding in the corridor
+URGENT,The hallway is flooded
+URGENT,Pipe burst
+URGENT,Slippery floor
+URGENT,Very slippery and dangerous
+URGENT,Someone slipped
+URGENT,A girl fell down and hurt her knee
+URGENT,Broken glass everywhere
+URGENT,Sharp edge cut my hand
+URGENT,Bleeding after touching the sharp metal
+URGENT,Dangerous please close it
+URGENT,Not safe to use there are exposed wires
+URGENT,Food poisoning after drinking this water
+URGENT,I feel sick after drinking the water
+URGENT,I vomited after drinking it
+URGENT,Got diarrhoea from this water
+URGENT,Worms
+URGENT,There are worms and larvae in my bottle
+URGENT,Insects in the water
+URGENT,Ants and cockroaches coming out of the tap
+URGENT,A dead lizard in the tank
+URGENT,A rat inside the machine
+URGENT,Chemical smell in the water
+URGENT,Water tastes like bleach and my mouth hurts
+URGENT,Boiling water burned my fingers
+URGENT,Scalded by the hot water
+URGENT,Machine is falling over
+URGENT,Renjatan elektrik
+URGENT,Kena kejutan elektrik
+URGENT,Mesin ada arus elektrik bocor
+URGENT,Percikan api
+URGENT,Plag berapi
+URGENT,Asap keluar
+URGENT,Bau terbakar
+URGENT,Wayar terdedah
+URGENT,Wayar kena air sangat bahaya
+URGENT,Soket basah
+URGENT,Banjir
+URGENT,Koridor banjir
+URGENT,Paip pecah
+URGENT,Lantai licin
+URGENT,Ada orang tergelincir dan cedera
+URGENT,Kawan saya jatuh dan luka
+URGENT,Kaca pecah
+URGENT,Tajam dan bahaya
+URGENT,Tidak selamat digunakan
+URGENT,Keracunan selepas minum air ini
+URGENT,Rasa loya dan muntah selepas minum
+URGENT,Cirit birit lepas minum
+URGENT,Ulat dan cacing keluar dari paip
+URGENT,Serangga dalam air
+URGENT,Cicak mati dalam tangki
+URGENT,Tikus dalam mesin
+URGENT,Bau bahan kimia dalam air
+URGENT,Melecur kena air panas
+URGENT,Mesin hampir tumbang
+HIGH,No water
+HIGH,There is no water
+HIGH,No water today
+HIGH,Out of water
+HIGH,Ran out of water
+HIGH,Empty
+HIGH,Tank empty
+HIGH,Completely empty since this morning
+HIGH,Broken
+HIGH,It is broken
+HIGH,Broken for a week already
+HIGH,Machine broken please fix
+HIGH,Totally not working
+HIGH,Not working
+HIGH,Does not work
+HIGH,Doesn't work at all
+HIGH,Out of order
+HIGH,Out of service
+HIGH,Closed for maintenance
+HIGH,Cannot be used
+HIGH,Can't use it
+HIGH,Nothing comes out
+HIGH,Nothing happens when I press the button
+HIGH,Machine is off
+HIGH,Will not turn on
+HIGH,Dead no lights
+HIGH,No electricity
+HIGH,Leaking
+HIGH,Leaking badly
+HIGH,Pipe is leaking a lot
+HIGH,Major leak
+HIGH,Dirty water
+HIGH,Water is dirty
+HIGH,Water is brown
+HIGH,Water is yellow
+HIGH,Cloudy water
+HIGH,Murky water
+HIGH,Rusty water
+HIGH,Black particles in the water
+HIGH,Mouldy
+HIGH,Mold inside the spout
+HIGH,Algae in the tank
+HIGH,Smelly water
+HIGH,Water stinks
+HIGH,Clogged and no water comes out
+HIGH,Tap is blocked
+HIGH,Tap is missing
+HIGH,Tiada air
+HIGH,Takde air
+HIGH,Air habis
+HIGH,Kosong
+HIGH,Tangki kosong
+HIGH,Rosak
+HIGH,Mesin rosak
+HIGH,Sudah lama rosak
+HIGH,Tidak berfungsi
+HIGH,Tak berfungsi langsung
+HIGH,Tidak boleh guna
+HIGH,Tak boleh guna
+HIGH,Air tidak keluar
+HIGH,Mesin tidak hidup
+HIGH,Tiada kuasa elektrik
+HIGH,Bocor
+HIGH,Bocor teruk
+HIGH,Paip bocor banyak
+HIGH,Air kotor
+HIGH,Air kotor sangat
+HIGH,Air keruh
+HIGH,Air kuning
+HIGH,Air coklat
+HIGH,Air berkarat dan kotor
+HIGH,Berkulat
+HIGH,Berlumut
+HIGH,Air berbau
+HIGH,Tersumbat
+MEDIUM,Slow
+MEDIUM,Very slow
+MEDIUM,Slow flow
+MEDIUM,Water flow is weak
+MEDIUM,Weak pressure
+MEDIUM,Low pressure
+MEDIUM,Pressure is low
+MEDIUM,Takes forever to fill a bottle
+MEDIUM,Not cold
+MEDIUM,Water is warm
+MEDIUM,Water not cold enough
+MEDIUM,Cooler is not cooling properly
+MEDIUM,Hot water is only warm
+MEDIUM,Dripping
+MEDIUM,Dripping slowly
+MEDIUM,Small leak
+MEDIUM,Minor leak but usable
+MEDIUM,Drips after use
+MEDIUM,Button is sticky
+MEDIUM,Button is hard to push
+MEDIUM,Need to press hard
+MEDIUM,Button works only sometimes
+MEDIUM,Works sometimes
+MEDIUM,Tray is full of water
+MEDIUM,Tray is overflowing a little
+MEDIUM,Dirty tray
+MEDIUM,Filter light is blinking
+MEDIUM,Filter should be changed
+MEDIUM,Change the filter please
+MEDIUM,Noisy
+MEDIUM,Making a weird noise
+MEDIUM,Vibrates and hums loudly
+MEDIUM,Loose tap
+MEDIUM,Tap handle is loose
+MEDIUM,Taste is slightly off
+MEDIUM,Water tastes a little like plastic
+MEDIUM,Only the cold tap works
+MEDIUM,Hot tap is not working
+MEDIUM,One tap is broken but the other one works
+MEDIUM,Water level is low
+MEDIUM,Running low
+MEDIUM,Almost finished needs refill
+MEDIUM,Perlahan
+MEDIUM,Sangat perlahan
+MEDIUM,Air perlahan sangat
+MEDIUM,Aliran air perlahan
+MEDIUM,Tekanan rendah
+MEDIUM,Air lemah
+MEDIUM,Tidak sejuk
+MEDIUM,Air kurang sejuk
+MEDIUM,Air suam
+MEDIUM,Air panas kurang panas
+MEDIUM,Menitis
+MEDIUM,Paip menitis
+MEDIUM,Bocor sedikit
+MEDIUM,Bocor kecil sahaja
+MEDIUM,Butang keras
+MEDIUM,Butang kadang kadang tidak berfungsi
+MEDIUM,Kadang kadang okay kadang kadang tidak
+MEDIUM,Dulang penuh air
+MEDIUM,Dulang melimpah sikit
+MEDIUM,Lampu penapis berkelip
+MEDIUM,Tukar penapis
+MEDIUM,Bising
+MEDIUM,Bunyi pelik
+MEDIUM,Paip longgar
+MEDIUM,Rasa plastik sikit
+MEDIUM,Paip sejuk sahaja berfungsi
+MEDIUM,Paip panas rosak yang sejuk okay
+MEDIUM,Air tinggal sikit
+MEDIUM,Air dah nak habis
+MEDIUM,Lama nak penuh botol
+LOW,Good
+LOW,All good
+LOW,Good condition
+LOW,Okay
+LOW,Everything is okay
+LOW,Working
+LOW,Working well
+LOW,It works
+LOW,Works perfectly
+LOW,Working normally again
+LOW,Fixed
+LOW,Already fixed
+LOW,Already repaired
+LOW,No problem
+LOW,No issues
+LOW,No issue at all
+LOW,No leak
+LOW,Not leaking
+LOW,Not broken
+LOW,Not dirty
+LOW,Not empty
+LOW,Clean
+LOW,Very clean
+LOW,Clean and working
+LOW,Cold and fresh water
+LOW,Nice water
+LOW,Refilled
+LOW,Just refilled
+LOW,Sticker is missing
+LOW,Sticker coming off
+LOW,QR code cannot be scanned the sticker is faded
+LOW,Sign is missing
+LOW,The label fell off
+LOW,Small scratch
+LOW,Scratched cover
+LOW,Paint is peeling
+LOW,Please add more stations
+LOW,Suggest a bigger tray
+LOW,Would like a cup dispenser
+LOW,Wish there was a bench here
+LOW,Wrong location on the map
+LOW,Name on the app is wrong
+LOW,Testing
+LOW,Just a test
+LOW,Thank you
+LOW,Baik
+LOW,Semua baik
+LOW,Keadaan baik
+LOW,Elok
+LOW,Berfungsi
+LOW,Berfungsi semula
+LOW,Sudah elok
+LOW,Sudah dibaiki
+LOW,Tiada isu
+LOW,Tiada masalah langsung
+LOW,Tidak bocor
+LOW,Tidak rosak
+LOW,Tidak kotor
+LOW,Tidak kosong
+LOW,Bersih
+LOW,Bersih dan sejuk
+LOW,Air segar
+LOW,Sudah diisi semula
+LOW,Pelekat hilang
+LOW,Pelekat pudar
+LOW,Papan tanda hilang
+LOW,Calar sikit
+LOW,Cat mengelupas
+LOW,Tolong tambah lagi stesen
+LOW,Cadangan tambah kerusi
+LOW,Lokasi dalam peta salah
+LOW,Nama stesen salah
+LOW,Ujian sahaja
+LOW,Terima kasih

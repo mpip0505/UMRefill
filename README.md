@@ -33,7 +33,7 @@ Six modules, three or more functional requirements each. Full list with acceptan
 3. **2D floor guide:** floor plan with pinned points, nearest working point highlighted, tap a pin for type, status and last-confirmed date.
 4. **Community reporting:** report a point broken, empty, dirty or working, with optional photo; status updates; admin review.
 5. **Impact and admin:** personal and campus counters of refills and bottles avoided; admin manages points, floor plans and CSV export.
-6. **AI-assisted reporting:** on-device photo check, report text classification, and "likely faulty" flagging.
+6. **AI-assisted reporting:** on-device photo check, report text classification, "likely faulty" flagging, and urgency rating of report notes.
 
 ### Non-functional requirements
 
@@ -127,7 +127,7 @@ app/src/main/java/com/umrefill/app/
     repo/         repository interfaces (the only way screens touch data)
     fake/         in-memory fake repositories + sample data (used until Room is ready)
     ServiceLocator.java   picks which repository implementation the app uses
-  ai/             PhotoChecker, ReportClassifier, FaultFlagger (Module 6)
+  ai/             PhotoChecker, ReportClassifier, FaultFlagger, UrgencyModel (Module 6)
   ui/
     main/         MainActivity: bottom navigation shell
     browse/       faculty list (worked example) and floor list

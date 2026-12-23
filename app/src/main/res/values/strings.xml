@@ -114,6 +114,13 @@
     <string name="btn_export_csv">Export CSV</string>
     <string name="report_queue_empty">No open reports right now.</string>
     <string name="badge_likely_faulty">Likely faulty</string>
+    <string name="urgency_urgent">✦ ‼ Urgent</string>
+    <string name="urgency_high">✦ ▲ High</string>
+    <string name="urgency_medium">✦ ● Medium</string>
+    <string name="urgency_low">✦ ▽ Low</string>
+    <string name="urgency_reason_format">AI rating from the note: %1$s (%2$d%%)</string>
+    <string name="urgency_reason_unsure_format">AI is not sure, please read the note: %1$s (%2$d%%)</string>
+    <string name="admin_urgent_format">✦ ‼ Urgent reports: %1$d. Tap to review.</string>
     <string name="btn_mark_fixed">Mark fixed</string>
     <string name="btn_out_of_service">Out of service</string>
     <string name="msg_marked_fixed">Marked as working</string>
