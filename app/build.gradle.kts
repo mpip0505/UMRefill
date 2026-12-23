@@ -56,6 +56,9 @@ dependencies {
     implementation(libs.androidx.camera.mlkit.vision)
     implementation(libs.mlkit.barcode.scanning)
 
+    // FR6.1 photo check: ML Kit Image Labeling (bundled base model, on-device, works offline)
+    implementation(libs.mlkit.image.labeling)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

@@ -100,6 +100,13 @@ public class FloorPlanFragment extends Fragment {
         applyFragmentEdgeToEdgeInsets(view);
 
         imgFloorPlan = view.findViewById(R.id.imgFloorPlan);
+        // NFR2: time tap -> first frame with pins. Consume the extra so a rotation doesn't re-time.
+        Intent launch = requireActivity().getIntent();
+        long openedAt = launch.getLongExtra(Extras.OPENED_AT, 0L);
+        if (openedAt > 0L) {
+            launch.removeExtra(Extras.OPENED_AT);
+            imgFloorPlan.startLoadTiming(openedAt);
+        }
         chipGroupFloors = view.findViewById(R.id.chipGroupFloors);
         dropdownEntryPoint = view.findViewById(R.id.dropdownEntryPoint);
         cardNearestPoint = view.findViewById(R.id.cardNearestPoint);

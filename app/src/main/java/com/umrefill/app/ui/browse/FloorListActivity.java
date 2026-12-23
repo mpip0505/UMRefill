@@ -2,6 +2,7 @@ package com.umrefill.app.ui.browse;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.TextView;
 
@@ -54,6 +55,7 @@ public class FloorListActivity extends BaseActivity {
             if (position >= 0 && position < floors.size()) {
                 Intent intent = new Intent(this, FloorActivity.class);
                 intent.putExtra(Extras.FLOOR_ID, floors.get(position).floorId);
+                intent.putExtra(Extras.OPENED_AT, SystemClock.elapsedRealtime()); // NFR2 timing
                 startActivity(intent);
             }
         });

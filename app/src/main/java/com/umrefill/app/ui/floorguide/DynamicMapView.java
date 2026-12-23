@@ -12,6 +12,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
@@ -64,6 +65,12 @@ public class DynamicMapView extends AppCompatImageView {
     @Nullable
     private EntryPoint selectedEntry;
     private long highlightedPointId = -1L;
+
+    /** NFR2: Logcat tag for the load timing; filter Logcat by it to collect the 20 runs. */
+    public static final String NFR2_LOG_TAG = "UMRefill-NFR2";
+    /** NFR2: when the floor was tapped (elapsedRealtime), 0 when not timing. */
+    private long loadTimingStartMs = 0L;
+    private boolean floorDataSet = false;
 
     @Nullable
     private OnPointPinClickListener pinClickListener;
@@ -274,8 +281,17 @@ public class DynamicMapView extends AppCompatImageView {
         this.currentPath.clear();
         this.currentPath.addAll(pathNodes);
         this.highlightedPointId = nearestWorkingPointId;
+        this.floorDataSet = true;
         startFlowAnimationIfNeeded();
         invalidate();
+    }
+
+    /**
+     * NFR2: start timing from the moment the floor was tapped. The first frame drawn with the
+     * floor's pins logs "Floor plan with N pins drawn in X ms" under {@link #NFR2_LOG_TAG}.
+     */
+    public void startLoadTiming(long tappedAtElapsedMs) {
+        this.loadTimingStartMs = tappedAtElapsedMs;
     }
 
     private void startFlowAnimationIfNeeded() {
@@ -321,6 +337,12 @@ public class DynamicMapView extends AppCompatImageView {
         drawRefillPins(canvas);
 
         canvas.restore();
+
+        if (loadTimingStartMs > 0L && floorDataSet) {
+            long ms = SystemClock.elapsedRealtime() - loadTimingStartMs;
+            loadTimingStartMs = 0L;
+            Log.i(NFR2_LOG_TAG, "Floor plan with " + points.size() + " pins drawn in " + ms + " ms");
+        }
     }
 
     private void computeBaseImageBounds() {
