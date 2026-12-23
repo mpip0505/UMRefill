@@ -1,5 +1,6 @@
 package com.umrefill.app.ui.admin;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,6 +15,7 @@ import androidx.fragment.app.Fragment;
 
 import com.umrefill.app.R;
 import com.umrefill.app.ai.FaultFlagger;
+import com.umrefill.app.ai.UrgencyModel;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.Faculty;
 import com.umrefill.app.data.entity.Floor;
@@ -30,6 +32,7 @@ import java.util.Set;
 public class AdminFragment extends Fragment {
 
     private TextView txtAdminSummary;
+    private Button btnUrgentReports;
 
     @Nullable
     @Override
@@ -41,12 +44,15 @@ public class AdminFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         txtAdminSummary = view.findViewById(R.id.txtAdminSummary);
+        btnUrgentReports = view.findViewById(R.id.btnUrgentReports);
         Button btnReportQueue = view.findViewById(R.id.btnReportQueue);
         Button btnManagePoints = view.findViewById(R.id.btnManagePoints);
         Button btnExportCsv = view.findViewById(R.id.btnExportCsv);
 
-        btnReportQueue.setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), ReportQueueActivity.class)));
+        View.OnClickListener openQueue = v ->
+                startActivity(new Intent(requireContext(), ReportQueueActivity.class));
+        btnReportQueue.setOnClickListener(openQueue);
+        btnUrgentReports.setOnClickListener(openQueue); // the queue lists urgent reports first
         btnManagePoints.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), ManagePointsActivity.class)));
         btnExportCsv.setOnClickListener(v ->
@@ -60,6 +66,7 @@ public class AdminFragment extends Fragment {
     }
 
     private void refreshSummary() {
+        Context appContext = requireContext().getApplicationContext();
         AppExecutors.io().execute(() -> {
             ReportRepository reportRepo = ServiceLocator.reports();
             RefillPointRepository pointRepo = ServiceLocator.refillPoints();
@@ -68,7 +75,13 @@ public class AdminFragment extends Fragment {
             long now = System.currentTimeMillis();
             Set<Long> checkedPoints = new HashSet<>();
             int likelyFaultyPoints = 0;
+            UrgencyModel urgencyModel = UrgencyModel.get(appContext);
+            int urgentReports = 0;
             for (Report report : openReports) {
+                UrgencyModel.Result urgency = urgencyModel == null ? null : urgencyModel.rate(report.note);
+                if (urgency != null && urgency.level == UrgencyModel.Level.URGENT) {
+                    urgentReports++;
+                }
                 if (checkedPoints.add(report.pointId)
                         && FaultFlagger.isLikelyFaulty(reportRepo.getReportsForPoint(report.pointId), now)) {
                     likelyFaultyPoints++;
@@ -85,6 +98,7 @@ public class AdminFragment extends Fragment {
             int openCount = openReports.size();
             int faultyCount = likelyFaultyPoints;
             int pointCount = totalPoints;
+            int urgentCount = urgentReports;
 
             AppExecutors.main().execute(() -> {
                 if (!isAdded() || txtAdminSummary == null) {
@@ -92,6 +106,8 @@ public class AdminFragment extends Fragment {
                 }
                 txtAdminSummary.setText(getString(R.string.admin_summary_format,
                         openCount, faultyCount, pointCount));
+                btnUrgentReports.setVisibility(urgentCount > 0 ? View.VISIBLE : View.GONE);
+                btnUrgentReports.setText(getString(R.string.admin_urgent_format, urgentCount));
             });
         });
     }

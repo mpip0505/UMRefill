@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.umrefill.app.ai.UrgencyModel;
 import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.PointType;
 import com.umrefill.app.data.entity.RefillPoint;
@@ -34,10 +35,10 @@ public class AdminToolsTest {
         Report rOlderNormal = makeReport(4, 2000L);
 
         List<ReportQueueActivity.QueueItem> items = Arrays.asList(
-                new ReportQueueActivity.QueueItem(rOlderNormal, "Normal Old", "FSKTM", false),
-                new ReportQueueActivity.QueueItem(rOldFlagged, "Flagged Old", "FSKTM", true),
-                new ReportQueueActivity.QueueItem(rNewestNormal, "Normal New", "FSKTM", false),
-                new ReportQueueActivity.QueueItem(rNewFlagged, "Flagged New", "FSKTM", true)
+                new ReportQueueActivity.QueueItem(rOlderNormal, "Normal Old", "FSKTM", false, null),
+                new ReportQueueActivity.QueueItem(rOldFlagged, "Flagged Old", "FSKTM", true, null),
+                new ReportQueueActivity.QueueItem(rNewestNormal, "Normal New", "FSKTM", false, null),
+                new ReportQueueActivity.QueueItem(rNewFlagged, "Flagged New", "FSKTM", true, null)
         );
 
         ReportQueueActivity.sortQueueItems(items);
@@ -46,6 +47,28 @@ public class AdminToolsTest {
         assertEquals(1, items.get(1).report.reportId);
         assertEquals(3, items.get(2).report.reportId);
         assertEquals(4, items.get(3).report.reportId);
+    }
+
+    @Test
+    public void queuePutsUrgentNotesAboveLikelyFaultyAndLowLast() {
+        List<ReportQueueActivity.QueueItem> items = Arrays.asList(
+                rated(1, 9000L, false, UrgencyModel.Level.LOW),
+                rated(2, 8000L, false, null),
+                rated(3, 7000L, false, UrgencyModel.Level.HIGH),
+                rated(4, 6000L, true, UrgencyModel.Level.LOW),
+                rated(5, 1000L, false, UrgencyModel.Level.URGENT));
+
+        ReportQueueActivity.sortQueueItems(items);
+
+        for (int i = 0; i < 5; i++) {
+            assertEquals(5 - i, items.get(i).report.reportId);
+        }
+    }
+
+    private static ReportQueueActivity.QueueItem rated(
+            long id, long createdAt, boolean likelyFaulty, UrgencyModel.Level level) {
+        return new ReportQueueActivity.QueueItem(makeReport(id, createdAt), "Point", "FSKTM", likelyFaulty,
+                level == null ? null : new UrgencyModel.Result(level, 0.9f, Arrays.asList("word")));
     }
 
     @Test

@@ -27,7 +27,6 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.umrefill.app.R;
-import com.umrefill.app.ai.PhotoChecker;
 import com.umrefill.app.ai.ReportClassifier;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.PointStatus;
@@ -71,7 +70,6 @@ public class ReportActivity extends BaseActivity {
     private MaterialButton btnPickGallery;
     private ImageView imgPhotoPreview;
     private MaterialButton btnRemovePhoto;
-    private TextView txtPhotoCheck;
     private MaterialButton btnSubmitReport;
 
     @Nullable
@@ -81,9 +79,6 @@ public class ReportActivity extends BaseActivity {
     private String selectedPhotoPath;
     @Nullable
     private String pendingCameraPhotoPath;
-    /** FR6.1 result for selectedPhotoPath; saved on the report as aiLabel / aiConfidence. */
-    @Nullable
-    private PhotoChecker.Result photoCheck;
 
     private final ActivityResultLauncher<Intent> loginLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -144,7 +139,6 @@ public class ReportActivity extends BaseActivity {
         btnPickGallery = findViewById(R.id.btnPickGallery);
         imgPhotoPreview = findViewById(R.id.imgPhotoPreview);
         btnRemovePhoto = findViewById(R.id.btnRemovePhoto);
-        txtPhotoCheck = findViewById(R.id.txtPhotoCheck);
         btnSubmitReport = findViewById(R.id.btnSubmitReport);
 
         if (savedInstanceState != null) {
@@ -320,52 +314,11 @@ public class ReportActivity extends BaseActivity {
                     imgPhotoPreview.setImageBitmap(preview);
                     imgPhotoPreview.setVisibility(View.VISIBLE);
                     btnRemovePhoto.setVisibility(View.VISIBLE);
-                    showPhotoChecking();
                 } else if (preview == null) {
                     toast(R.string.report_error_photo_save);
                 }
             });
-            if (preview == null) return;
-
-            // FR6.1: label the photo on-device and warn (never block) if it doesn't look right.
-            PhotoChecker.Result result;
-            try {
-                result = new PhotoChecker().check(preview);
-            } catch (Exception e) {
-                result = null;
-            }
-            final PhotoChecker.Result finalResult = result;
-            AppExecutors.main().execute(() -> {
-                if (isFinishing() || isDestroyed()) return;
-                if (!photoPath.equals(selectedPhotoPath)) return; // photo was replaced or removed
-                photoCheck = finalResult;
-                showPhotoCheckResult(finalResult);
-            });
         });
-    }
-
-    private void showPhotoChecking() {
-        photoCheck = null;
-        txtPhotoCheck.setTextColor(ContextCompat.getColor(this, R.color.umr_on_surface));
-        txtPhotoCheck.setText(R.string.report_photo_checking);
-        txtPhotoCheck.setVisibility(View.VISIBLE);
-    }
-
-    private void showPhotoCheckResult(@Nullable PhotoChecker.Result result) {
-        if (result == null) {
-            txtPhotoCheck.setTextColor(ContextCompat.getColor(this, R.color.umr_on_surface));
-            txtPhotoCheck.setText(R.string.report_photo_check_failed);
-        } else if (result.looksLikeFountain) {
-            txtPhotoCheck.setTextColor(ContextCompat.getColor(this, R.color.umr_on_surface));
-            txtPhotoCheck.setText(getString(R.string.report_photo_ok_format,
-                    result.topLabel, Math.round(result.confidence * 100)));
-        } else {
-            String seen = result.topLabel.isEmpty()
-                    ? getString(R.string.report_photo_nothing_detected) : result.topLabel;
-            txtPhotoCheck.setTextColor(ContextCompat.getColor(this, R.color.umr_status_faulty_text));
-            txtPhotoCheck.setText(getString(R.string.report_photo_warning_format, seen));
-        }
-        txtPhotoCheck.setVisibility(View.VISIBLE);
     }
 
     private void clearAttachedPhoto() {
@@ -374,8 +327,6 @@ public class ReportActivity extends BaseActivity {
         imgPhotoPreview.setImageDrawable(null);
         imgPhotoPreview.setVisibility(View.GONE);
         btnRemovePhoto.setVisibility(View.GONE);
-        photoCheck = null;
-        txtPhotoCheck.setVisibility(View.GONE);
     }
 
     private void submitReport() {
@@ -403,10 +354,6 @@ public class ReportActivity extends BaseActivity {
         report.status = chosenStatus;
         report.note = rawNote.isEmpty() ? null : rawNote;
         report.photoPath = selectedPhotoPath;
-        if (selectedPhotoPath != null && photoCheck != null) {
-            report.aiLabel = photoCheck.topLabel.isEmpty() ? null : photoCheck.topLabel;
-            report.aiConfidence = photoCheck.confidence;
-        }
         report.createdAt = now;
         report.resolved = false;
 

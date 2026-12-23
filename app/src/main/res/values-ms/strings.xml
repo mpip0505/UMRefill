@@ -110,6 +110,13 @@
     <string name="btn_export_csv">Eksport CSV</string>
     <string name="report_queue_empty">Tiada laporan terbuka buat masa ini.</string>
     <string name="badge_likely_faulty">Berkemungkinan rosak</string>
+    <string name="urgency_urgent">✦ ‼ Segera</string>
+    <string name="urgency_high">✦ ▲ Tinggi</string>
+    <string name="urgency_medium">✦ ● Sederhana</string>
+    <string name="urgency_low">✦ ▽ Rendah</string>
+    <string name="urgency_reason_format">Penilaian AI daripada catatan: %1$s (%2$d%%)</string>
+    <string name="urgency_reason_unsure_format">AI tidak pasti, sila baca catatan: %1$s (%2$d%%)</string>
+    <string name="admin_urgent_format">✦ ‼ Laporan segera: %1$d. Ketik untuk semak.</string>
     <string name="btn_mark_fixed">Tanda dibaiki</string>
     <string name="btn_out_of_service">Tidak beroperasi</string>
     <string name="msg_marked_fixed">Ditanda sebagai tersedia</string>
@@ -215,12 +222,5 @@
     <string name="error_reset_wrong_answer">Jawapan tidak sepadan. Baki cubaan: %1$d</string>
     <string name="error_reset_locked">Terlalu banyak jawapan salah. Kembali dan cuba lagi kemudian.</string>
     <string name="reset_success">Kata laluan ditukar. Log masuk dengan kata laluan baharu anda.</string>
-
-    <!-- Module 6: Photo check, FR6.1 (Afif) -->
-    <string name="report_photo_checking">Menyemak foto…</string>
-    <string name="report_photo_ok_format">Semakan foto: kelihatan seperti stesen air (%1$s, %2$d%%)</string>
-    <string name="report_photo_warning_format">Foto ini tidak kelihatan seperti dispenser air atau paip (dikesan: %1$s). Anda masih boleh menghantarnya.</string>
-    <string name="report_photo_nothing_detected">tiada yang dikenali</string>
-    <string name="report_photo_check_failed">Foto ini tidak dapat disemak. Anda masih boleh menghantarnya.</string>
 
 </resources>

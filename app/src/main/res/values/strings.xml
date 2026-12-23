@@ -114,6 +114,13 @@
     <string name="btn_export_csv">Export CSV</string>
     <string name="report_queue_empty">No open reports right now.</string>
     <string name="badge_likely_faulty">Likely faulty</string>
+    <string name="urgency_urgent">✦ ‼ Urgent</string>
+    <string name="urgency_high">✦ ▲ High</string>
+    <string name="urgency_medium">✦ ● Medium</string>
+    <string name="urgency_low">✦ ▽ Low</string>
+    <string name="urgency_reason_format">AI rating from the note: %1$s (%2$d%%)</string>
+    <string name="urgency_reason_unsure_format">AI is not sure, please read the note: %1$s (%2$d%%)</string>
+    <string name="admin_urgent_format">✦ ‼ Urgent reports: %1$d. Tap to review.</string>
     <string name="btn_mark_fixed">Mark fixed</string>
     <string name="btn_out_of_service">Out of service</string>
     <string name="msg_marked_fixed">Marked as working</string>
@@ -219,12 +226,5 @@
     <string name="error_reset_wrong_answer">That answer doesn\'t match. Tries left: %1$d</string>
     <string name="error_reset_locked">Too many wrong answers. Go back and try again later.</string>
     <string name="reset_success">Password changed. Log in with your new password.</string>
-
-    <!-- Module 6: Photo check, FR6.1 (Afif) -->
-    <string name="report_photo_checking">Checking photo…</string>
-    <string name="report_photo_ok_format">Photo check: looks like a water point (%1$s, %2$d%%)</string>
-    <string name="report_photo_warning_format">This photo doesn\'t look like a water dispenser or tap (saw: %1$s). You can still submit it.</string>
-    <string name="report_photo_nothing_detected">nothing recognisable</string>
-    <string name="report_photo_check_failed">Couldn\'t check this photo. You can still submit it.</string>
 
 </resources>

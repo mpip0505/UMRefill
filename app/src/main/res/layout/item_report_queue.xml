@@ -13,6 +13,20 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
+        <!-- FR6.4: urgency of the note, set in AdminUiHelper.bindUrgency -->
+        <TextView
+            android:id="@+id/txtUrgencyBadge"
+            style="@style/TextAppearance.Material3.LabelLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <TextView
             android:id="@+id/txtPointName"
             style="@style/TextAppearance.Material3.TitleMedium"
@@ -21,7 +35,9 @@
             android:layout_marginEnd="8dp"
             app:layout_constraintEnd_toStartOf="@id/txtLikelyFaultyBadge"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_marginTop="8dp"
+            app:layout_goneMarginTop="0dp"
+            app:layout_constraintTop_toBottomOf="@id/txtUrgencyBadge" />
 
         <TextView
             android:id="@+id/txtLikelyFaultyBadge"
@@ -37,7 +53,9 @@
             android:textColor="@color/umr_surface_white"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_marginTop="8dp"
+            app:layout_goneMarginTop="0dp"
+            app:layout_constraintTop_toBottomOf="@id/txtUrgencyBadge" />
 
         <TextView
             android:id="@+id/txtLocation"
@@ -82,6 +100,17 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtStatusBadge" />
 
+        <TextView
+            android:id="@+id/txtUrgencyReason"
+            style="@style/UMR.Hint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtNote" />
+
         <Button
             android:id="@+id/btnMarkFixed"
             android:layout_width="0dp"
@@ -92,7 +121,7 @@
             android:text="@string/btn_mark_fixed"
             app:layout_constraintEnd_toStartOf="@id/btnOutOfService"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtNote" />
+            app:layout_constraintTop_toBottomOf="@id/txtUrgencyReason" />
 
         <Button
             android:id="@+id/btnOutOfService"
@@ -105,7 +134,7 @@
             android:text="@string/btn_out_of_service"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/btnMarkFixed"
-            app:layout_constraintTop_toBottomOf="@id/txtNote" />
+            app:layout_constraintTop_toBottomOf="@id/txtUrgencyReason" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

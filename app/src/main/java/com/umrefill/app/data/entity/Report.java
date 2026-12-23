@@ -33,11 +33,6 @@ public class Report {
     @Nullable
     public String photoPath;
 
-    /** Top label from the photo check (FR6.1), null if not checked. */
-    @Nullable
-    public String aiLabel;
-    public float aiConfidence;
-
     public long createdAt;
 
     /** True once an admin has reviewed it (FR4.3). */

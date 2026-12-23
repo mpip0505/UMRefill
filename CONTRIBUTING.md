@@ -22,7 +22,7 @@ Each developer owns **separate files**, so nobody edits the same screen. Every s
 | **Dev B: floor guide and QR** | FR3.1, FR3.2, FR3.3, FR3.4, NFR2 | `ui/floorguide/FloorPlanFragment`, `PointDetailActivity`, `ui/scan/ScanFragment`, layouts `fragment_floor_plan`, `activity_point_detail`, `fragment_scan`, floor-plan images in `res/drawable` |
 | **Dev C: reporting and admin** | FR4.1, FR4.2, FR4.3, FR5.3 | `ui/report/ReportActivity`, `ui/admin/*`, layouts `activity_report`, `fragment_admin`, `activity_report_queue`, `activity_manage_points` |
 | **Dev D: accounts and impact** | FR1.1, FR1.2, FR1.3, FR5.1, FR5.2 | `ui/account/*`, `ui/impact/ImpactFragment`, layouts `fragment_account`, `activity_login`, `activity_reset_password`, `fragment_impact` |
-| **Data and AI lead** | Room, FR6.1, FR6.2, FR6.3 | `data/**` (entities, Room DAOs and database, `ServiceLocator`), `ai/*`, code review and merging |
+| **Data and AI lead** | Room, FR6.2, FR6.3, FR6.4 | `data/**` (entities, Room DAOs and database, `ServiceLocator`), `ai/*`, code review and merging |
 
 Non-developers on the team own the survey, test matrix, seed data, `strings.xml` translations (`values-ms`), colours, wireframes and floor-plan tracing. These need commits too, so they show in the Git log.
 
