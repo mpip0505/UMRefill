@@ -3,6 +3,7 @@ Trains the report-urgency model used by the app (FR6.4) and writes it to
 app/src/main/assets/urgency_model.json. Plain Python 3, no packages to install.
 
     python3 ml/urgency/train_urgency_model.py
+    python3 ml/urgency/train_urgency_model.py --check notes.csv   (only measure, on your own notes)
 
 Method: softmax (multinomial logistic) regression on the words of a note.
 Each word gets one learned weight per urgency level. A note's score for a level is the sum of
@@ -18,6 +19,7 @@ import json
 import math
 import random
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -94,7 +96,7 @@ def report(title, confusion):
     print("true \\ predicted".ljust(18) + "".join(l.rjust(8) for l in LEVELS) + "  recall")
     for a in n:
         row = [confusion[a, b] for b in n]
-        print(LEVELS[a].ljust(18) + "".join(str(c).rjust(8) for c in row) + f"{row[a] / sum(row):8.0%}")
+        print(LEVELS[a].ljust(18) + "".join(str(c).rjust(8) for c in row) + f"{row[a] / max(1, sum(row)):8.0%}")
 
 
 def cross_validate(rows, folds=5):
@@ -107,7 +109,18 @@ def cross_validate(rows, folds=5):
     return total
 
 
+def check(path):
+    """Measures the model on another urgency,note file. Changes nothing."""
+    confusion, wrong = evaluate(train(load("train.csv")), load(path))
+    report(str(path), confusion)
+    for w in wrong:
+        print("  wrong: true %s, predicted %s (%.2f): %s" % w)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--check"]:
+        check(Path(sys.argv[2]).resolve())
+        sys.exit()
     training = load("train.csv")
     report("5-fold cross-validation on train.csv", cross_validate(training))
     model = train(training)

@@ -33,7 +33,7 @@ Issues are labelled `phase 1` or `phase 2`. Phase 2 ended 2026-12-11; phase 3 (r
 
 Open PR: #19 FSKTM pathfinding (`Tianjun06`), changes requested 2026-12-11: fix `FakeImpactRepositoryTest` point IDs (1/3 → 101/103) after merging `main`, convert FSKTM maps to WebP ≤1080 px.
 
-Still unassigned (phase 3): FR1.2 reset password + `SessionManager` persistence, FR6.1 photo check (ML Kit), Room storage, QR testing with printed codes on a real phone (FR3.4), test matrix and NFR1/NFR2 measurements.
+Still unassigned (phase 3): FR1.2 reset password + `SessionManager` persistence, Room storage, QR testing with printed codes on a real phone (FR3.4), test matrix and NFR1/NFR2 measurements.
 
 When starting work on an issue, check its body (`gh issue view <n>`) for files, branch name and "Done when".
 
