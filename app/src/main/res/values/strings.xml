@@ -2,18 +2,27 @@
     <string name="app_name" translatable="false">UMRefill</string>
 
     <!-- Bottom navigation -->
-    <string name="tab_browse">Browse</string>
+    <string name="tab_home">Home</string>
     <string name="tab_impact">Impact</string>
     <string name="tab_scan">Scan QR</string>
     <string name="tab_account">Account</string>
     <string name="tab_admin">Admin</string>
 
     <!-- Shell screens -->
-    <string name="choose_faculty">Choose a faculty</string>
+    <string name="welcome_tagline">Find water refill points on campus</string>
+    <string name="welcome_guest">Continue as guest</string>
+    <string name="welcome_guest_hint">Guests can find water. Log in to report a problem or log a refill.</string>
+    <string name="home_heading">What would you like to do?</string>
+    <string name="home_scan_title">Scan QR to report</string>
+    <string name="home_scan_body">Scan the sticker on a water station, then tap Report status.</string>
+    <string name="home_faculties_title">Faculties</string>
+    <string name="home_faculties_body">Choose a faculty and floor to find water near you.</string>
+    <string name="browse_subheading">Choose a faculty to see its floor plans.</string>
     <string name="view_plan">Plan</string>
     <string name="view_list">List</string>
 
     <!-- Screen titles -->
+    <string name="title_faculties">Faculties</string>
     <string name="title_floors">Floors</string>
     <string name="faculty_floors_title_format">%1$s - %2$s</string>
     <string name="title_point">Refill point</string>
@@ -50,7 +59,9 @@
     <string name="filter_type_normal">Normal</string>
     <string name="empty_points_filtered">No refill points match the selected filters.</string>
     <string name="no_floors_found">No floors found for this faculty.</string>
-    <string name="points_count_format">%1$d water points</string>
+    <string name="points_working_format">%1$d of %2$d working</string>
+    <string name="points_none">No water points</string>
+    <string name="floor_ground_short">G</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding -->
     <string name="floor_guide_notice">ⓘ Pinch or double-tap to zoom. Pick an entrance or tap any corridor to route.</string>

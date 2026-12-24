@@ -13,26 +13,30 @@ import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.Faculty;
 import com.umrefill.app.data.entity.Floor;
-import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.ui.common.BaseActivity;
-import com.umrefill.app.ui.common.TwoLineAdapter;
+import com.umrefill.app.ui.common.PlaceAdapter;
 import com.umrefill.app.ui.floorguide.FloorActivity;
 import com.umrefill.app.util.Extras;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
-/** OWNER: Dev A (browse and list). Displays floors for a chosen faculty (FR2.1). */
+/** OWNER: Dev A (browse and list). Floors of a chosen faculty, grouped by building (FR2.1). */
 public class FloorListActivity extends BaseActivity {
 
-    private final List<Floor> floors = new ArrayList<>();
+    private long facultyId;
+    private PlaceAdapter adapter;
+    private TextView txtEmpty;
+    private RecyclerView recycler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_floor_list);
+        setContentView(R.layout.activity_place_list);
 
-        long facultyId = getIntent().getLongExtra(Extras.FACULTY_ID, -1);
+        facultyId = getIntent().getLongExtra(Extras.FACULTY_ID, -1);
         Faculty faculty = findFaculty(facultyId);
 
         if (faculty != null) {
@@ -42,8 +46,8 @@ public class FloorListActivity extends BaseActivity {
         }
 
         TextView txtHeader = findViewById(R.id.txtHeader);
-        TextView txtEmpty = findViewById(R.id.txtEmpty);
-        RecyclerView recycler = findViewById(R.id.recycler);
+        txtEmpty = findViewById(R.id.txtEmpty);
+        recycler = findViewById(R.id.recycler);
 
         if (faculty != null) {
             txtHeader.setText(faculty.name);
@@ -51,19 +55,22 @@ public class FloorListActivity extends BaseActivity {
             txtHeader.setVisibility(View.GONE);
         }
 
-        TwoLineAdapter adapter = new TwoLineAdapter(position -> {
-            if (position >= 0 && position < floors.size()) {
-                Intent intent = new Intent(this, FloorActivity.class);
-                intent.putExtra(Extras.FLOOR_ID, floors.get(position).floorId);
-                intent.putExtra(Extras.OPENED_AT, SystemClock.elapsedRealtime()); // NFR2 timing
-                startActivity(intent);
-            }
+        adapter = new PlaceAdapter(floorId -> {
+            Intent intent = new Intent(this, FloorActivity.class);
+            intent.putExtra(Extras.FLOOR_ID, floorId);
+            intent.putExtra(Extras.OPENED_AT, SystemClock.elapsedRealtime()); // NFR2 timing
+            startActivity(intent);
         });
 
         recycler.setLayoutManager(new LinearLayoutManager(this));
         recycler.setAdapter(adapter);
+    }
 
-        loadFloors(facultyId, adapter, txtEmpty, recycler);
+    /** Reloads on every return, because a report may have changed a status. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadFloors();
     }
 
     private Faculty findFaculty(long facultyId) {
@@ -74,30 +81,31 @@ public class FloorListActivity extends BaseActivity {
         return null;
     }
 
-    private void loadFloors(long facultyId, TwoLineAdapter adapter, TextView txtEmpty, RecyclerView recycler) {
-        floors.clear();
-        floors.addAll(ServiceLocator.refillPoints().getFloors(facultyId));
+    private void loadFloors() {
+        List<Floor> floors = ServiceLocator.refillPoints().getFloors(facultyId);
 
-        if (floors.isEmpty()) {
-            recycler.setVisibility(View.GONE);
-            txtEmpty.setVisibility(View.VISIBLE);
-            txtEmpty.setText(R.string.no_floors_found);
-            return;
-        }
+        boolean empty = floors.isEmpty();
+        recycler.setVisibility(empty ? View.GONE : View.VISIBLE);
+        txtEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
+        txtEmpty.setText(R.string.no_floors_found);
 
-        recycler.setVisibility(View.VISIBLE);
-        txtEmpty.setVisibility(View.GONE);
-
-        List<String> titles = new ArrayList<>();
-        List<String> subtitles = new ArrayList<>();
-
+        // Floors come sorted by level; keep that order inside each building.
+        Map<String, List<Floor>> byBuilding = new LinkedHashMap<>();
         for (Floor f : floors) {
-            titles.add(f.fullLabel());
-            List<RefillPoint> points = ServiceLocator.refillPoints().getPoints(f.floorId);
-            String sub = getString(R.string.points_count_format, points.size());
-            subtitles.add(sub);
+            String building = f.building == null ? "" : f.building;
+            byBuilding.computeIfAbsent(building, k -> new ArrayList<>()).add(f);
         }
 
-        adapter.submit(titles, subtitles);
+        List<PlaceAdapter.Row> rows = new ArrayList<>();
+        for (Map.Entry<String, List<Floor>> group : byBuilding.entrySet()) {
+            if (!group.getKey().isEmpty()) rows.add(PlaceAdapter.Row.header(group.getKey()));
+            for (Floor f : group.getValue()) {
+                String level = f.level == 0
+                        ? getString(R.string.floor_ground_short) : String.valueOf(f.level);
+                rows.add(PlaceAdapter.Row.place(f.floorId, level, f.labelInBuilding(), null,
+                        f.fullLabel(), ServiceLocator.refillPoints().getPoints(f.floorId)));
+            }
+        }
+        adapter.submit(rows);
     }
 }

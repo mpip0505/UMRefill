@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fully rounded background; set the colour with backgroundTint. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/umr_primary_container" />
+    <corners android:radius="100dp" />
+</shape>
