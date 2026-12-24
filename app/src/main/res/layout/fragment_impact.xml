@@ -11,12 +11,27 @@
         android:orientation="vertical"
         android:padding="@dimen/screen_margin">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/gap"
-            android:text="@string/tab_impact"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+            android:layout_marginBottom="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:contentDescription="@null"
+                android:src="@drawable/logo_umrefill" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:text="@string/tab_impact"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txtImpactLoading"
@@ -61,7 +76,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                    android:textColor="@color/umr_primary" />
+                    android:textColor="@color/umr_navy" />
 
                 <TextView
                     android:layout_width="match_parent"

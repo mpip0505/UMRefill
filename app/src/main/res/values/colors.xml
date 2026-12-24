@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Placeholder palette. The UI owner replaces this with the agreed colour scheme. -->
-    <color name="umr_primary">#0B6E99</color>
-    <color name="umr_on_primary">#FFFFFF</color>
+    <!-- Logo background (app icon only: too light for text) -->
+    <color name="umr_logo_blue">#57C1FF</color>
+
+    <!-- Large "bottles avoided" number on the Impact tab -->
     <color name="umr_secondary">#2E9E6A</color>
-    <color name="umr_background">#F7FAFC</color>
 
     <!-- Module 3: Floor Guide & Design Brief Starter Tokens -->
     <color name="umr_navy">#0B3B66</color>
@@ -17,6 +17,8 @@
     <color name="umr_on_surface">#1A1F26</color>
     <color name="umr_on_surface_variant">#4A5361</color>
     <color name="umr_outline">#C4CBD4</color>
+    <!-- Edges of text fields, outlined buttons and switches: 3:1 contrast on white -->
+    <color name="umr_outline_strong">#7A8494</color>
     <color name="umr_outline_variant">#DDE2E8</color>
 
     <!-- Okabe-Ito Status Tokens (DESIGN_BRIEF.md Section 5) -->

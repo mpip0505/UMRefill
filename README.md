@@ -84,7 +84,7 @@ The app reads and writes data only through repository interfaces, for example `R
 2. **Let Gradle sync finish.** The first sync downloads Gradle, JDK 25 and the dependencies, so it can take 5 to 10 minutes. Wait for the progress bar at the bottom of the window to finish.
 3. **Install missing SDK parts** if Android Studio asks (for example "Install missing SDK platform 37"). Click the link in the sync error.
 4. **Create an emulator** if you don't have one: **Tools → Device Manager → + → Create Virtual Device**, pick a Pixel phone and a recent system image.
-5. **Run it.** Select the `app` run configuration and your device in the toolbar, then press **Run ▶** (`Shift+F10` on Windows, `Ctrl+R` on macOS). You should see 5 bottom tabs and the faculty list.
+5. **Run it.** Select the `app` run configuration and your device in the toolbar, then press **Run ▶** (`Shift+F10` on Windows, `Ctrl+R` on macOS). You should see the welcome screen. Tap **Continue as guest** to reach the Home tab with two buttons, **Scan QR to report** and **Faculties**, and 4 bottom tabs (5 when logged in as admin).
 
 Android Studio creates `local.properties` with your SDK path. It's machine-specific and git-ignored, so never commit it.
 
@@ -129,7 +129,9 @@ app/src/main/java/com/umrefill/app/
     ServiceLocator.java   picks which repository implementation the app uses
   ai/             ReportClassifier, FaultFlagger, UrgencyModel (Module 6)
   ui/
+    welcome/      first screen: log in or continue as guest
     main/         MainActivity: bottom navigation shell
+    home/         home tab: scan to report, faculty list
     browse/       faculty list (worked example) and floor list
     floorguide/   floor screen shell, plan view, list view, point detail
     report/       report a point
@@ -137,7 +139,7 @@ app/src/main/java/com/umrefill/app/
     account/      account tab, login, reset password
     impact/       impact tab
     admin/        admin tab, report queue, manage points
-    common/       BaseActivity, TwoLineAdapter, StatusStyle, ActionBarInsets
+    common/       BaseActivity, PlaceAdapter, StatusStyle, ActionBarInsets
   util/           Extras (intent keys), SessionManager, PasswordUtils, AppExecutors
 app/src/test/     local unit tests (example: FakeRefillPointRepositoryTest)
 docs/             PRD, AI usage log, evidence (survey, interviews, test results)

@@ -59,4 +59,11 @@ public class Floor {
         if (building == null || building.isEmpty() || label.contains(building)) return label;
         return label.isEmpty() ? building : building + " · " + label;
     }
+
+    /** Label without the building, e.g. "Floor 1", for lists already grouped by building. */
+    @NonNull
+    public String labelInBuilding() {
+        String prefix = building + " · ";
+        return building != null && label.startsWith(prefix) ? label.substring(prefix.length()) : label;
+    }
 }

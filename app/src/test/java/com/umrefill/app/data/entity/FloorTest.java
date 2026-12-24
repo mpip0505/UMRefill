@@ -38,4 +38,12 @@ public class FloorTest {
             }
         }
     }
+
+    @Test
+    public void labelInBuilding_dropsOnlyTheBuilding() {
+        assertEquals("Floor 1",
+                new Floor(1, 3, "Anggerik", 1, "Anggerik · Floor 1", null).labelInBuilding());
+        assertEquals("Floor 1", new Floor(1, 1, "Block A", 1, "Floor 1", null).labelInBuilding());
+        assertEquals("Level 1", new Floor(1, 2, null, 1, "Level 1", null).labelInBuilding());
+    }
 }

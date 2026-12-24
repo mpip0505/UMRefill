@@ -1,10 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Colour roles from docs/design/DESIGN_BRIEF.md section 5. Every Material role the app
+         shows is set here: any role left out falls back to Material's default purple. -->
     <style name="Theme.UMRefill" parent="Theme.Material3.Light">
-        <item name="colorPrimary">@color/umr_primary</item>
-        <item name="colorOnPrimary">@color/umr_on_primary</item>
-        <item name="colorSecondary">@color/umr_secondary</item>
-        <item name="android:windowBackground">@color/umr_background</item>
+        <item name="colorPrimary">@color/umr_navy</item>
+        <item name="colorOnPrimary">@color/umr_surface_white</item>
+        <item name="colorPrimaryContainer">@color/umr_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/umr_on_primary_container</item>
+        <item name="colorSecondary">@color/umr_navy</item>
+        <item name="colorOnSecondary">@color/umr_surface_white</item>
+        <!-- Selected tab, chips, Plan/List switch and tonal buttons -->
+        <item name="colorSecondaryContainer">@color/umr_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/umr_on_primary_container</item>
+        <item name="colorTertiary">@color/umr_gold</item>
+        <item name="colorOnTertiary">@color/umr_on_surface</item>
+
+        <item name="android:windowBackground">@color/umr_surface</item>
+        <item name="android:colorBackground">@color/umr_surface</item>
+        <item name="colorOnBackground">@color/umr_on_surface</item>
+        <!-- Cards, bottom bar and dialogs are white on the pale screen background -->
+        <item name="colorSurface">@color/umr_surface_white</item>
+        <item name="colorOnSurface">@color/umr_on_surface</item>
+        <item name="colorSurfaceVariant">@color/umr_surface_grid</item>
+        <item name="colorOnSurfaceVariant">@color/umr_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/umr_surface_white</item>
+        <item name="colorSurfaceContainerLow">@color/umr_surface_white</item>
+        <item name="colorSurfaceContainer">@color/umr_surface_white</item>
+        <item name="colorSurfaceContainerHigh">@color/umr_surface_white</item>
+        <item name="colorSurfaceContainerHighest">@color/umr_surface_grid</item>
+        <item name="colorOutline">@color/umr_outline_strong</item>
+        <item name="colorOutlineVariant">@color/umr_outline_variant</item>
+
+        <!-- Raised cards and the bottom bar stay white instead of being tinted grey -->
+        <item name="elevationOverlayEnabled">false</item>
+
+        <item name="actionBarStyle">@style/UMR.ActionBar</item>
+        <!-- Dark clock and battery icons on the pale background -->
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="UMR.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">@color/umr_surface</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style name="UMR.Title" parent="TextAppearance.Material3.TitleLarge" />

@@ -1,15 +1,24 @@
 <resources>
     <!-- Bahasa Melayu. Any string missing here falls back to English (values/strings.xml). -->
-    <string name="tab_browse">Cari</string>
+    <string name="tab_home">Utama</string>
     <string name="tab_impact">Impak</string>
     <string name="tab_scan">Imbas QR</string>
     <string name="tab_account">Akaun</string>
     <string name="tab_admin">Admin</string>
-    <string name="choose_faculty">Pilih fakulti</string>
+    <string name="welcome_tagline">Cari stesen air di kampus</string>
+    <string name="welcome_guest">Teruskan sebagai tetamu</string>
+    <string name="welcome_guest_hint">Tetamu boleh mencari air. Log masuk untuk melaporkan masalah atau merekod pengisian semula.</string>
+    <string name="home_heading">Apa yang anda mahu lakukan?</string>
+    <string name="home_scan_title">Imbas QR untuk lapor</string>
+    <string name="home_scan_body">Imbas pelekat pada stesen air, kemudian ketik Lapor status.</string>
+    <string name="home_faculties_title">Fakulti</string>
+    <string name="home_faculties_body">Pilih fakulti dan aras untuk mencari air berdekatan anda.</string>
+    <string name="browse_subheading">Pilih fakulti untuk melihat pelan arasnya.</string>
     <string name="view_plan">Pelan</string>
     <string name="view_list">Senarai</string>
 
     <!-- Screen titles -->
+    <string name="title_faculties">Fakulti</string>
     <string name="title_floors">Aras</string>
     <string name="faculty_floors_title_format">%1$s - %2$s</string>
     <string name="title_point">Stesen air</string>
@@ -46,7 +55,9 @@
     <string name="filter_type_normal">Biasa</string>
     <string name="empty_points_filtered">Tiada stesen air sepadan dengan tapisan.</string>
     <string name="no_floors_found">Tiada aras ditemui untuk fakulti ini.</string>
-    <string name="points_count_format">%1$d stesen air</string>
+    <string name="points_working_format">%1$d daripada %2$d berfungsi</string>
+    <string name="points_none">Tiada stesen air</string>
+    <string name="floor_ground_short">G</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding (BM) -->
     <string name="floor_guide_notice">ⓘ Cubit atau dwi-ketik untuk zum. Pilih pintu masuk atau ketik koridor untuk laluan.</string>

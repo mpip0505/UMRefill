@@ -9,8 +9,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.umrefill.app.R;
 import com.umrefill.app.ui.account.AccountFragment;
 import com.umrefill.app.ui.admin.AdminFragment;
-import com.umrefill.app.ui.browse.BrowseFragment;
 import com.umrefill.app.ui.common.ActionBarInsets;
+import com.umrefill.app.ui.home.HomeFragment;
 import com.umrefill.app.ui.impact.ImpactFragment;
 import com.umrefill.app.ui.scan.ScanFragment;
 import com.umrefill.app.util.SessionManager;
@@ -31,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
         if (savedInstanceState == null) {
-            showTab(R.id.nav_browse);
+            showTab(R.id.nav_home);
         }
     }
 
@@ -42,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
         boolean admin = SessionManager.isAdmin();
         bottomNav.getMenu().findItem(R.id.nav_admin).setVisible(admin);
         if (!admin && bottomNav.getSelectedItemId() == R.id.nav_admin) {
-            bottomNav.setSelectedItemId(R.id.nav_browse);
+            bottomNav.setSelectedItemId(R.id.nav_home);
         }
     }
 
@@ -57,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
         } else if (itemId == R.id.nav_admin) {
             fragment = new AdminFragment();
         } else {
-            fragment = new BrowseFragment();
+            fragment = new HomeFragment();
         }
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.tabContainer, fragment)

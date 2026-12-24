@@ -119,4 +119,20 @@ public class LoginActivityTest {
         assertFalse(SessionManager.isAdmin());
         assertNull(SessionManager.currentUser());
     }
+
+    @Test
+    public void welcomeIsShownUntilGuestOrLoginAndAgainAfterLogout() {
+        assertTrue(SessionManager.needsWelcome());
+        SessionManager.continueAsGuest();
+        assertFalse(SessionManager.needsWelcome());
+        assertFalse(SessionManager.isLoggedIn());
+
+        SessionManager.logout();
+        assertTrue(SessionManager.needsWelcome());
+
+        User student = new User();
+        student.email = "student@siswa.um.edu.my";
+        SessionManager.login(student);
+        assertFalse(SessionManager.needsWelcome());
+    }
 }

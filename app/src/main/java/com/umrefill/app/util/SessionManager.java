@@ -20,12 +20,15 @@ import com.umrefill.app.data.entity.UserRole;
 public final class SessionManager {
     private static final String PREFS = "umrefill_session";
     private static final String KEY_EMAIL = "email";
+    private static final String KEY_GUEST = "guest";
 
     @Nullable
     private static User currentUser;
     @Nullable
     private static SharedPreferences prefs;
     private static boolean restored = false;
+    /** True once the user picked "Continue as guest"; cleared by logging out. */
+    private static boolean guest = false;
 
     private SessionManager() {}
 
@@ -33,6 +36,7 @@ public final class SessionManager {
     public static synchronized void init(@NonNull Context context) {
         prefs = context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         restored = false;
+        guest = prefs.getBoolean(KEY_GUEST, false);
     }
 
     public static synchronized void login(@NonNull User user) {
@@ -44,7 +48,19 @@ public final class SessionManager {
     public static synchronized void logout() {
         currentUser = null;
         restored = true;
-        if (prefs != null) prefs.edit().remove(KEY_EMAIL).apply();
+        guest = false;
+        if (prefs != null) prefs.edit().remove(KEY_EMAIL).remove(KEY_GUEST).apply();
+    }
+
+    /** Remembers the guest choice, so the welcome screen isn't shown on every start. */
+    public static synchronized void continueAsGuest() {
+        guest = true;
+        if (prefs != null) prefs.edit().putBoolean(KEY_GUEST, true).apply();
+    }
+
+    /** True until the user logs in or continues as a guest. */
+    public static synchronized boolean needsWelcome() {
+        return !guest && currentUser() == null;
     }
 
     @Nullable
