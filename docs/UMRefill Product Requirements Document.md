@@ -13,7 +13,7 @@ UMRefill is an Android app that shows students where the nearest working water r
 | Primary target | **6.b**: community participation in water management (on the brief's allowed list) |
 | Secondary | 6.1 (pending lecturer confirmation), SDG 12 (less plastic), SDG 13 (lower emissions) |
 | Platform | Native Android, Android Studio, **Java + XML layouts** |
-| Storage | Room (SQLite) on the device; a Supabase backend is future work |
+| Storage | Firebase (Authentication, Firestore) for accounts, refill points and reports; refill counters on the device |
 | Signature feature | 2D floor guide: faculty → floor → plan with pinned refill points |
 | Team | 6 members, about 20 hours each (120 hours total) |
 | Video due | 12 pm, Sunday 3 January 2027 (10%) |
@@ -83,7 +83,7 @@ Version 1 covers 2–3 faculty buildings, a few floors each, with six modules. A
 **Out of scope (named as future work in the report)**
 
 - Live indoor positioning or turn-by-turn routes: no GPS indoors, and beacons cost money
-- A shared backend, so reports stay on one phone for now (Supabase later)
+- Sharing report photos and refill counters between phones (photo storage needs a paid Firebase plan)
 - Mapping every UM faculty
 - iOS
 
@@ -96,7 +96,7 @@ There are six modules with 19 FRs. The brief's minimum is five modules with thre
 | ID | Requirement | Acceptance criteria | Priority |
 | --- | --- | --- | --- |
 | FR1.1 | Users browse refill points without logging in; reporting, logging refills and favourites need a UM email login | A guest reaches a floor plan with no login prompt; tapping Report as a guest opens Login; only @um.edu.my / @siswa.um.edu.my emails are accepted | Must |
-| FR1.2 | Users reset a forgotten password | The reset flow sets a new password and the old one stops working (local demo: verify by security question or reset code) | Must |
+| FR1.2 | Users reset a forgotten password | The reset flow sets a new password and the old one stops working (emailed reset link through Firebase; the local version without Firebase uses a security question) | Must |
 | FR1.3 | The system assigns a user or admin role | An admin account sees the Admin tab; a normal user never does | Must |
 
 **Module 2: Faculty and floor browser** (owner: #4)
@@ -163,13 +163,13 @@ The Floor plan and Point list are two views of the same floor, toggled with tabs
 
 ## Data model and architecture
 
-Screens never touch Room directly. They call repository interfaces, so a Supabase version can be added later without changing any screen. Schema changes go through #2 only.
+Screens never touch Firebase directly. They call repository interfaces, and `ServiceLocator` picks the Firebase or the local version. Schema changes go through #2 only.
 
 **Layers**
 
 1. **UI**: Activities and XML layouts (ConstraintLayout at the root, RecyclerView for lists)
 2. **Repository interfaces**: `RefillPointRepository`, `ReportRepository`, `UserRepository`, `ImpactRepository`
-3. **Room implementation**: DAOs and entities; queries run on an `ExecutorService`, never on the main thread
+3. **Firebase implementation** (`data.firebase`): Firestore keeps an offline copy; saves and logins run on an `ExecutorService`, never on the main thread. Access rules are in `firebase/firestore.rules`
 4. **AI helpers**: `ReportClassifier`, `FaultFlagger`, `UrgencyModel` (text model trained in `ml/urgency/`), all in the `ai` package
 
 **Package layout:** `my.edu.um.umrefill` → `ui.*` (one sub-package per module), `data.entity`, `data.dao`, `data.repo`, `ai`, `util`
@@ -236,7 +236,7 @@ Keep the raw survey export, interview notes and test sheets in `docs/evidence/` 
 | Mapping buildings by hand is slow | Thin coverage | Only 2–3 buildings for the demo; full coverage is future work |
 | No official floor plans | No base image | Trace a simple plan from the walk-through; a rough sketch is enough for pins |
 | Reports never reach maintenance | Fountains stay broken | Interview JPPHB early; at minimum an admin fault list plus CSV export |
-| Local storage only | Reports not shared between phones | Seeded demo data; Supabase as future work |
+| No internet on campus | Reports can't reach other phones | Firestore keeps points readable offline and sends reports when the phone reconnects |
 | AI rates an urgent note too low | Admin sees it late | Advice only; the note is always shown, and unsure ratings say so; report the measured accuracy honestly |
 | Uneven contributions | Low peer-evaluation scores | Every member owns code from week 1; Trello and commits as evidence |
 | Privacy | Ethics issue | No login to browse; store only UM email and reports; hash passwords |

@@ -47,9 +47,6 @@
     <string name="role_admin">Admin</string>
     <string name="role_user">User</string>
     <string name="account_role_format">Role: %1$s</string>
-    <string name="temp_demo_heading">Demo shortcuts (temp)</string>
-    <string name="temp_login_student">Log in as demo student (temp)</string>
-    <string name="temp_login_admin">Log in as demo admin (temp)</string>
 
     <!-- Module 2: Browse & Filters (Shared with Dev A) -->
     <string name="filter_working_only">Working only</string>
@@ -237,5 +234,13 @@
     <string name="error_reset_wrong_answer">That answer doesn\'t match. Tries left: %1$d</string>
     <string name="error_reset_locked">Too many wrong answers. Go back and try again later.</string>
     <string name="reset_success">Password changed. Log in with your new password.</string>
+
+    <!-- Firebase: shared data and emailed reset link (Afif) -->
+    <string name="reset_intro_email">Enter your UM email and we\'ll send you a link to set a new password.</string>
+    <string name="btn_send_reset_link">Send reset link</string>
+    <string name="reset_link_sent">If an account uses this email, a reset link is on its way. Check your spam folder too.</string>
+    <string name="error_reset_link_failed">Couldn\'t send the link. Check your internet connection and try again.</string>
+    <string name="error_no_connection">No internet connection. Check it and try again.</string>
+    <string name="error_save_failed">Couldn\'t save. Check your internet connection and try again.</string>
 
 </resources>

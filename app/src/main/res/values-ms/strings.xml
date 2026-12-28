@@ -43,9 +43,6 @@
     <string name="role_admin">Pentadbir</string>
     <string name="role_user">Pengguna</string>
     <string name="account_role_format">Peranan: %1$s</string>
-    <string name="temp_demo_heading">Pintasan demo (sementara)</string>
-    <string name="temp_login_student">Log masuk sebagai pelajar demo (sementara)</string>
-    <string name="temp_login_admin">Log masuk sebagai admin demo (sementara)</string>
 
     <!-- Module 2: Browse & Filters (BM) -->
     <string name="filter_working_only">Berfungsi sahaja</string>
@@ -233,5 +230,13 @@
     <string name="error_reset_wrong_answer">Jawapan tidak sepadan. Baki cubaan: %1$d</string>
     <string name="error_reset_locked">Terlalu banyak jawapan salah. Kembali dan cuba lagi kemudian.</string>
     <string name="reset_success">Kata laluan ditukar. Log masuk dengan kata laluan baharu anda.</string>
+
+    <!-- Firebase: shared data and emailed reset link (Afif) -->
+    <string name="reset_intro_email">Masukkan e-mel UM anda dan kami akan menghantar pautan untuk menetapkan kata laluan baharu.</string>
+    <string name="btn_send_reset_link">Hantar pautan</string>
+    <string name="reset_link_sent">Jika ada akaun yang menggunakan e-mel ini, pautan sedang dihantar. Semak folder spam juga.</string>
+    <string name="error_reset_link_failed">Pautan tidak dapat dihantar. Semak sambungan internet anda dan cuba lagi.</string>
+    <string name="error_no_connection">Tiada sambungan internet. Semak dan cuba lagi.</string>
+    <string name="error_save_failed">Tidak dapat disimpan. Semak sambungan internet anda dan cuba lagi.</string>
 
 </resources>

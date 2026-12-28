@@ -14,6 +14,7 @@ import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.Faculty;
 import com.umrefill.app.data.entity.Floor;
 import com.umrefill.app.ui.common.BaseActivity;
+import com.umrefill.app.ui.common.LivePoints;
 import com.umrefill.app.ui.common.PlaceAdapter;
 import com.umrefill.app.ui.floorguide.FloorActivity;
 import com.umrefill.app.util.Extras;
@@ -64,6 +65,7 @@ public class FloorListActivity extends BaseActivity {
 
         recycler.setLayoutManager(new LinearLayoutManager(this));
         recycler.setAdapter(adapter);
+        LivePoints.observe(this, this::loadFloors);
     }
 
     /** Reloads on every return, because a report may have changed a status. */

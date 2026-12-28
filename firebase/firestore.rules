@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// Paste into Firebase console -> Firestore -> Rules -> Publish.
+// Field names match data/firebase/FirestoreMapper.java.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isUmAccount() {
+      return request.auth != null
+        && request.auth.token.email.lower().matches('[^@]+@(siswa[.])?um[.]edu[.]my');
+    }
+
+    function isAdmin() {
+      return isUmAccount()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+    // The statuses a user can pick on the report screen. Only admins set OUT_OF_SERVICE.
+    function isReportStatus(status) {
+      return status in ['WORKING', 'BROKEN', 'EMPTY', 'DIRTY'];
+    }
+
+    // Role and name. Written only in the console.
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /points/{pointId} {
+      // Guests can browse.
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      // A report changes the status and time (FR4.2), nothing else.
+      allow update: if isAdmin()
+        || (isUmAccount()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'lastConfirmedAt'])
+            && isReportStatus(request.resource.data.status)
+            && request.resource.data.lastConfirmedAt is int);
+    }
+
+    match /reports/{reportId} {
+      allow read: if isAdmin();
+      allow create: if isUmAccount()
+        && request.resource.data.keys().hasOnly(['reportId', 'pointId', 'uid', 'userId',
+             'status', 'note', 'createdAt', 'resolved', 'resolvedBy'])
+        && request.resource.data.uid == request.auth.uid
+        && string(request.resource.data.reportId) == reportId
+        && exists(/databases/$(database)/documents/points/$(string(request.resource.data.pointId)))
+        && isReportStatus(request.resource.data.status)
+        && (request.resource.data.note == null
+            || (request.resource.data.note is string && request.resource.data.note.size() <= 1000))
+        && request.resource.data.createdAt is int
+        && request.resource.data.resolved == false
+        && request.resource.data.resolvedBy == null;
+      // Admins close reports but can't rewrite them.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['resolved', 'resolvedBy']);
+    }
+  }
+}

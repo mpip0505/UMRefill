@@ -21,7 +21,6 @@ import java.util.List;
  * In-memory tables shared by the fake repositories, so every screen can be built before Room exists.
  *
  * FSKTM data is based on walk-through observations and manually calibrated coordinates.
- * ENG data remains placeholder sample data.
  * FBL floors (floorId 6-9) are seeded with surveyed coordinates calibrated to map_fbl_*.webp drawables.
  *
  * Demo accounts: admin@um.edu.my / admin123 (admin), student@siswa.um.edu.my / student123 (user).
@@ -78,7 +77,6 @@ final class FakeStore {
         long hour = 60L * 60L * 1000L;
 
         faculties.add(new Faculty(1, "Faculty of Computer Science and Information Technology", "FSKTM"));
-        faculties.add(new Faculty(2, "Faculty of Engineering", "ENG"));
         faculties.add(new Faculty(3, "Faculty of Languages and Linguistics", "FBL"));
 
         // FSKTM Block A Floors (facultyId = 1)
@@ -90,10 +88,6 @@ final class FakeStore {
         floors.add(new Floor(10, 1, "Block B", 0, "Ground Floor", "map_fsktm_blk_b_ground"));
         floors.add(new Floor(11, 1, "Block B", 1, "Floor 1", "map_fsktm_blk_b_floor1"));
         floors.add(new Floor(12, 1, "Block B", 2, "Floor 2", "map_fsktm_blk_b_floor2"));
-
-        // Placeholder sample floors for ENG
-        floors.add(new Floor(4, 2, null, 0, "Ground floor", null));
-        floors.add(new Floor(5, 2, null, 1, "Level 1", null));
 
         // FBL Floors matched to res/drawable/map_fbl_*.webp (level is 0=Ground, 1=Floor 1 per building)
         floors.add(new Floor(6, 3, "Anggerik", 0, "Anggerik · Ground Floor", "map_fbl_anggerik_ground"));
@@ -134,12 +128,6 @@ final class FakeStore {
         entryPoints.add(new EntryPoint(122, 12, "Main Stairs", EntryKind.STAIRS, 0.61f, 0.56f));
         entryPoints.add(new EntryPoint(123, 12, "Exit to Block A", EntryKind.ENTRANCE, 0.85f, 0.39f));
 
-        // Placeholder entry points for ENG (Floor ID 4–5)
-        for (long floorId = 4; floorId <= 5; floorId++) {
-            entryPoints.add(new EntryPoint(floorId * 10 + 1, floorId, "Main lifts", EntryKind.LIFT, 0.50f, 0.50f));
-            entryPoints.add(new EntryPoint(floorId * 10 + 2, floorId, "Stairs A", EntryKind.STAIRS, 0.10f, 0.85f));
-        }
-
         // FBL Floor 6: Anggerik Ground Floor Entry Points (Calibrated to map_fbl_anggerik_ground.webp)
         entryPoints.add(new EntryPoint(61, 6, "Main Entrance (Foyer)", EntryKind.ENTRANCE, 0.424f, 0.775f));
         entryPoints.add(new EntryPoint(62, 6, "Left Exit (Hunian Lendip / GL28)", EntryKind.ENTRANCE, 0.115f, 0.748f));
@@ -166,12 +154,6 @@ final class FakeStore {
         entryPoints.add(new EntryPoint(92, 9, "Central Stairs (Near TS20 / SAC1)", EntryKind.STAIRS, 0.498f, 0.385f));
         entryPoints.add(new EntryPoint(93, 9, "West Stairs (Near TS2)", EntryKind.STAIRS, 0.102f, 0.385f));
         entryPoints.add(new EntryPoint(94, 9, "East Stairs (Near TS26)", EntryKind.STAIRS, 0.890f, 0.385f));
-
-        // Placeholder sample refill points for ENG
-        points.add(new RefillPoint(5, 4, "Lobby cooler", PointType.COLD, PointStatus.WORKING,
-                0.50f, 0.30f, "Main lobby, by the notice board", now - hour, "UMR-ENG-G-01", true));
-        points.add(new RefillPoint(6, 5, "Filtered tap", PointType.FILTERED, PointStatus.DIRTY,
-                0.20f, 0.70f, "Near the west stairs", now - (72L * hour), "UMR-ENG-1-01", false));
 
         // FBL Floor 6 (Anggerik Ground Floor) — 3 Red Dots calibrated to map_fbl_anggerik_ground.webp
         points.add(new RefillPoint(7, 6, "Foyer Dispenser (Near GL19)", PointType.FILTERED, PointStatus.WORKING,
@@ -216,32 +198,8 @@ final class FakeStore {
         users.add(makeUser(2, "student@siswa.um.edu.my", "student123", "Demo Student", UserRole.USER,
                 SecurityQuestion.PRIMARY_SCHOOL, "SK Bukit Damansara"));
 
-        long minute = 60L * 1000L;
-
-        // Seeded open reports so Admin ReportQueue (FR4.3) and FaultFlagger (FR6.3) can be tested immediately.
-        // ENG Point 5 has 3 recent negative reports in 24h -> flagged as "Likely faulty".
-        addReport(1, 5, 2, PointStatus.BROKEN, "No water comes out", now - (23L * hour));
-        addReport(2, 5, 2, PointStatus.BROKEN, "Button stuck, no water flow", now - (5L * hour));
-        addReport(3, 5, 2, PointStatus.BROKEN, "Still broken after lunch", now - (3L * hour));
-        addReport(4, 5, 2, PointStatus.OUT_OF_SERVICE, "Maintenance sign taped on tap", now - hour);
-        addReport(5, 6, 2, PointStatus.EMPTY, "Tank is completely empty", now - (2L * hour));
-        addReport(6, 6, 2, PointStatus.DIRTY, "Water looks cloudy with sediment", now - (30L * minute));
-
         addLog(1, 2, 101, now - (3L * hour));
         addLog(2, 2, 103, now - (6L * hour));
-        addLog(3, 2, 5, now - (30L * hour));
-    }
-
-    private static void addReport(long reportId, long pointId, long userId,
-                                  String status, String note, long createdAt) {
-        Report r = new Report();
-        r.reportId = reportId;
-        r.pointId = pointId;
-        r.userId = userId;
-        r.status = status;
-        r.note = note;
-        r.createdAt = createdAt;
-        reports.add(r);
     }
 
     private static User makeUser(long id, String email, String password, String name, String role,

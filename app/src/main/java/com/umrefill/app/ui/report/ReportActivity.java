@@ -33,6 +33,7 @@ import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.data.entity.Report;
 import com.umrefill.app.data.entity.User;
+import com.umrefill.app.data.repo.DataException;
 import com.umrefill.app.ui.account.LoginActivity;
 import com.umrefill.app.ui.common.BaseActivity;
 import com.umrefill.app.util.AppExecutors;
@@ -360,8 +361,17 @@ public class ReportActivity extends BaseActivity {
         btnSubmitReport.setEnabled(false);
         AppExecutors.io().execute(() -> {
             // FR4.1 & FR4.2: save report and immediately update refill point status
-            ServiceLocator.reports().submit(report);
-            ServiceLocator.refillPoints().updateStatus(targetPointId, chosenStatus, now);
+            try {
+                ServiceLocator.reports().submit(report);
+                ServiceLocator.refillPoints().updateStatus(targetPointId, chosenStatus, now);
+            } catch (DataException e) {
+                AppExecutors.main().execute(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    btnSubmitReport.setEnabled(true);
+                    toast(R.string.error_save_failed);
+                });
+                return;
+            }
 
             AppExecutors.main().execute(() -> {
                 if (isFinishing() || isDestroyed()) return;

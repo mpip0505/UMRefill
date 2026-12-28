@@ -33,13 +33,12 @@ Non-developers on the team own the survey, test matrix, seed data, `strings.xml`
 ## 3. How the data works
 
 - Screens get data only through `ServiceLocator`: `ServiceLocator.refillPoints()`, `.reports()`, `.users()`, `.impact()`.
-- These return **fake in-memory repositories** for now (`data/fake/`), loaded with sample data, so you can build your screen today. Nothing is saved between runs.
-- When the Room versions are ready, the data lead changes `ServiceLocator` only. Your screen keeps working, but data calls must then run off the main thread. See `util/AppExecutors` for the pattern.
+- With `app/google-services.json` these use Firebase (`data/firebase/`); without it, local sample data (`data/fake/`). See "Firebase" in the README.
+- Saving, logging in and loading reports can wait for the network, so run them off the main thread (see `util/AppExecutors`) and catch `DataException`. Reading refill points is always instant.
+- To refresh an open screen when another phone changes a point, call `LivePoints.observe(...)`.
 - Need a new query or field? Ask the data lead. Don't edit `data/` yourself, because schema changes break everyone.
 - Who is logged in: `SessionManager.currentUser()`, `isLoggedIn()`, `isAdmin()`.
 - Passing IDs between screens: `intent.putExtra(Extras.POINT_ID, id)`, then `getIntent().getLongExtra(Extras.POINT_ID, -1)`.
-
-**Temporary shortcuts.** Placeholder screens show "(temp)" buttons, for example "Log in as demo admin" on the Account tab, so you can reach your own screen before the screens in front of it are built. When you build your real screen, delete its `Placeholder` calls. Once no screen uses `ui/common/Placeholder.java`, the data lead deletes it.
 
 ## 4. Git workflow
 

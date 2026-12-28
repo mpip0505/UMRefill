@@ -27,6 +27,7 @@ import com.umrefill.app.data.entity.Floor;
 import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.PointType;
 import com.umrefill.app.data.entity.RefillPoint;
+import com.umrefill.app.data.repo.DataException;
 import com.umrefill.app.ui.common.BaseActivity;
 import com.umrefill.app.util.AppExecutors;
 
@@ -313,12 +314,23 @@ public class ManagePointsActivity extends BaseActivity {
         dialog.show();
     }
 
+    private void showSaveFailed() {
+        AppExecutors.main().execute(() -> {
+            if (!isFinishing() && !isDestroyed()) toast(R.string.error_save_failed);
+        });
+    }
+
     private void savePoint(@NonNull RefillPoint point, boolean isNew) {
         AppExecutors.io().execute(() -> {
-            if (isNew) {
-                ServiceLocator.refillPoints().addPoint(point);
-            } else {
-                ServiceLocator.refillPoints().updatePoint(point);
+            try {
+                if (isNew) {
+                    ServiceLocator.refillPoints().addPoint(point);
+                } else {
+                    ServiceLocator.refillPoints().updatePoint(point);
+                }
+            } catch (DataException e) {
+                showSaveFailed();
+                return;
             }
             AppExecutors.main().execute(() -> {
                 if (isFinishing() || isDestroyed()) {
@@ -341,7 +353,12 @@ public class ManagePointsActivity extends BaseActivity {
 
     private void deletePoint(long pointId) {
         AppExecutors.io().execute(() -> {
-            ServiceLocator.refillPoints().deletePoint(pointId);
+            try {
+                ServiceLocator.refillPoints().deletePoint(pointId);
+            } catch (DataException e) {
+                showSaveFailed();
+                return;
+            }
             AppExecutors.main().execute(() -> {
                 if (isFinishing() || isDestroyed()) {
                     return;

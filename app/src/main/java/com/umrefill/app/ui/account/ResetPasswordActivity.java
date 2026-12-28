@@ -16,13 +16,15 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.SecurityQuestion;
+import com.umrefill.app.data.repo.DataException;
 import com.umrefill.app.ui.common.BaseActivity;
 import com.umrefill.app.util.AppExecutors;
 
 /**
  * FR1.2: reset a forgotten password.
  *
- * The app is local-only and cannot email a reset link, so the user proves who they are by
+ * With Firebase, the user gets an emailed link and sets the new password on that page, so only the
+ * email box is shown. Without it the app cannot send email, so the user proves who they are by
  * answering the account's security question. On success the password hash and salt are
  * replaced, so the old password stops working. After {@link #MAX_WRONG_ANSWERS} wrong answers
  * the form locks until the screen is opened again.
@@ -77,6 +79,12 @@ public class ResetPasswordActivity extends BaseActivity {
         btnReset = findViewById(R.id.btnResetPassword);
         txtError = findViewById(R.id.txtResetError);
 
+        if (ServiceLocator.users().resetsByEmail()) {
+            TextView intro = findViewById(R.id.txtResetIntro);
+            intro.setText(R.string.reset_intro_email);
+            btnContinue.setText(R.string.btn_send_reset_link);
+        }
+
         btnContinue.setOnClickListener(v -> lookUpEmail());
         btnReset.setOnClickListener(v -> attemptReset());
 
@@ -110,6 +118,10 @@ public class ResetPasswordActivity extends BaseActivity {
         }
         layoutEmail.setError(null);
         btnContinue.setEnabled(false);
+        if (ServiceLocator.users().resetsByEmail()) {
+            sendResetLink(email);
+            return;
+        }
         AppExecutors.io().execute(() -> {
             String question = ServiceLocator.users().getSecurityQuestion(email);
             AppExecutors.main().execute(() -> {
@@ -120,6 +132,28 @@ public class ResetPasswordActivity extends BaseActivity {
                 } else {
                     showStep2(email, question);
                     editAnswer.requestFocus();
+                }
+            });
+        });
+    }
+
+    private void sendResetLink(@NonNull String email) {
+        AppExecutors.io().execute(() -> {
+            boolean sent = true;
+            try {
+                ServiceLocator.users().sendResetEmail(email);
+            } catch (DataException e) {
+                sent = false;
+            }
+            final boolean ok = sent;
+            AppExecutors.main().execute(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (ok) {
+                    Toast.makeText(this, R.string.reset_link_sent, Toast.LENGTH_LONG).show();
+                    finish();
+                } else {
+                    btnContinue.setEnabled(true);
+                    showError(R.string.error_reset_link_failed);
                 }
             });
         });

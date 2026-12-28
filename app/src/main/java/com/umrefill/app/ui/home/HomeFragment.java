@@ -20,6 +20,7 @@ import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.data.repo.RefillPointRepository;
 import com.umrefill.app.ui.browse.FacultyListActivity;
+import com.umrefill.app.ui.common.LivePoints;
 import com.umrefill.app.ui.common.StatusStyle;
 
 /** Home tab: two big buttons, scan a QR code to report (FR3.4, FR4.1) and the faculty list (FR2.1). */
@@ -42,12 +43,17 @@ public class HomeFragment extends Fragment {
         });
         view.findViewById(R.id.cardFaculties).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), FacultyListActivity.class)));
+        LivePoints.observe(getViewLifecycleOwner(), this::showWorkingCount);
     }
 
     /** Recounts on every return, because a report may have changed a status. */
     @Override
     public void onResume() {
         super.onResume();
+        showWorkingCount();
+    }
+
+    private void showWorkingCount() {
         RefillPointRepository repo = ServiceLocator.refillPoints();
         int working = 0;
         int total = 0;

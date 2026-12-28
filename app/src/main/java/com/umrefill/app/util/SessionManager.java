@@ -50,6 +50,7 @@ public final class SessionManager {
         restored = true;
         guest = false;
         if (prefs != null) prefs.edit().remove(KEY_EMAIL).remove(KEY_GUEST).apply();
+        ServiceLocator.users().logout();
     }
 
     /** Remembers the guest choice, so the welcome screen isn't shown on every start. */

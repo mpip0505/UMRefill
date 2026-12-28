@@ -17,3 +17,5 @@ local.properties
 /.idea/deviceManager.xml
 /.idea/deploymentTargetSelector.xml
 /.idea/shelf
+# Firebase config: this repo is public, so get the file privately from Afif (see README)
+google-services*.json
