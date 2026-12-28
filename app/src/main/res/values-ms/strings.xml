@@ -234,4 +234,12 @@
     <string name="error_reset_locked">Terlalu banyak jawapan salah. Kembali dan cuba lagi kemudian.</string>
     <string name="reset_success">Kata laluan ditukar. Log masuk dengan kata laluan baharu anda.</string>
 
+    <!-- Firebase: shared data and emailed reset link (Afif) -->
+    <string name="reset_intro_email">Masukkan e-mel UM anda dan kami akan menghantar pautan untuk menetapkan kata laluan baharu.</string>
+    <string name="btn_send_reset_link">Hantar pautan</string>
+    <string name="reset_link_sent">Jika ada akaun yang menggunakan e-mel ini, pautan sedang dihantar. Semak folder spam juga.</string>
+    <string name="error_reset_link_failed">Pautan tidak dapat dihantar. Semak sambungan internet anda dan cuba lagi.</string>
+    <string name="error_no_connection">Tiada sambungan internet. Semak dan cuba lagi.</string>
+    <string name="error_save_failed">Tidak dapat disimpan. Semak sambungan internet anda dan cuba lagi.</string>
+
 </resources>

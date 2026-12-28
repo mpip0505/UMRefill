@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,7 +17,9 @@ import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.User;
 import com.umrefill.app.data.entity.UserRole;
+import com.umrefill.app.data.repo.DataException;
 import com.umrefill.app.ui.welcome.WelcomeActivity;
+import com.umrefill.app.util.AppExecutors;
 import com.umrefill.app.util.SessionManager;
 
 /**
@@ -113,10 +116,25 @@ public class AccountFragment extends Fragment {
     }
 
     private void tempLogin(String email, String password) {
-        User user = ServiceLocator.users().login(email, password);
-        if (user != null) {
-            SessionManager.login(user);
-            requireActivity().recreate(); // refreshes the Admin tab visibility
-        }
+        AppExecutors.io().execute(() -> {
+            User user = null;
+            int error = R.string.error_login_failed;
+            try {
+                user = ServiceLocator.users().login(email, password);
+            } catch (DataException e) {
+                error = R.string.error_no_connection;
+            }
+            final User found = user;
+            final int message = error;
+            AppExecutors.main().execute(() -> {
+                if (found != null) SessionManager.login(found);
+                if (!isAdded()) return;
+                if (found != null) {
+                    requireActivity().recreate(); // refreshes the Admin tab visibility
+                } else {
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 }

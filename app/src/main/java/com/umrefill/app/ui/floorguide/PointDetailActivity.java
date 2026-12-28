@@ -30,6 +30,7 @@ import com.umrefill.app.data.entity.User;
 import com.umrefill.app.data.repo.RefillPointRepository;
 import com.umrefill.app.ui.account.LoginActivity;
 import com.umrefill.app.ui.common.BaseActivity;
+import com.umrefill.app.ui.common.LivePoints;
 import com.umrefill.app.ui.common.StatusStyle;
 import com.umrefill.app.ui.report.ReportActivity;
 import com.umrefill.app.util.AppExecutors;
@@ -98,6 +99,8 @@ public class PointDetailActivity extends BaseActivity {
         findViewById(R.id.btnReportStatus).setOnClickListener(v -> openReport());
         btnLogRefill.setOnClickListener(v -> logRefill());
         btnShowOnPlan.setOnClickListener(v -> openFloorPlan());
+
+        LivePoints.observe(this, this::loadPoint);
 
         // targetSdk 35+ draws edge-to-edge: keep the bottom buttons above the navigation bar.
         int basePadding = barActions.getPaddingBottom();

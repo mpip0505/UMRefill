@@ -20,6 +20,7 @@ import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.PointType;
 import com.umrefill.app.data.entity.RefillPoint;
+import com.umrefill.app.ui.common.LivePoints;
 import com.umrefill.app.ui.common.StatusStyle;
 import com.umrefill.app.util.Extras;
 import com.umrefill.app.util.PointFilter;
@@ -92,6 +93,7 @@ public class PointListFragment extends Fragment {
 
         loadAndFilterPoints(txtEmpty, recycler);
         hasLoadedOnce = true;
+        LivePoints.observe(getViewLifecycleOwner(), () -> loadAndFilterPoints(txtEmpty, recycler));
     }
 
     @Override

@@ -26,6 +26,7 @@ import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.data.entity.Report;
 import com.umrefill.app.data.entity.User;
+import com.umrefill.app.data.repo.DataException;
 import com.umrefill.app.data.repo.RefillPointRepository;
 import com.umrefill.app.data.repo.ReportRepository;
 import com.umrefill.app.ui.common.BaseActivity;
@@ -147,12 +148,23 @@ public class ReportQueueActivity extends BaseActivity {
         });
     }
 
+    private void showSaveFailed() {
+        AppExecutors.main().execute(() -> {
+            if (!isFinishing() && !isDestroyed()) toast(R.string.error_save_failed);
+        });
+    }
+
     private void resolveReport(@NonNull Report report, @NonNull String newStatus, @StringRes int toastRes) {
         User current = SessionManager.currentUser();
         long adminId = current != null ? current.userId : 1L;
 
         AppExecutors.io().execute(() -> {
-            ServiceLocator.reports().resolve(report.reportId, adminId, newStatus);
+            try {
+                ServiceLocator.reports().resolve(report.reportId, adminId, newStatus);
+            } catch (DataException e) {
+                showSaveFailed();
+                return;
+            }
             AppExecutors.main().execute(() -> {
                 if (isFinishing() || isDestroyed()) {
                     return;

@@ -14,6 +14,7 @@ import com.umrefill.app.data.entity.Floor;
 import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.data.repo.RefillPointRepository;
 import com.umrefill.app.ui.common.BaseActivity;
+import com.umrefill.app.ui.common.LivePoints;
 import com.umrefill.app.ui.common.PlaceAdapter;
 import com.umrefill.app.util.Extras;
 
@@ -39,12 +40,17 @@ public class FacultyListActivity extends BaseActivity {
         RecyclerView recycler = findViewById(R.id.recycler);
         recycler.setLayoutManager(new LinearLayoutManager(this));
         recycler.setAdapter(adapter);
+        LivePoints.observe(this, this::loadFaculties);
     }
 
     /** Reloads on every return, because a report may have changed a status. */
     @Override
     protected void onResume() {
         super.onResume();
+        loadFaculties();
+    }
+
+    private void loadFaculties() {
         RefillPointRepository repo = ServiceLocator.refillPoints();
         List<PlaceAdapter.Row> rows = new ArrayList<>();
         for (Faculty faculty : repo.getFaculties()) {

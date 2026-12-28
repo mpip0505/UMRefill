@@ -179,6 +179,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="top|start"
                     android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="1000"
                     android:minHeight="88dp"
                     android:minLines="3" />
             </com.google.android.material.textfield.TextInputLayout>
