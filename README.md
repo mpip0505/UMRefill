@@ -123,7 +123,7 @@ In Android Studio, right-click `app/src/test/java` and choose **Run 'Tests in ..
 
 Without the Firebase config the app runs on **local data** (`data/fake/FakeStore.java`), saved on the phone only.
 
-Demo accounts for the local version (temporary shortcuts are on the Account tab):
+Demo accounts for the local version (type them on the login screen):
 
 | Email | Password | Role |
 |---|---|---|

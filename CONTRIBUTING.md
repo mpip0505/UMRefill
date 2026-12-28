@@ -40,8 +40,6 @@ Non-developers on the team own the survey, test matrix, seed data, `strings.xml`
 - Who is logged in: `SessionManager.currentUser()`, `isLoggedIn()`, `isAdmin()`.
 - Passing IDs between screens: `intent.putExtra(Extras.POINT_ID, id)`, then `getIntent().getLongExtra(Extras.POINT_ID, -1)`.
 
-**Temporary shortcuts.** Placeholder screens show "(temp)" buttons, for example "Log in as demo admin" on the Account tab, so you can reach your own screen before the screens in front of it are built. When you build your real screen, delete its `Placeholder` calls. Once no screen uses `ui/common/Placeholder.java`, the data lead deletes it.
-
 ## 4. Git workflow
 
 `main` is protected: no direct pushes, and every change goes through a pull request with one approving review.

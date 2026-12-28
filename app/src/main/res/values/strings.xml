@@ -47,9 +47,6 @@
     <string name="role_admin">Admin</string>
     <string name="role_user">User</string>
     <string name="account_role_format">Role: %1$s</string>
-    <string name="temp_demo_heading">Demo shortcuts (temp)</string>
-    <string name="temp_login_student">Log in as demo student (temp)</string>
-    <string name="temp_login_admin">Log in as demo admin (temp)</string>
 
     <!-- Module 2: Browse & Filters (Shared with Dev A) -->
     <string name="filter_working_only">Working only</string>
