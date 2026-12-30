@@ -9,13 +9,16 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.card.MaterialCardView;
 import com.umrefill.app.R;
 import com.umrefill.app.ai.FaultFlagger;
+import com.umrefill.app.ai.UrgencyModel;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.Faculty;
 import com.umrefill.app.data.entity.Floor;
@@ -23,6 +26,7 @@ import com.umrefill.app.data.entity.PointStatus;
 import com.umrefill.app.data.entity.RefillPoint;
 import com.umrefill.app.data.entity.Report;
 import com.umrefill.app.data.entity.User;
+import com.umrefill.app.data.repo.DataException;
 import com.umrefill.app.data.repo.RefillPointRepository;
 import com.umrefill.app.data.repo.ReportRepository;
 import com.umrefill.app.ui.common.BaseActivity;
@@ -36,8 +40,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * FR4.3 & FR6.3: Lists open reports with "Likely faulty" points promoted to the top,
- * newest first, letting admins mark points fixed or out of service.
+ * FR4.3, FR6.3 & FR6.4: Lists open reports, most important first (see sortQueueItems),
+ * letting admins mark points fixed or out of service.
  * OWNER: Dev C (reporting and admin).
  */
 public class ReportQueueActivity extends BaseActivity {
@@ -90,6 +94,7 @@ public class ReportQueueActivity extends BaseActivity {
             List<Report> openReports = reportRepo.getOpenReports();
             long now = System.currentTimeMillis();
 
+            UrgencyModel urgencyModel = UrgencyModel.get(this);
             Map<Long, Boolean> likelyFaultyCache = new HashMap<>();
             Map<Long, RefillPoint> pointCache = new HashMap<>();
             Map<Long, Floor> floorCache = new HashMap<>();
@@ -121,11 +126,12 @@ public class ReportQueueActivity extends BaseActivity {
                     }
                     if (floor != null) {
                         String code = facultyCodes.get(floor.facultyId);
-                        location = code != null ? code + " · " + floor.label : floor.label;
+                        location = code != null ? code + " · " + floor.fullLabel() : floor.fullLabel();
                     }
                 }
 
-                items.add(new QueueItem(report, pointName, location, flagged));
+                items.add(new QueueItem(report, pointName, location, flagged,
+                        urgencyModel == null ? null : urgencyModel.rate(report.note)));
             }
 
             sortQueueItems(items);
@@ -142,12 +148,23 @@ public class ReportQueueActivity extends BaseActivity {
         });
     }
 
+    private void showSaveFailed() {
+        AppExecutors.main().execute(() -> {
+            if (!isFinishing() && !isDestroyed()) toast(R.string.error_save_failed);
+        });
+    }
+
     private void resolveReport(@NonNull Report report, @NonNull String newStatus, @StringRes int toastRes) {
         User current = SessionManager.currentUser();
         long adminId = current != null ? current.userId : 1L;
 
         AppExecutors.io().execute(() -> {
-            ServiceLocator.reports().resolve(report.reportId, adminId, newStatus);
+            try {
+                ServiceLocator.reports().resolve(report.reportId, adminId, newStatus);
+            } catch (DataException e) {
+                showSaveFailed();
+                return;
+            }
             AppExecutors.main().execute(() -> {
                 if (isFinishing() || isDestroyed()) {
                     return;
@@ -159,16 +176,26 @@ public class ReportQueueActivity extends BaseActivity {
     }
 
     /**
-     * Sorts queue items so "likely faulty" points come first, then newest reports first.
+     * Order: urgent notes (safety), "likely faulty" points, high, medium or not rated, low.
+     * Newest first within each group.
      */
     static void sortQueueItems(@NonNull List<QueueItem> items) {
         Collections.sort(items, (a, b) -> {
-            int faultyCompare = Boolean.compare(b.likelyFaulty, a.likelyFaulty);
-            if (faultyCompare != 0) {
-                return faultyCompare;
+            int groupCompare = Integer.compare(sortGroup(a), sortGroup(b));
+            if (groupCompare != 0) {
+                return groupCompare;
             }
             return Long.compare(b.report.createdAt, a.report.createdAt);
         });
+    }
+
+    private static int sortGroup(@NonNull QueueItem item) {
+        UrgencyModel.Level level = item.urgency == null
+                ? UrgencyModel.Level.MEDIUM : item.urgency.level;
+        if (level == UrgencyModel.Level.URGENT) return 0;
+        if (item.likelyFaulty) return 1;
+        if (level == UrgencyModel.Level.HIGH) return 2;
+        return level == UrgencyModel.Level.MEDIUM ? 3 : 4;
     }
 
     static final class QueueItem {
@@ -176,13 +203,17 @@ public class ReportQueueActivity extends BaseActivity {
         final String pointName;
         final String locationLabel;
         final boolean likelyFaulty;
+        /** FR6.4 rating of the note, null if there is no note to rate. */
+        @Nullable final UrgencyModel.Result urgency;
 
         QueueItem(@NonNull Report report, @NonNull String pointName,
-                  @NonNull String locationLabel, boolean likelyFaulty) {
+                  @NonNull String locationLabel, boolean likelyFaulty,
+                  @Nullable UrgencyModel.Result urgency) {
             this.report = report;
             this.pointName = pointName;
             this.locationLabel = locationLabel;
             this.likelyFaulty = likelyFaulty;
+            this.urgency = urgency;
         }
     }
 
@@ -245,6 +276,9 @@ public class ReportQueueActivity extends BaseActivity {
                 holder.txtNote.setText(R.string.report_no_note);
             }
 
+            AdminUiHelper.bindUrgency(item.urgency, (MaterialCardView) holder.itemView,
+                    holder.txtUrgencyBadge, holder.txtUrgencyReason);
+
             holder.btnMarkFixed.setOnClickListener(v -> listener.onMarkFixed(report));
             holder.btnOutOfService.setOnClickListener(v -> listener.onMarkOutOfService(report));
         }
@@ -261,6 +295,8 @@ public class ReportQueueActivity extends BaseActivity {
             final TextView txtStatusBadge;
             final TextView txtTimestamp;
             final TextView txtNote;
+            final TextView txtUrgencyBadge;
+            final TextView txtUrgencyReason;
             final Button btnMarkFixed;
             final Button btnOutOfService;
 
@@ -272,6 +308,8 @@ public class ReportQueueActivity extends BaseActivity {
                 txtStatusBadge = itemView.findViewById(R.id.txtStatusBadge);
                 txtTimestamp = itemView.findViewById(R.id.txtTimestamp);
                 txtNote = itemView.findViewById(R.id.txtNote);
+                txtUrgencyBadge = itemView.findViewById(R.id.txtUrgencyBadge);
+                txtUrgencyReason = itemView.findViewById(R.id.txtUrgencyReason);
                 btnMarkFixed = itemView.findViewById(R.id.btnMarkFixed);
                 btnOutOfService = itemView.findViewById(R.id.btnOutOfService);
             }

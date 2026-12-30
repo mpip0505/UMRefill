@@ -38,4 +38,10 @@ public final class PasswordUtils {
     public static boolean matches(String password, String salt, String expectedHash) {
         return hash(password, salt).equals(expectedHash);
     }
+
+    /** FR1.2: security answers ignore case, outer spaces and repeated spaces ("SK  Bukit" = "sk bukit"). */
+    public static String normaliseAnswer(String answer) {
+        if (answer == null) return "";
+        return answer.trim().replaceAll("\\s+", " ").toLowerCase(java.util.Locale.ROOT);
+    }
 }

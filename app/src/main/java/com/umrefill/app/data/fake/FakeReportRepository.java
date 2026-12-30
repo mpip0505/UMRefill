@@ -23,6 +23,7 @@ public class FakeReportRepository implements ReportRepository {
         report.reportId = FakeStore.newId();
         if (report.createdAt == 0) report.createdAt = System.currentTimeMillis();
         FakeStore.reports.add(report);
+        FakeStoreFile.save();
         return report.reportId;
     }
 
@@ -55,6 +56,7 @@ public class FakeReportRepository implements ReportRepository {
                 r.resolved = true;
                 r.resolvedBy = adminUserId;
                 points.updateStatus(r.pointId, newPointStatus, System.currentTimeMillis());
+                FakeStoreFile.save();
                 return;
             }
         }

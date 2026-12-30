@@ -2,19 +2,29 @@
     <string name="app_name" translatable="false">UMRefill</string>
 
     <!-- Bottom navigation -->
-    <string name="tab_browse">Browse</string>
+    <string name="tab_home">Home</string>
     <string name="tab_impact">Impact</string>
     <string name="tab_scan">Scan QR</string>
     <string name="tab_account">Account</string>
     <string name="tab_admin">Admin</string>
 
     <!-- Shell screens -->
-    <string name="choose_faculty">Choose a faculty</string>
+    <string name="welcome_tagline">Find water refill points on campus</string>
+    <string name="welcome_guest">Continue as guest</string>
+    <string name="welcome_guest_hint">Guests can find water. Log in to report a problem or log a refill.</string>
+    <string name="home_heading">What would you like to do?</string>
+    <string name="home_scan_title">Scan QR to report</string>
+    <string name="home_scan_body">Scan the sticker on a water station, then tap Report status.</string>
+    <string name="home_faculties_title">Faculties</string>
+    <string name="home_faculties_body">Choose a faculty and floor to find water near you.</string>
+    <string name="browse_subheading">Choose a faculty to see its floor plans.</string>
     <string name="view_plan">Plan</string>
     <string name="view_list">List</string>
 
     <!-- Screen titles -->
+    <string name="title_faculties">Faculties</string>
     <string name="title_floors">Floors</string>
+    <string name="faculty_floors_title_format">%1$s - %2$s</string>
     <string name="title_point">Refill point</string>
     <string name="title_report">Report status</string>
     <string name="title_login">Log in</string>
@@ -31,23 +41,24 @@
     <string name="error_password_required">Password is required</string>
     <string name="error_invalid_um_email">Only @um.edu.my and @siswa.um.edu.my emails are accepted</string>
     <string name="error_login_failed">Invalid email or password</string>
-    <string name="btn_forgot_password_temp">Forgot password (temp)</string>
     <string name="account_title">Account</string>
     <string name="account_guest">Guest</string>
     <string name="account_not_logged_in">You are currently browsing as a guest.</string>
     <string name="role_admin">Admin</string>
     <string name="role_user">User</string>
     <string name="account_role_format">Role: %1$s</string>
-    <string name="temp_demo_heading">Demo shortcuts (temp)</string>
-    <string name="temp_login_student">Log in as demo student (temp)</string>
-    <string name="temp_login_admin">Log in as demo admin (temp)</string>
 
     <!-- Module 2: Browse & Filters (Shared with Dev A) -->
     <string name="filter_working_only">Working only</string>
+    <string name="filter_type_all">All types</string>
     <string name="filter_type_cold">Cold</string>
     <string name="filter_type_filtered">Filtered</string>
     <string name="filter_type_normal">Normal</string>
     <string name="empty_points_filtered">No refill points match the selected filters.</string>
+    <string name="no_floors_found">No floors found for this faculty.</string>
+    <string name="points_working_format">%1$d of %2$d working</string>
+    <string name="points_none">No water points</string>
+    <string name="floor_ground_short">G</string>
 
     <!-- Module 3: Floor Guide & Dynamic Pathfinding -->
     <string name="floor_guide_notice">ⓘ Pinch or double-tap to zoom. Pick an entrance or tap any corridor to route.</string>
@@ -111,6 +122,13 @@
     <string name="btn_export_csv">Export CSV</string>
     <string name="report_queue_empty">No open reports right now.</string>
     <string name="badge_likely_faulty">Likely faulty</string>
+    <string name="urgency_urgent">✦ ‼ Urgent</string>
+    <string name="urgency_high">✦ ▲ High</string>
+    <string name="urgency_medium">✦ ● Medium</string>
+    <string name="urgency_low">✦ ▽ Low</string>
+    <string name="urgency_reason_format">AI rating from the note: %1$s (%2$d%%)</string>
+    <string name="urgency_reason_unsure_format">AI is not sure, please read the note: %1$s (%2$d%%)</string>
+    <string name="admin_urgent_format">✦ ‼ Urgent reports: %1$d. Tap to review.</string>
     <string name="btn_mark_fixed">Mark fixed</string>
     <string name="btn_out_of_service">Out of service</string>
     <string name="msg_marked_fixed">Marked as working</string>
@@ -148,5 +166,81 @@
     <string name="csv_share_subject">UMRefill Points &amp; Open Faults Export</string>
     <string name="msg_csv_export_failed">Could not export CSV</string>
     <string name="msg_no_share_app">No app available to share CSV</string>
+
+    <!-- Module 5: Impact (Issue #10) -->
+    <string name="btn_log_refill">Log refill</string>
+    <string name="refill_logged_success">Refill logged, 1 bottle saved</string>
+    <string name="refill_duplicate_rejected">This refill was just logged</string>
+    <string name="refill_logging_failed">Refill logging failed</string>
+    <string name="impact_my_refills">My refills</string>
+    <string name="impact_plastic_bottles">Plastic bottles avoided</string>
+    <string name="impact_login_prompt">Log in to track your refills</string>
+    <string name="impact_login">Log in</string>
+    <string name="impact_faculty_statistics">Faculty refill statistics</string>
+    <string name="impact_campus_total_format">Campus total: %1$d</string>
+    <string name="impact_faculty_count_format">%1$s: %2$d</string>
+    <string name="impact_no_records">No refill records yet</string>
+    <string name="impact_loading">Loading...</string>
+    <string name="impact_load_error">Unable to load refill statistics</string>
+    <!-- Module 3: Point detail (FR3.3) -->
+    <string name="detail_btn_report_status">Report status</string>
+    <string name="detail_btn_show_on_plan">Show on floor plan</string>
+    <string name="detail_point_not_found">This refill point could not be found. It may have been removed.</string>
+    <string name="detail_label_type">Water type</string>
+    <string name="detail_label_location">Location</string>
+    <string name="detail_label_accessible">Wheelchair accessible</string>
+    <string name="detail_label_last_confirmed">Last confirmed</string>
+    <string name="detail_label_qr_code">QR code</string>
+    <string name="detail_value_yes">Yes</string>
+    <string name="detail_value_no">No</string>
+    <string name="detail_value_none">No note</string>
+    <string name="detail_value_never">Never</string>
+    <string name="detail_status_updated_format">Updated %1$s</string>
+    <string name="detail_status_never_confirmed">Not confirmed yet</string>
+    <string name="detail_status_content_desc">Status: %1$s. %2$s</string>
+
+    <!-- Module 3: Scan QR (FR3.4) -->
+    <string name="scan_hint">Point the camera at the QR sticker on a refill station</string>
+    <string name="scan_preview_desc">Camera view for scanning a refill station QR code</string>
+    <string name="scan_btn_torch_on">Torch on</string>
+    <string name="scan_btn_torch_off">Torch off</string>
+    <string name="scan_btn_enter_code">Enter code</string>
+    <string name="scan_dialog_title">Enter station code</string>
+    <string name="scan_hint_code">Code on the sticker, e.g. UMR-FSKTM-G-01</string>
+    <string name="scan_btn_open">Open</string>
+    <string name="scan_error_empty">Enter the code printed on the sticker.</string>
+    <string name="scan_error_unknown_format">No refill point matches \"%1$s\". Check the sticker, or tap Enter code and type it.</string>
+    <string name="scan_permission_rationale">Allow camera access to scan the QR sticker on a refill station. You can also type the code instead.</string>
+    <string name="scan_permission_denied">Camera access is turned off. Allow it in Settings to scan, or type the code instead.</string>
+    <string name="scan_no_camera">This device has no camera. Type the code printed on the sticker instead.</string>
+    <string name="scan_btn_allow_camera">Allow camera</string>
+    <string name="scan_btn_open_settings">Open Settings</string>
+
+    <!-- Module 1: Reset password, FR1.2 (Afif) -->
+    <string name="btn_forgot_password">Forgot password?</string>
+    <string name="reset_intro">Enter your UM email, then answer your security question to set a new password.</string>
+    <string name="btn_reset_continue">Continue</string>
+    <string name="security_q_primary_school">What was the name of your primary school?</string>
+    <string name="security_q_hometown">What is your hometown?</string>
+    <string name="security_q_first_pet">What was the name of your first pet?</string>
+    <string name="hint_security_answer">Your answer</string>
+    <string name="hint_new_password">New password</string>
+    <string name="hint_confirm_password">Confirm new password</string>
+    <string name="btn_reset_password">Set new password</string>
+    <string name="error_reset_no_account">No account with a security question uses this email</string>
+    <string name="error_answer_required">Answer is required</string>
+    <string name="error_password_too_short">Use at least 8 characters</string>
+    <string name="error_password_mismatch">Passwords don\'t match</string>
+    <string name="error_reset_wrong_answer">That answer doesn\'t match. Tries left: %1$d</string>
+    <string name="error_reset_locked">Too many wrong answers. Go back and try again later.</string>
+    <string name="reset_success">Password changed. Log in with your new password.</string>
+
+    <!-- Firebase: shared data and emailed reset link (Afif) -->
+    <string name="reset_intro_email">Enter your UM email and we\'ll send you a link to set a new password.</string>
+    <string name="btn_send_reset_link">Send reset link</string>
+    <string name="reset_link_sent">If an account uses this email, a reset link is on its way. Check your spam folder too.</string>
+    <string name="error_reset_link_failed">Couldn\'t send the link. Check your internet connection and try again.</string>
+    <string name="error_no_connection">No internet connection. Check it and try again.</string>
+    <string name="error_save_failed">Couldn\'t save. Check your internet connection and try again.</string>
 
 </resources>

@@ -13,7 +13,7 @@ UMRefill is an Android app that shows students where the nearest working water r
 | Primary target | **6.b**: community participation in water management (on the brief's allowed list) |
 | Secondary | 6.1 (pending lecturer confirmation), SDG 12 (less plastic), SDG 13 (lower emissions) |
 | Platform | Native Android, Android Studio, **Java + XML layouts** |
-| Storage | Room (SQLite) on the device; a Supabase backend is future work |
+| Storage | Firebase (Authentication, Firestore) for accounts, refill points and reports; refill counters on the device |
 | Signature feature | 2D floor guide: faculty → floor → plan with pinned refill points |
 | Team | 6 members, about 20 hours each (120 hours total) |
 | Video due | 12 pm, Sunday 3 January 2027 (10%) |
@@ -83,7 +83,7 @@ Version 1 covers 2–3 faculty buildings, a few floors each, with six modules. A
 **Out of scope (named as future work in the report)**
 
 - Live indoor positioning or turn-by-turn routes: no GPS indoors, and beacons cost money
-- A shared backend, so reports stay on one phone for now (Supabase later)
+- Sharing report photos and refill counters between phones (photo storage needs a paid Firebase plan)
 - Mapping every UM faculty
 - iOS
 
@@ -96,7 +96,7 @@ There are six modules with 19 FRs. The brief's minimum is five modules with thre
 | ID | Requirement | Acceptance criteria | Priority |
 | --- | --- | --- | --- |
 | FR1.1 | Users browse refill points without logging in; reporting, logging refills and favourites need a UM email login | A guest reaches a floor plan with no login prompt; tapping Report as a guest opens Login; only @um.edu.my / @siswa.um.edu.my emails are accepted | Must |
-| FR1.2 | Users reset a forgotten password | The reset flow sets a new password and the old one stops working (local demo: verify by security question or reset code) | Must |
+| FR1.2 | Users reset a forgotten password | The reset flow sets a new password and the old one stops working (emailed reset link through Firebase; the local version without Firebase uses a security question) | Must |
 | FR1.3 | The system assigns a user or admin role | An admin account sees the Admin tab; a normal user never does | Must |
 
 **Module 2: Faculty and floor browser** (owner: #4)
@@ -136,11 +136,11 @@ There are six modules with 19 FRs. The brief's minimum is five modules with thre
 
 | ID | Requirement | Acceptance criteria | Priority |
 | --- | --- | --- | --- |
-| FR6.1 | The system checks a report photo and warns if it doesn't appear to show a fountain or tap | ML Kit Image Labeling, on-device; the user can still submit after the warning; accuracy is measured on 30–50 UM photos | Must |
 | FR6.2 | The system categorises a free-text report (leak, no water, dirty, low pressure) and suggests a status | Keyword rules or a small TFLite model; the suggestion fills the status field and the user can change it | Should |
 | FR6.3 | The system flags a point as "likely faulty" after repeated negative reports in a short window | For example, 3 negative reports in 24 h pushes the point to the top of the admin queue with a badge; the threshold is set in one constant | Must |
+| FR6.4 | The system reads the note of a report, rates how urgent it is (urgent, high, medium, low) and highlights it to admins | A small text model trained by the team runs on-device (EN and BM); urgent reports come first in the admin queue, above "likely faulty" points, with a badge and the words behind the rating; the rating never changes a status; accuracy is reported on held-out notes | Should |
 
-Why the AI earns its place: FR6.1 cuts fake or spam reports, FR6.2 saves typing on the move, and FR6.3 helps JPPHB decide what to fix first. All three support target 6.b.
+Why the AI earns its place: FR6.2 saves typing on the move, FR6.3 helps JPPHB decide what to fix first, and FR6.4 brings safety problems (sparks, floods, contaminated water) to the front. All three support target 6.b.
 
 ## Non-functional requirements
 
@@ -163,14 +163,14 @@ The Floor plan and Point list are two views of the same floor, toggled with tabs
 
 ## Data model and architecture
 
-Screens never touch Room directly. They call repository interfaces, so a Supabase version can be added later without changing any screen. Schema changes go through #2 only.
+Screens never touch Firebase directly. They call repository interfaces, and `ServiceLocator` picks the Firebase or the local version. Schema changes go through #2 only.
 
 **Layers**
 
 1. **UI**: Activities and XML layouts (ConstraintLayout at the root, RecyclerView for lists)
 2. **Repository interfaces**: `RefillPointRepository`, `ReportRepository`, `UserRepository`, `ImpactRepository`
-3. **Room implementation**: DAOs and entities; queries run on an `ExecutorService`, never on the main thread
-4. **AI helpers**: `PhotoChecker` (ML Kit labelling), `ReportClassifier`, `FaultFlagger`, all in the `ai` package
+3. **Firebase implementation** (`data.firebase`): Firestore keeps an offline copy; saves and logins run on an `ExecutorService`, never on the main thread. Access rules are in `firebase/firestore.rules`
+4. **AI helpers**: `ReportClassifier`, `FaultFlagger`, `UrgencyModel` (text model trained in `ml/urgency/`), all in the `ai` package
 
 **Package layout:** `my.edu.um.umrefill` → `ui.*` (one sub-package per module), `data.entity`, `data.dao`, `data.repo`, `ai`, `util`
 
@@ -182,7 +182,7 @@ Screens never touch Room directly. They call repository interfaces, so a Supabas
 | Floor | floorId, facultyId → Faculty, building, level, label, planImage | planImage = drawable name; building groups floors of the same block (e.g. "Block A") |
 | EntryPoint | entryId, floorId → Floor, name, kind, xPct, yPct | Starting point for "nearest"; kind = ENTRANCE, STAIRS, LIFT, BRIDGE or CORRIDOR |
 | RefillPoint | pointId, floorId → Floor, name, type, status, xPct, yPct, locationNote, lastConfirmedAt, qrCode, accessible | type: COLD, FILTERED, NORMAL; status: WORKING, BROKEN, EMPTY, DIRTY, OUT\_OF\_SERVICE |
-| Report | reportId, pointId → RefillPoint, userId → User, status, note, photoPath, aiLabel, aiConfidence, createdAt, resolved, resolvedBy | Photos go to app internal storage |
+| Report | reportId, pointId → RefillPoint, userId → User, status, note, photoPath, createdAt, resolved, resolvedBy | Photos go to app internal storage |
 | User | userId, email, passwordHash, salt, role, displayName | role: USER or ADMIN; never store plain-text passwords |
 | RefillLog | logId, userId → User, pointId → RefillPoint, loggedAt | Feeds FR5.1 and FR5.2 |
 
@@ -222,7 +222,7 @@ All testing happens 14–27 Dec. #6 keeps one test matrix with a row per FR and 
 | Student survey, 30+ responses | 3–10 Nov | How often people fail to find water and buy bottles | #6 |
 | JPPHB or facilities interview | By 15 Nov | How faults are reported today; quotes for the video | #1 |
 | Functional tests, FR1.1–FR6.3 | 14–27 Dec | Pass or fail per FR | #6, each owner tests another person's module |
-| AI accuracy (FR6.1) | 14–27 Dec | Accuracy and false-warning rate on 30–50 labelled UM photos | #6, #2 |
+| AI accuracy (FR6.4) | 14–27 Dec | Accuracy and urgent notes missed, on 40+ notes written by user testers | #6, #2 |
 | NFR1 timed runs | 14–27 Dec | Taps and seconds per new user | #6, #5 |
 | NFR2 load timing | 14–27 Dec | 20 timings on one mid-range phone | #3 |
 | User test, 10+ students | 14–27 Dec | Can they find water in an unfamiliar faculty? List of changes it led to | #6, all |
@@ -236,8 +236,8 @@ Keep the raw survey export, interview notes and test sheets in `docs/evidence/` 
 | Mapping buildings by hand is slow | Thin coverage | Only 2–3 buildings for the demo; full coverage is future work |
 | No official floor plans | No base image | Trace a simple plan from the walk-through; a rough sketch is enough for pins |
 | Reports never reach maintenance | Fountains stay broken | Interview JPPHB early; at minimum an admin fault list plus CSV export |
-| Local storage only | Reports not shared between phones | Seeded demo data; Supabase as future work |
-| AI photo check gives wrong warnings | Users ignore it | Warn, never block; report the measured accuracy honestly |
+| No internet on campus | Reports can't reach other phones | Firestore keeps points readable offline and sends reports when the phone reconnects |
+| AI rates an urgent note too low | Admin sees it late | Advice only; the note is always shown, and unsure ratings say so; report the measured accuracy honestly |
 | Uneven contributions | Low peer-evaluation scores | Every member owns code from week 1; Trello and commits as evidence |
 | Privacy | Ethics issue | No login to browse; store only UM email and reports; hash passwords |
 
@@ -255,3 +255,4 @@ Keep the raw survey export, interview notes and test sheets in `docs/evidence/` 
 - Java + XML instead of Kotlin. Update the proposal's tech-stack section to match.
 - 6.b is the primary target.
 - Module 6 (AI) and QR codes are added to v1.
+- FR6.1 (AI photo check) was removed on 23 Dec 2026: the model has no "water dispenser" or "tap" label, so it could not confirm a photo. The number is not reused. Photos can still be attached to reports.

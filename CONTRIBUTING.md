@@ -22,7 +22,7 @@ Each developer owns **separate files**, so nobody edits the same screen. Every s
 | **Dev B: floor guide and QR** | FR3.1, FR3.2, FR3.3, FR3.4, NFR2 | `ui/floorguide/FloorPlanFragment`, `PointDetailActivity`, `ui/scan/ScanFragment`, layouts `fragment_floor_plan`, `activity_point_detail`, `fragment_scan`, floor-plan images in `res/drawable` |
 | **Dev C: reporting and admin** | FR4.1, FR4.2, FR4.3, FR5.3 | `ui/report/ReportActivity`, `ui/admin/*`, layouts `activity_report`, `fragment_admin`, `activity_report_queue`, `activity_manage_points` |
 | **Dev D: accounts and impact** | FR1.1, FR1.2, FR1.3, FR5.1, FR5.2 | `ui/account/*`, `ui/impact/ImpactFragment`, layouts `fragment_account`, `activity_login`, `activity_reset_password`, `fragment_impact` |
-| **Data and AI lead** | Room, FR6.1, FR6.2, FR6.3 | `data/**` (entities, Room DAOs and database, `ServiceLocator`), `ai/*`, code review and merging |
+| **Data and AI lead** | Room, FR6.2, FR6.3, FR6.4 | `data/**` (entities, Room DAOs and database, `ServiceLocator`), `ai/*`, code review and merging |
 
 Non-developers on the team own the survey, test matrix, seed data, `strings.xml` translations (`values-ms`), colours, wireframes and floor-plan tracing. These need commits too, so they show in the Git log.
 
@@ -33,13 +33,12 @@ Non-developers on the team own the survey, test matrix, seed data, `strings.xml`
 ## 3. How the data works
 
 - Screens get data only through `ServiceLocator`: `ServiceLocator.refillPoints()`, `.reports()`, `.users()`, `.impact()`.
-- These return **fake in-memory repositories** for now (`data/fake/`), loaded with sample data, so you can build your screen today. Nothing is saved between runs.
-- When the Room versions are ready, the data lead changes `ServiceLocator` only. Your screen keeps working, but data calls must then run off the main thread. See `util/AppExecutors` for the pattern.
+- With `app/google-services.json` these use Firebase (`data/firebase/`); without it, local sample data (`data/fake/`). See "Firebase" in the README.
+- Saving, logging in and loading reports can wait for the network, so run them off the main thread (see `util/AppExecutors`) and catch `DataException`. Reading refill points is always instant.
+- To refresh an open screen when another phone changes a point, call `LivePoints.observe(...)`.
 - Need a new query or field? Ask the data lead. Don't edit `data/` yourself, because schema changes break everyone.
 - Who is logged in: `SessionManager.currentUser()`, `isLoggedIn()`, `isAdmin()`.
 - Passing IDs between screens: `intent.putExtra(Extras.POINT_ID, id)`, then `getIntent().getLongExtra(Extras.POINT_ID, -1)`.
-
-**Temporary shortcuts.** Placeholder screens show "(temp)" buttons, for example "Log in as demo admin" on the Account tab, so you can reach your own screen before the screens in front of it are built. When you build your real screen, delete its `Placeholder` calls. Once no screen uses `ui/common/Placeholder.java`, the data lead deletes it.
 
 ## 4. Git workflow
 

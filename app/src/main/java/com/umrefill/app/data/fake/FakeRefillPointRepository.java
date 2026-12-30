@@ -90,6 +90,7 @@ public class FakeRefillPointRepository implements RefillPointRepository {
         if (p != null) {
             p.status = status;
             p.lastConfirmedAt = confirmedAt;
+            FakeStoreFile.save();
         }
     }
 
@@ -97,6 +98,7 @@ public class FakeRefillPointRepository implements RefillPointRepository {
     public long addPoint(@NonNull RefillPoint point) {
         point.pointId = FakeStore.newId();
         FakeStore.points.add(point);
+        FakeStoreFile.save();
         return point.pointId;
     }
 
@@ -105,6 +107,7 @@ public class FakeRefillPointRepository implements RefillPointRepository {
         for (int i = 0; i < FakeStore.points.size(); i++) {
             if (FakeStore.points.get(i).pointId == point.pointId) {
                 FakeStore.points.set(i, point);
+                FakeStoreFile.save();
                 return;
             }
         }
@@ -116,5 +119,6 @@ public class FakeRefillPointRepository implements RefillPointRepository {
         while (it.hasNext()) {
             if (it.next().pointId == pointId) it.remove();
         }
+        FakeStoreFile.save();
     }
 }

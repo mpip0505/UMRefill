@@ -33,7 +33,7 @@ Six modules, three or more functional requirements each. Full list with acceptan
 3. **2D floor guide:** floor plan with pinned points, nearest working point highlighted, tap a pin for type, status and last-confirmed date.
 4. **Community reporting:** report a point broken, empty, dirty or working, with optional photo; status updates; admin review.
 5. **Impact and admin:** personal and campus counters of refills and bottles avoided; admin manages points, floor plans and CSV export.
-6. **AI-assisted reporting:** on-device photo check, report text classification, and "likely faulty" flagging.
+6. **AI-assisted reporting:** report text classification, "likely faulty" flagging, and urgency rating of report notes.
 
 ### Non-functional requirements
 
@@ -47,17 +47,17 @@ Six modules, three or more functional requirements each. Full list with acceptan
 | Platform | Native Android, **Java + XML layouts** |
 | IDE | **Android Studio (required for all team members)** |
 | Build | Gradle 9.6 wrapper, Android Gradle Plugin 9.4, JDK 25, compile/target SDK 37, min SDK 26 |
-| Database | Room (SQLite) on the device |
-| Accounts | Local accounts, hashed passwords; browsing needs no login |
+| Database | Firebase Firestore for refill points and reports (shared between phones, with an offline copy); a file on the phone for refill counters |
+| Accounts | Firebase Authentication (email and password); browsing needs no login |
 | Floor plans | Images bundled in the app, points placed by coordinates |
 | Images | App internal storage |
 | Collaboration | GitHub, Trello |
 
-### Architecture _(planned)_
+### Architecture
 
-The app reads and writes data only through repository interfaces, for example `RefillPointRepository` and `ReportRepository`. A Room implementation is built now. A shared backend (such as the Supabase free plan) can be added later without changing the screens, so a report from one phone becomes visible to everyone.
+The app reads and writes data only through repository interfaces, for example `RefillPointRepository` and `ReportRepository`. `ServiceLocator` picks the implementation: Firebase (`data/firebase/`) when the build has the config file, otherwise the local version (`data/fake/`). A report from one phone reaches the others within seconds.
 
-**Limitation:** data is stored on one device. Reports are not shared between phones, and the demo uses seeded sample data with the normal-user and admin roles on one device. Cross-device sharing is future work.
+**Limitation:** refill counters (Impact tab) and report photos stay on the phone that made them. Photo storage in Firebase needs a paid plan.
 
 ## Getting started
 
@@ -84,9 +84,23 @@ The app reads and writes data only through repository interfaces, for example `R
 2. **Let Gradle sync finish.** The first sync downloads Gradle, JDK 25 and the dependencies, so it can take 5 to 10 minutes. Wait for the progress bar at the bottom of the window to finish.
 3. **Install missing SDK parts** if Android Studio asks (for example "Install missing SDK platform 37"). Click the link in the sync error.
 4. **Create an emulator** if you don't have one: **Tools → Device Manager → + → Create Virtual Device**, pick a Pixel phone and a recent system image.
-5. **Run it.** Select the `app` run configuration and your device in the toolbar, then press **Run ▶** (`Shift+F10` on Windows, `Ctrl+R` on macOS). You should see 5 bottom tabs and the faculty list.
+5. **Run it.** Select the `app` run configuration and your device in the toolbar, then press **Run ▶** (`Shift+F10` on Windows, `Ctrl+R` on macOS). You should see the welcome screen. Tap **Continue as guest** to reach the Home tab with two buttons, **Scan QR to report** and **Faculties**, and 4 bottom tabs (5 when logged in as admin).
 
 Android Studio creates `local.properties` with your SDK path. It's machine-specific and git-ignored, so never commit it.
+
+### Firebase (shared data)
+
+The app builds and runs without this step, using local data only.
+
+1. Ask Afif for `google-services.json` privately and put it in `app/`. It is git-ignored: **never commit it, this repo is public.**
+2. Sync Gradle and run. Login, refill points and reports now use the team's Firebase project.
+
+Setting up the Firebase project (once, by an Editor in the console):
+
+1. **Firestore → Rules:** paste [`firebase/firestore.rules`](firebase/firestore.rules) and publish. Paste it again whenever the file changes.
+2. **Authentication → Users:** add the accounts. The app has no sign-up screen, so also turn off **Settings → User actions → Enable create (sign-up)**.
+3. **Firestore → Data:** for each admin, add a document in the collection `users`. Document ID = the account's User UID, with string fields `role` = `ADMIN` and `displayName`. Accounts without a document are normal users.
+4. Log in to the app as an admin. If the database has no refill points yet, this uploads the ones in `FakeStore.java`. After that, edit points in the app (Admin → Manage points), not in the code.
 
 ### Run the tests
 
@@ -107,9 +121,9 @@ In Android Studio, right-click `app/src/test/java` and choose **Run 'Tests in ..
 | App crashes after a teammate changed the database schema | Uninstall the app from the emulator, or clear its data, and run again. |
 | Emulator very slow or won't start | Enable hardware virtualisation (Windows: turn on virtualisation in BIOS and Windows Hypervisor Platform), or run on a real phone with USB debugging on. |
 
-For now the app runs on **in-memory fake data** (`data/fake/FakeStore.java`), so everyone sees the same sample faculties, floors and points, and nothing is saved between runs. The sample data is made up and will be replaced by the building walk-through data.
+Without the Firebase config the app runs on **local data** (`data/fake/FakeStore.java`), saved on the phone only.
 
-Demo accounts (temporary shortcuts are on the Account tab until login is built):
+Demo accounts for the local version (type them on the login screen):
 
 | Email | Password | Role |
 |---|---|---|
@@ -125,11 +139,14 @@ app/src/main/java/com/umrefill/app/
   data/
     entity/       Room entities: Faculty, Floor, EntryPoint, RefillPoint, Report, User, RefillLog
     repo/         repository interfaces (the only way screens touch data)
-    fake/         in-memory fake repositories + sample data (used until Room is ready)
+    firebase/     shared version: login, refill points and reports in Firebase
+    fake/         local version + sample data (used without the Firebase config, and always for refill counters)
     ServiceLocator.java   picks which repository implementation the app uses
-  ai/             PhotoChecker, ReportClassifier, FaultFlagger (Module 6)
+  ai/             ReportClassifier, FaultFlagger, UrgencyModel (Module 6)
   ui/
+    welcome/      first screen: log in or continue as guest
     main/         MainActivity: bottom navigation shell
+    home/         home tab: scan to report, faculty list
     browse/       faculty list (worked example) and floor list
     floorguide/   floor screen shell, plan view, list view, point detail
     report/       report a point
@@ -137,7 +154,7 @@ app/src/main/java/com/umrefill/app/
     account/      account tab, login, reset password
     impact/       impact tab
     admin/        admin tab, report queue, manage points
-    common/       BaseActivity, TwoLineAdapter, Placeholder (temporary)
+    common/       BaseActivity, PlaceAdapter, StatusStyle, ActionBarInsets
   util/           Extras (intent keys), SessionManager, PasswordUtils, AppExecutors
 app/src/test/     local unit tests (example: FakeRefillPointRepositoryTest)
 docs/             PRD, AI usage log, evidence (survey, interviews, test results)
@@ -150,8 +167,7 @@ docs/             PRD, AI usage log, evidence (survey, interviews, test results)
 
 - Work on a **feature branch** and open a **pull request**. At least one teammate reviews before merge. No direct pushes to `main`.
 - **Schema changes** (entities, DAOs, database version) go through the data layer lead via an issue or Trello card, in a small PR. Rebase after it merges.
-- Build screens against the repository **interfaces** via `ServiceLocator`, never `new FakeXxxRepository()`. The fake version is used until Room is ready, and swapping it changes one file.
-- While developing, Room may wipe and rebuild on schema change. Reinstall or clear app data after pulling a schema change.
+- Build screens against the repository **interfaces** via `ServiceLocator`, never `new FakeXxxRepository()`. Repository calls can wait for the network, so run them off the main thread (`AppExecutors`) and catch `DataException` when saving.
 - Do **not** commit `.db` files, `build/`, `local.properties` or personal `.idea` files (`workspace.xml`, `deviceManager.xml`, `deploymentTargetSelector.xml`). Shared `.idea` files such as code style and inspections are committed on purpose.
 - Don't change the AGP, Gradle or SDK versions in your PR. If Android Studio offers an upgrade ("AGP Upgrade Assistant"), decline it and tell the data lead.
 - Keep Trello cards and commit messages clear, since commit logs and board reports are used as contribution evidence.
@@ -187,7 +203,7 @@ Teammates may use AI tools to brainstorm, explain and refine code. Every use is 
 
 ## Future work
 
-- Shared backend (Supabase free plan) so reports sync between phones, with push alerts for fixed stations
+- Push alerts for fixed stations, and shared report photos and refill counters
 - Map all faculties and floors, not just the demo buildings
 - iOS version through a cross-platform rewrite
 - Live indoor positioning (Bluetooth beacons) for true nearest-point directions

@@ -6,7 +6,8 @@ import java.util.Map;
 
 /** Refill counters (Module 5). Blocking methods: see RefillPointRepository. */
 public interface ImpactRepository {
-    void logRefill(long userId, long pointId);
+    /** Returns false when this user already logged this point within the duplicate window. */
+    boolean logRefill(long userId, long pointId);
 
     /** FR5.1: refills logged by this user (= bottles avoided). */
     int getRefillCount(long userId);

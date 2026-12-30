@@ -118,7 +118,7 @@ After login, the app opens Report for **the same point**, so the guest loses no 
 | 06 | Floor guide | Floor plan with pins, entry-point picker, computed path to the nearest working point (distance + turns), floor switcher, "not live navigation" notice. |
 | 06L | Floor guide (landscape) | Larger plan; side panel with floors and point info (`layout-land`). |
 | 07 | Scan QR | Camera viewfinder; auto-reads the station sticker and opens its detail. No login needed. |
-| 08 | Report status | Four large status buttons (one tap submits). **AI hints:** a history hint ("usually runs Low at lunchtime") and an optional photo check ("looks like an empty tank, mark Empty?"). Optional note. |
+| 08 | Report status | Four large status buttons (one tap submits). **AI hints:** a history hint ("usually runs Low at lunchtime") and a status suggested from the note. Optional note. |
 | 09 | Report sent | Confirmation, Undo snackbar (5 s), "find next nearest" / "back to point". |
 | 10 | Login | Reached by the guest redirect; explains why; returns straight to Report. |
 | 11 | Saved | Points bookmarked on this device; no login. |
@@ -220,7 +220,7 @@ Every screen root is a `ConstraintLayout`. Tabs = one `MainActivity` with `Botto
 | 05 Point detail | `PointDetailActivity` | `MaterialToolbar` · `ImageView` · status `MaterialCardView` · `GridLayout` info cells · filled/tonal/outlined `MaterialButton` · implicit `ACTION_VIEW geo:` for directions · refresh in `onResume()` |
 | 06 / 06L Floor guide | `FloorGuideActivity` | `MaterialButtonToggleGroup` (floors) · `ImageView` + pins by bias · `res/layout-land/activity_floor_guide.xml` · `onSaveInstanceState` keeps the floor on rotation |
 | 07 Scan QR | `ScanFragment` | CameraX `PreviewView` + ML Kit Barcode Scanning (QR only) · CAMERA runtime permission · torch · explicit Intent to `PointDetailActivity` on match |
-| 08 Report status | `ReportActivity` | 4 `MaterialButton`s in a 2×2 grid (each submits) · AI hint `MaterialCardView` · `ActivityResultContracts.TakePicture` · ML Kit Image Labeling (on-device) or cloud API · `TextInputLayout` note |
+| 08 Report status | `ReportActivity` | 4 `MaterialButton`s in a 2×2 grid (each submits) · AI hint `MaterialCardView` · `ActivityResultContracts.TakePicture` · `TextInputLayout` note |
 | 09 Report sent | `ReportActivity` (state) | `Snackbar` with Undo (5 s) · `MaterialButton` |
 | 10 Login | `LoginActivity` | `TextInputLayout` + `TextInputEditText` (`textEmailAddress`/`textPassword`) · started via `registerForActivityResult` so Report resumes after login |
 | 11 Saved | `SavedFragment` | `RecyclerView` (same item as List) · Room or SharedPreferences for `savedPointIds` · empty-state `TextView` |

@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    { "id": "entry_main_stairs", "xPct": 0.640, "yPct": 0.565, "label": "Main Stairs" },
+    { "id": "entry_stairs_block_a", "xPct": 0.800, "yPct": 0.380, "label": "Stairs near Block A" },
+    { "id": "entry_lift", "xPct": 0.525, "yPct": 0.710, "label": "Lift" },
+    { "id": "refill_dispenser_4", "xPct": 0.610, "yPct": 0.340, "label": "Water Dispenser 4" },
+    { "id": "corridor_north_west", "xPct": 0.500, "yPct": 0.190, "label": "North-West Corridor Junction" },
+    { "id": "corridor_north_east", "xPct": 0.790, "yPct": 0.190, "label": "North-East Corridor Junction" },
+    { "id": "corridor_center", "xPct": 0.500, "yPct": 0.490, "label": "Central Foyer Junction" },
+    { "id": "corridor_east_center", "xPct": 0.790, "yPct": 0.490, "label": "East Corridor Junction" },
+    { "id": "corridor_dispenser_jct", "xPct": 0.610, "yPct": 0.490, "label": "Student Lounge Dispenser Corridor Junction" },
+    { "id": "corridor_south_jct", "xPct": 0.500, "yPct": 0.565, "label": "South Foyer Junction (Lift / Main Stairs)" }
+  ],
+  "edges": [
+    { "from": "corridor_north_west", "to": "corridor_north_east", "weight": 0.290 },
+    { "from": "corridor_north_west", "to": "corridor_center", "weight": 0.300 },
+    { "from": "corridor_north_east", "to": "entry_stairs_block_a", "weight": 0.190 },
+    { "from": "entry_stairs_block_a", "to": "corridor_east_center", "weight": 0.110 },
+    { "from": "corridor_center", "to": "corridor_dispenser_jct", "weight": 0.110 },
+    { "from": "corridor_dispenser_jct", "to": "refill_dispenser_4", "weight": 0.150 },
+    { "from": "corridor_dispenser_jct", "to": "corridor_east_center", "weight": 0.180 },
+    { "from": "entry_main_stairs", "to": "corridor_dispenser_jct", "weight": 0.081 },
+    { "from": "corridor_center", "to": "corridor_south_jct", "weight": 0.075 },
+    { "from": "corridor_south_jct", "to": "entry_main_stairs", "weight": 0.140 },
+    { "from": "corridor_south_jct", "to": "entry_lift", "weight": 0.147 },
+    { "from": "entry_main_stairs", "to": "corridor_east_center", "weight": 0.168 }
+  ]
+}

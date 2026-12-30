@@ -7,8 +7,11 @@
         android:name="android.hardware.camera"
         android:required="false" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
+        android:name=".UMRefillApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -31,16 +34,18 @@
 
         <!-- Shell -->
         <activity
-            android:name=".ui.main.MainActivity"
+            android:name=".ui.welcome.WelcomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.main.MainActivity" android:exported="false" />
         <activity android:name=".ui.floorguide.FloorActivity" android:exported="false" />
 
         <!-- Dev A: browse and list -->
+        <activity android:name=".ui.browse.FacultyListActivity" android:exported="false" />
         <activity android:name=".ui.browse.FloorListActivity" android:exported="false" />
 
         <!-- Dev B: floor guide and QR -->

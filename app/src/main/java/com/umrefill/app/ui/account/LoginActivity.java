@@ -8,12 +8,17 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
+
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.umrefill.app.R;
 import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.User;
+import com.umrefill.app.data.repo.DataException;
 import com.umrefill.app.ui.common.BaseActivity;
+import com.umrefill.app.util.AppExecutors;
 import com.umrefill.app.util.SessionManager;
 
 import java.util.Locale;
@@ -99,15 +104,32 @@ public class LoginActivity extends BaseActivity {
             return;
         }
 
-        User user = ServiceLocator.users().login(email, password);
-        if (user == null) {
-            txtError.setText(R.string.error_login_failed);
-            txtError.setVisibility(View.VISIBLE);
+        btnLogin.setEnabled(false);
+        AppExecutors.io().execute(() -> {
+            User user = null;
+            int error = R.string.error_login_failed;
+            try {
+                user = ServiceLocator.users().login(email, password);
+            } catch (DataException e) {
+                error = R.string.error_no_connection;
+            }
+            final User found = user;
+            final int message = error;
+            AppExecutors.main().execute(() -> onLoginResult(found, message));
+        });
+    }
+
+    private void onLoginResult(@Nullable User user, @StringRes int error) {
+        // Saved even if the screen was rotated or closed meanwhile: the account is logged in.
+        if (user != null) SessionManager.login(user);
+        if (isFinishing() || isDestroyed()) return;
+        if (user != null) {
+            finish();
             return;
         }
-
-        SessionManager.login(user);
-        finish();
+        btnLogin.setEnabled(true);
+        txtError.setText(error);
+        txtError.setVisibility(View.VISIBLE);
     }
 
     /**

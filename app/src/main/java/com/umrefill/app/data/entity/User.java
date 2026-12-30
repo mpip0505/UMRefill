@@ -26,4 +26,15 @@ public class User {
 
     @NonNull
     public String displayName = "";
+
+    /** FR1.2: one of {@link SecurityQuestion}, or "" if the account has none. */
+    @NonNull
+    public String securityQuestion = "";
+
+    /** FR1.2: the answer is hashed like a password, with its own salt. */
+    @NonNull
+    public String securityAnswerHash = "";
+
+    @NonNull
+    public String securityAnswerSalt = "";
 }

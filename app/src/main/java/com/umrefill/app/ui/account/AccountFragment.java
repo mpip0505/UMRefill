@@ -13,9 +13,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.umrefill.app.R;
-import com.umrefill.app.data.ServiceLocator;
 import com.umrefill.app.data.entity.User;
 import com.umrefill.app.data.entity.UserRole;
+import com.umrefill.app.ui.welcome.WelcomeActivity;
 import com.umrefill.app.util.SessionManager;
 
 /**
@@ -30,8 +30,6 @@ public class AccountFragment extends Fragment {
     private TextView txtUserRole;
     private Button btnLogin;
     private Button btnLogout;
-    private Button btnTempStudent;
-    private Button btnTempAdmin;
 
     @Nullable
     @Override
@@ -47,18 +45,10 @@ public class AccountFragment extends Fragment {
         txtUserRole = view.findViewById(R.id.txtUserRole);
         btnLogin = view.findViewById(R.id.btnLogin);
         btnLogout = view.findViewById(R.id.btnLogout);
-        btnTempStudent = view.findViewById(R.id.btnTempStudent);
-        btnTempAdmin = view.findViewById(R.id.btnTempAdmin);
 
         btnLogin.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), LoginActivity.class)));
         btnLogout.setOnClickListener(v -> logout());
-
-        // TEMP: lets other devs test logged-in and admin screens before login is built.
-        btnTempStudent.setOnClickListener(v ->
-                tempLogin("student@siswa.um.edu.my", "student123"));
-        btnTempAdmin.setOnClickListener(v ->
-                tempLogin("admin@um.edu.my", "admin123"));
     }
 
     @Override
@@ -107,14 +97,7 @@ public class AccountFragment extends Fragment {
 
     private void logout() {
         SessionManager.logout();
-        requireActivity().recreate(); // refreshes the Admin tab visibility
-    }
-
-    private void tempLogin(String email, String password) {
-        User user = ServiceLocator.users().login(email, password);
-        if (user != null) {
-            SessionManager.login(user);
-            requireActivity().recreate(); // refreshes the Admin tab visibility
-        }
+        startActivity(new Intent(requireContext(), WelcomeActivity.class));
+        requireActivity().finish();
     }
 }
